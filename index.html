@@ -1,0 +1,3018 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Citizenship: Being part of society — Self-Study Unit</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #d8e0ea;
+      --text: #142033;
+      --muted: #52627a;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #15803d;
+      --success-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --accent: #0f766e;
+      --accent-soft: #f0fdfa;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(20, 32, 51, 0.06);
+      --focus: 0 0 0 3px rgba(29, 78, 216, 0.35);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg); color: var(--text);
+      line-height: 1.55; font-size: 16px;
+      -webkit-text-size-adjust: 100%;
+    }
+    button, input, select, textarea {
+      font: inherit; color: inherit;
+    }
+    button, .btn, input[type="checkbox"], input[type="radio"] {
+      min-height: 44px;
+    }
+    :focus-visible { outline: none; box-shadow: var(--focus); }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;
+    }
+    .hidden { display: none !important; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 16px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-weight: 600;
+      cursor: pointer; transition: background 0.15s, border-color 0.15s, transform 0.08s;
+      text-decoration: none; min-width: 44px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); border-color: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .btn-soft { background: var(--primary-soft); border-color: #bfdbfe; color: var(--primary-dark); }
+    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 0.9rem; }
+    .btn-glossary {
+      background: #0f172a; color: #fff; border-color: #0f172a;
+      font-size: 1rem; padding: 12px 20px; border-radius: 12px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.2);
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 10px 16px; box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1200px; margin: 0 auto;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand-title { font-weight: 800; font-size: 1.05rem; color: var(--primary-dark); }
+    .student-pill {
+      display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 999px; font-size: 0.9rem;
+    }
+    .header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .sync-chip {
+      font-size: 0.82rem; font-weight: 700; padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface-alt);
+    }
+    .sync-chip.saved { background: var(--success-soft); color: var(--success); border-color: #bbf7d0; }
+    .sync-chip.saving { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
+    .sync-chip.offline { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+
+    /* Container & Cards */
+    .container { max-width: 1200px; margin: 0 auto; padding: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .unit-hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+      color: #fff; border: none;
+    }
+    .unit-hero h1 { margin: 0 0 6px; font-size: 1.65rem; line-height: 1.25; }
+    .unit-hero .subtitle { opacity: 0.92; font-size: 0.95rem; font-weight: 600; letter-spacing: 0.02em; }
+    .unit-hero .guiding-q {
+      margin: 14px 0; padding: 12px 14px; border-radius: 10px;
+      background: rgba(255, 255, 255, 0.14); font-size: 1.02rem;
+    }
+    .hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 12px; }
+    .hero-box { background: rgba(255, 255, 255, 0.12); padding: 12px 14px; border-radius: 10px; }
+    .hero-box h3 { margin: 0 0 6px; font-size: 0.95rem; }
+    .hero-box ul { margin: 0; padding-left: 18px; font-size: 0.92rem; }
+
+    /* Start Screen */
+    .start-wrap { max-width: 560px; margin: 28px auto; }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 5px; font-size: 0.95rem; }
+    .form-control {
+      width: 100%; min-height: 44px; padding: 10px 12px;
+      border: 1px solid var(--border); border-radius: 10px; background: var(--surface);
+    }
+    textarea.form-control { min-height: 84px; resize: vertical; }
+    .privacy-box {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      padding: 12px; border-radius: 10px; font-size: 0.88rem; color: var(--muted);
+      margin-top: 14px;
+    }
+
+    /* Stage Map & Progress */
+    .progress-bar-track {
+      height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin: 8px 0 12px;
+    }
+    .progress-bar-fill {
+      height: 100%; background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.3s ease;
+    }
+    .stage-nav {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px;
+    }
+    .stage-tab {
+      display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+      padding: 10px 12px; border-radius: 10px; border: 2px solid var(--border);
+      background: var(--surface); cursor: pointer; min-height: 64px;
+    }
+    .stage-tab.active { border-color: var(--primary); background: var(--primary-soft); }
+    .stage-tab.done { border-color: #86efac; background: var(--success-soft); }
+    .stage-tab.locked { opacity: 0.55; cursor: not-allowed; background: #f1f5f9; }
+    .stage-tab-num { font-size: 0.78rem; font-weight: 800; text-transform: uppercase; color: var(--muted); }
+    .stage-tab-name { font-size: 0.9rem; font-weight: 700; line-height: 1.25; }
+
+    /* Stage Header & Glossary Bar */
+    .stage-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 16px; padding: 14px 16px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+    }
+
+    /* Task Cards */
+    .task-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px; margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+    .task-header {
+      display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between;
+      gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 14px;
+    }
+    .task-title { margin: 0; font-size: 1.2rem; color: var(--text); }
+    .task-purpose { margin: 4px 0 0; color: var(--muted); font-size: 0.95rem; }
+    .task-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+    .chip-done { background: var(--success-soft); color: var(--success); border-color: #bbf7d0; }
+    .chip-wait { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
+    .chip-fb { background: #ede9fe; color: #5b21b6; border-color: #ddd6fe; }
+    .instructions-box {
+      background: var(--primary-soft); border-left: 4px solid var(--primary);
+      padding: 12px 14px; border-radius: 8px; margin-bottom: 14px;
+    }
+    .instructions-box .vi-text { margin-top: 6px; color: #1e3a8a; font-style: italic; font-size: 0.94rem; }
+    .timer-row {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 0.88rem;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      padding: 4px 10px; border-radius: 999px;
+    }
+    .timer-row input[type="checkbox"] { min-height: 20px; width: 18px; height: 18px; }
+
+    /* Split-screen Stage 3 */
+    .split-layout { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    @media (min-width: 960px) {
+      .split-layout { grid-template-columns: minmax(340px, 42%) 1fr; align-items: start; }
+      .split-reading-pane { position: sticky; top: 82px; max-height: calc(100vh - 100px); overflow-y: auto; }
+    }
+    .mobile-reading-toggle { width: 100%; margin-bottom: 10px; }
+    @media (min-width: 960px) { .mobile-reading-toggle { display: none; } }
+
+    /* Sticky Helper Stage 4 */
+    .sticky-helper {
+      position: sticky; top: 76px; z-index: 20;
+      background: #fefce8; border: 1px solid #fde047; border-radius: 12px;
+      padding: 12px 16px; margin-bottom: 16px; box-shadow: var(--shadow);
+    }
+
+    /* Reading & Highlights */
+    .reading-part { margin-bottom: 18px; }
+    .reading-part h3 { margin: 0 0 8px; color: var(--primary-dark); }
+    .reading-para { margin: 0 0 10px; }
+    .hl-word {
+      display: inline; min-height: auto; padding: 1px 4px; margin: 0;
+      background: #fef08a; border: none; border-bottom: 2px dashed #ca8a04;
+      border-radius: 4px; font-weight: 700; cursor: pointer; color: var(--text);
+    }
+    .hl-sentence-flash {
+      background: #bbf7d0 !important; padding: 2px 4px; border-radius: 4px;
+      transition: background 0.5s ease;
+    }
+    .callout-box {
+      background: var(--accent-soft); border-left: 4px solid var(--accent);
+      padding: 12px 14px; border-radius: 8px; margin: 12px 0;
+    }
+
+    /* Figures & Lightbox */
+    .pic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+    .pic-card {
+      border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
+      background: var(--surface-alt); text-align: center; cursor: zoom-in;
+    }
+    .pic-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .pic-placeholder {
+      height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 14px; background: #e2e8f0; color: var(--muted); font-size: 0.9rem;
+    }
+    .pic-caption { padding: 8px 10px; font-size: 0.88rem; color: var(--muted); }
+
+    /* Audio Widget */
+    .audio-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+      background: var(--surface-alt); border: 1px solid var(--border);
+      padding: 10px 12px; border-radius: 10px; margin: 10px 0;
+    }
+
+    /* Vocab & Chips */
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
+    .vocab-item {
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+      background: var(--surface-alt); display: flex; flex-direction: column; gap: 6px;
+    }
+    .word-bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
+    .wb-chip {
+      padding: 8px 14px; border-radius: 999px; border: 2px solid var(--primary);
+      background: var(--primary-soft); color: var(--primary-dark); font-weight: 700; cursor: pointer;
+    }
+    .wb-chip.selected { background: var(--primary); color: #fff; }
+    .wb-chip.used { opacity: 0.45; border-color: #94a3b8; background: #e2e8f0; color: #475569; }
+
+    /* Matching */
+    .match-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 720px) { .match-grid { grid-template-columns: 1fr 1.25fr; } }
+    .match-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 10px 12px; border: 2px solid var(--border); border-radius: 10px;
+      margin-bottom: 8px; background: var(--surface); cursor: pointer;
+    }
+    .match-row.active { border-color: var(--primary); background: var(--primary-soft); }
+    .match-row.used { opacity: 0.55; background: #f1f5f9; }
+    .match-row.correct { border-color: var(--success); background: var(--success-soft); }
+    .match-row.wrong { border-color: var(--danger); background: var(--danger-soft); }
+
+    /* Tables & Gaps */
+    .data-table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+    .data-table th, .data-table td {
+      border: 1px solid var(--border); padding: 10px; text-align: left; vertical-align: top;
+    }
+    .data-table th { background: var(--surface-alt); font-weight: 700; }
+    .gap-input {
+      display: inline-block; min-width: 110px; max-width: 100%; min-height: 40px;
+      padding: 6px 10px; margin: 2px 4px; border: 2px solid #94a3b8; border-radius: 8px;
+      background: #fff; font-weight: 600;
+    }
+    .gap-input.correct { border-color: var(--success); background: var(--success-soft); }
+    .gap-input.almost { border-color: var(--warn); background: var(--warn-soft); }
+    .gap-input.wrong { border-color: var(--danger); background: var(--danger-soft); }
+    .gap-msg { display: block; font-size: 0.84rem; margin-top: 3px; font-weight: 600; }
+    .gap-msg.ok { color: var(--success); }
+    .gap-msg.warn { color: var(--warn); }
+    .gap-msg.err { color: var(--danger); }
+
+    /* G/B Toggles & MCQ */
+    .gb-btns { display: inline-flex; gap: 8px; }
+    .gb-btn { min-width: 52px; font-weight: 800; }
+    .gb-btn.selected { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .mcq-opt {
+      display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+      padding: 10px 12px; margin: 6px 0; border-radius: 10px;
+      border: 2px solid var(--border); background: var(--surface); cursor: pointer;
+    }
+    .mcq-opt.selected-ok { border-color: var(--success); background: var(--success-soft); }
+    .mcq-opt.selected-err { border-color: var(--danger); background: var(--danger-soft); }
+
+    /* Accordion */
+    details.accordion {
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px;
+      background: var(--surface-alt); margin-top: 12px;
+    }
+    details.accordion summary { font-weight: 700; cursor: pointer; min-height: 36px; display: flex; align-items: center; }
+
+    /* Glossary Drawer & Modals */
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.5); z-index: 80;
+      display: flex; justify-content: flex-end;
+    }
+    .drawer-panel {
+      width: min(460px, 100%); height: 100%; background: var(--surface);
+      padding: 18px; overflow-y: auto; box-shadow: -4px 0 24px rgba(0, 0, 0, 0.2);
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); z-index: 90;
+      display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-box {
+      background: var(--surface); border-radius: 14px; padding: 20px;
+      width: min(640px, 100%); max-height: 90vh; overflow-y: auto;
+    }
+    .flashcard {
+      border: 2px solid var(--primary); border-radius: 14px; padding: 28px 20px;
+      text-align: center; background: var(--primary-soft); cursor: pointer; margin: 14px 0;
+    }
+
+    /* Celebration Banner (CSS only) */
+    @keyframes popIn {
+      0% { transform: translateY(-16px) scale(0.95); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .celebration-banner {
+      background: linear-gradient(90deg, #15803d, #0f766e); color: #fff;
+      padding: 14px 18px; border-radius: 12px; margin-bottom: 16px;
+      font-weight: 700; animation: popIn 0.35s ease;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+
+    /* Timeline & Project */
+    .timeline-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+    .timeline-col {
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px; background: var(--surface-alt);
+    }
+    .tally-ctrl { display: inline-flex; align-items: center; gap: 6px; }
+    .tally-btn { min-width: 36px; min-height: 36px; padding: 2px 8px; }
+    .chip-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .idea-chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px;
+      border-radius: 999px; background: var(--primary-soft); border: 1px solid #bfdbfe; font-size: 0.9rem;
+    }
+    .status-msg { padding: 10px 14px; border-radius: 10px; margin: 10px 0; font-weight: 600; }
+    .status-msg.ok { background: var(--success-soft); color: var(--success); border: 1px solid #bbf7d0; }
+    .status-msg.err { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+    .status-msg.warn { background: var(--warn-soft); color: var(--warn); border: 1px solid #fde68a; }
+    .preview-banner {
+      background: #7c3aed; color: #fff; text-align: center; padding: 8px 12px; font-weight: 700; font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div id="previewBanner" class="preview-banner hidden">PREVIEW MODE (Teacher Draft — Answers are not saved)</div>
+
+  <!-- Global Sticky Header -->
+  <header id="appHeader" class="app-header hidden">
+    <div class="header-inner">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <span class="brand-title" id="hdrUnitTitle">Citizenship</span>
+        <span class="student-pill" id="hdrStudentInfo"></span>
+      </div>
+      <div class="header-actions">
+        <span id="syncChip" class="sync-chip saved" role="status" aria-live="polite">Saved ✓</span>
+        <button type="button" id="btnViToggle" class="btn btn-sm" aria-pressed="false">🇻🇳 VI: OFF</button>
+        <button type="button" id="btnMyFeedback" class="btn btn-sm">💬 Feedback <span id="fbBadge" class="chip chip-fb hidden">0</span></button>
+        <button type="button" id="btnChangeUser" class="btn btn-sm">Not you? Change</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Self-Test View (?selftest=1) -->
+    <section id="selfTestView" class="card hidden"></section>
+
+    <!-- Start / Identity Screen -->
+    <section id="startScreen" class="start-wrap hidden">
+      <div class="card unit-hero" id="startHero"></div>
+      <div class="card">
+        <h2 style="margin-top:0;">Enter your details to begin</h2>
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="inpName">Full name *</label>
+            <input id="inpName" class="form-control" type="text" required maxlength="100" autocomplete="name" placeholder="e.g. Nguyen Minh Anh">
+          </div>
+          <div class="form-group">
+            <label for="inpClass">Class *</label>
+            <select id="inpClass" class="form-control" required></select>
+          </div>
+          <div class="form-group hidden" id="otherClassWrap">
+            <label for="inpClassOther">Enter your class *</label>
+            <input id="inpClassOther" class="form-control" type="text" maxlength="30" placeholder="e.g. 9/5">
+          </div>
+          <div class="form-group" id="studentNumGroup">
+            <label for="inpNumber">Student number <span id="numReqTag" style="color:var(--muted);font-weight:400;">(optional)</span></label>
+            <input id="inpNumber" class="form-control" type="text" maxlength="25" placeholder="e.g. 14">
+          </div>
+          <div class="form-group">
+            <label for="inpEmail">Email (optional)</label>
+            <input id="inpEmail" class="form-control" type="email" maxlength="100" placeholder="student@example.com">
+          </div>
+          <div id="loginError" class="status-msg err hidden" role="alert"></div>
+          <button type="submit" id="btnStart" class="btn btn-primary" style="width:100%;">Start / Resume Unit</button>
+        </form>
+        <div class="privacy-box" id="privacyNoticeBox"></div>
+      </div>
+    </section>
+
+    <!-- Main Student Workspace -->
+    <section id="workspace" class="hidden">
+      <div id="celebrationHost" aria-live="polite"></div>
+
+      <!-- Unit Overview & Stage Map -->
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+          <div>
+            <strong id="wsUnitTitle">Citizenship: Being part of society</strong>
+            <div style="font-size:0.9rem;color:var(--muted);" id="wsScoreSummary"></div>
+          </div>
+          <button type="button" id="btnContinueStopped" class="btn btn-soft btn-sm">▶ Continue where I stopped</button>
+        </div>
+        <div class="progress-bar-track" aria-label="Unit progress">
+          <div id="unitProgressBar" class="progress-bar-fill" style="width:0%;"></div>
+        </div>
+        <div id="stageNav" class="stage-nav" role="tablist" aria-label="Unit stages"></div>
+      </div>
+
+      <!-- Active Stage Toolbar (Glossary button from Stage 1 onward) -->
+      <div id="stageToolbar" class="stage-toolbar">
+        <div>
+          <h2 id="stageHeading" style="margin:0;font-size:1.3rem;"></h2>
+          <div id="stagePurpose" style="color:var(--muted);font-size:0.95rem;"></div>
+        </div>
+        <button type="button" id="btnOpenGlossary" class="btn btn-glossary hidden">📖 Glossary & Flashcards</button>
+      </div>
+
+      <!-- Stage Content Host -->
+      <div id="stageHost"></div>
+    </section>
+  </main>
+
+  <!-- Glossary Side Drawer -->
+  <div id="glossaryDrawer" class="drawer-backdrop hidden" role="dialog" aria-modal="true" aria-label="Unit Glossary">
+    <div class="drawer-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;">
+        <h2 style="margin:0;">📖 Glossary</h2>
+        <button type="button" id="btnCloseGlossary" class="btn btn-sm">Close ✕</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <button type="button" id="tabGlossList" class="btn btn-primary btn-sm" style="flex:1;">Word List</button>
+        <button type="button" id="tabGlossCards" class="btn btn-sm" style="flex:1;">Flashcards</button>
+      </div>
+      <div id="glossListPane">
+        <input id="glossSearch" class="form-control" type="search" placeholder="Search English or Vietnamese..." style="margin-bottom:12px;">
+        <div id="glossItems"></div>
+      </div>
+      <div id="glossCardsPane" class="hidden">
+        <div id="flashcardHost"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Modal -->
+  <div id="feedbackModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="My Teacher Feedback">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="margin:0;">💬 My Teacher Feedback</h2>
+        <button type="button" id="btnCloseFeedback" class="btn btn-sm">Close ✕</button>
+      </div>
+      <div id="feedbackList"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal for Images -->
+  <div id="lightboxModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Full size image">
+    <div class="modal-box" style="width:min(900px,96%);text-align:center;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <strong id="lbCaption"></strong>
+        <button type="button" id="btnCloseLb" class="btn btn-sm">Close ✕</button>
+      </div>
+      <img id="lbImg" src="" alt="" style="max-width:100%;max-height:75vh;border-radius:10px;">
+      <div id="lbCredit" style="font-size:0.85rem;color:var(--muted);margin-top:6px;"></div>
+    </div>
+  </div>
+
+  <!-- Word Peek Popup -->
+  <div id="peekModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Word meaning">
+    <div class="modal-box" style="width:min(420px,94%);">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h3 id="peekWord" style="margin:0;"></h3>
+        <button type="button" id="btnClosePeek" class="btn btn-sm">✕</button>
+      </div>
+      <p id="peekEn" style="margin:10px 0 6px;"></p>
+      <p id="peekVi" style="margin:0 0 12px;color:var(--primary-dark);font-weight:600;"></p>
+      <button type="button" id="btnPeekAudio" class="btn btn-soft btn-sm">🔊 Listen</button>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const S = window.SharedApp;
+      const esc = S.escapeHtml;
+      const params = new URLSearchParams(window.location.search);
+      const IS_PREVIEW = params.get('preview') === '1';
+      const IS_SELFTEST = params.get('selftest') === '1';
+
+      /* ====================================================================
+       * 1. APPLICATION STATE
+       * ==================================================================== */
+      const state = {
+        content: null,
+        student: null,
+        showVi: false,
+        activeStageIndex: 0,
+        activeTaskId: '',
+        progress: {},      // { [taskId]: { stageId, taskId, status, bestScore, maxScore, attemptsCount, timeSpentSec, firstTryCorrect, lastAnswer } }
+        draftAnswers: {},  // { [taskId]: any }
+        feedback: [],
+        flashcards: {},    // { [glossaryId]: 'know' | 'practice' }
+        stageOverrides: {},
+        groupCode: '',
+        groupState: null,  // { group, members, fields }
+        classGroups: [],
+        pairCode: '',
+        audioPlays: {},    // { [taskId]: count }
+        taskTimers: {},    // { [taskId]: { startMs, countdownSec, running, intervalId } }
+        glossaryOpensByTask: {},
+        selectedChip: {},  // { [taskId]: word }
+        selectedMatchWord: {}, // { [taskId]: wordId }
+        lastGradeDetails: {},  // { [taskId]: gradeResult }
+        flashcardIndex: 0,
+        flashcardFlipped: false,
+        groupPollId: null,
+        recorders: {}
+      };
+
+      const LS_KEYS = {
+        STUDENT: 'cit_student_v1',
+        CONTENT: 'cit_content_v1',
+        QUEUE: 'cit_sync_queue_v1',
+        STATE_PREFIX: 'cit_state_'
+      };
+
+      /* ====================================================================
+       * 2. SYNC QUEUE & LOCAL PERSISTENCE (RULE 1.4)
+       * ==================================================================== */
+      let syncTimer = null;
+      let syncRetryMs = 1500;
+      let isSyncing = false;
+
+      function setSyncChip(mode) {
+        const el = document.getElementById('syncChip');
+        if (!el) return;
+        el.className = 'sync-chip ' + mode;
+        if (mode === 'saved') el.textContent = 'Saved ✓';
+        else if (mode === 'saving') el.textContent = 'Saving…';
+        else el.textContent = 'Offline – will sync';
+      }
+
+      function saveLocalState() {
+        if (IS_PREVIEW || !state.student) return;
+        try {
+          localStorage.setItem(LS_KEYS.STATE_PREFIX + state.student.studentKey, JSON.stringify({
+            progress: state.progress,
+            draftAnswers: state.draftAnswers,
+            flashcards: state.flashcards,
+            activeStageIndex: state.activeStageIndex,
+            groupCode: state.groupCode,
+            pairCode: state.pairCode,
+            audioPlays: state.audioPlays
+          }));
+        } catch (e) {}
+      }
+
+      function loadLocalState(studentKey) {
+        try {
+          const raw = localStorage.getItem(LS_KEYS.STATE_PREFIX + studentKey);
+          return raw ? JSON.parse(raw) : null;
+        } catch (e) { return null; }
+      }
+
+      function getQueue() {
+        try {
+          const raw = localStorage.getItem(LS_KEYS.QUEUE);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) { return []; }
+      }
+
+      function setQueue(arr) {
+        try { localStorage.setItem(LS_KEYS.QUEUE, JSON.stringify(arr)); } catch (e) {}
+      }
+
+      function enqueueSync(record) {
+        saveLocalState();
+        if (IS_PREVIEW || !state.student) return;
+        const q = getQueue();
+        q.push(Object.assign({
+          idempotencyKey: S.makeIdempotencyKey(state.student.studentKey, record.taskId || 'gen', record.attempt || 1),
+          timestamp: new Date().toISOString()
+        }, record));
+        setQueue(q);
+        setSyncChip(navigator.onLine ? 'saving' : 'offline');
+        clearTimeout(syncTimer);
+        syncTimer = setTimeout(flushSyncQueue, S.APP_CONFIG.SYNC_DEBOUNCE_MS);
+      }
+
+      async function flushSyncQueue(useKeepalive) {
+        if (IS_PREVIEW || !state.student || isSyncing) return;
+        const q = getQueue();
+        if (!q.length) { setSyncChip('saved'); return; }
+        if (!navigator.onLine) { setSyncChip('offline'); return; }
+
+        isSyncing = true;
+        setSyncChip('saving');
+        const batch = q.slice(0, 25);
+
+        try {
+          if (useKeepalive && navigator.sendBeacon) {
+            const payload = JSON.stringify({
+              action: 'syncBatch',
+              unitId: S.APP_CONFIG.UNIT_ID,
+              studentKey: state.student.studentKey,
+              clientId: S.getClientId(),
+              payload: { name: state.student.name, className: state.student.className, records: batch }
+            });
+            navigator.sendBeacon(S.APP_CONFIG.API_URL, new Blob([payload], { type: 'text/plain;charset=utf-8' }));
+            isSyncing = false;
+            return;
+          }
+
+          const res = await S.API.post('syncBatch', {
+            name: state.student.name,
+            className: state.student.className,
+            records: batch
+          }, { studentKey: state.student.studentKey });
+
+          const synced = new Set(res.syncedKeys || []);
+          const remaining = getQueue().filter(function (r) { return !synced.has(r.idempotencyKey); });
+          setQueue(remaining);
+          syncRetryMs = 1500;
+          setSyncChip(remaining.length ? 'saving' : 'saved');
+          if (res.newFeedbackCount > 0) updateFeedbackBadge(res.newFeedbackCount);
+          if (remaining.length) setTimeout(flushSyncQueue, 400);
+        } catch (err) {
+          setSyncChip('offline');
+          syncRetryMs = Math.min(30000, syncRetryMs * 2);
+          setTimeout(flushSyncQueue, syncRetryMs);
+        } finally {
+          isSyncing = false;
+        }
+      }
+
+      window.addEventListener('online', function () { flushSyncQueue(); });
+      window.addEventListener('offline', function () { setSyncChip('offline'); });
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'hidden') flushSyncQueue(true);
+      });
+      window.addEventListener('pagehide', function () { flushSyncQueue(true); });
+
+      /* ====================================================================
+       * 3. CONTENT LOADING (STATIC + VERSION CHECK + CACHE)
+       * ==================================================================== */
+      async function loadUnitContent() {
+        let localContent = null;
+        try {
+          const cached = localStorage.getItem(LS_KEYS.CONTENT);
+          if (cached) localContent = JSON.parse(cached);
+        } catch (e) {}
+
+        if (!localContent) {
+          const res = await fetch('./content.json', { cache: 'no-cache' });
+          if (!res.ok) throw new Error('Could not load content.json.');
+          localContent = await res.json();
+          try { localStorage.setItem(LS_KEYS.CONTENT, JSON.stringify(localContent)); } catch (e) {}
+        }
+
+        // Non-blocking live version check
+        try {
+          const verData = await S.API.get('getContentVersion');
+          if (verData && Number(verData.version) > Number(localContent.version || 0)) {
+            const live = await S.API.get('getContent');
+            if (live && live.content) {
+              localContent = live.content;
+              try { localStorage.setItem(LS_KEYS.CONTENT, JSON.stringify(localContent)); } catch (e) {}
+            }
+          }
+        } catch (e) {
+          // Offline or unconfigured backend — use bundled/cached content.json
+        }
+        return localContent;
+      }
+
+      /* ====================================================================
+       * 4. SELF-TEST PAGE (?selftest=1 — RULE 1.6)
+       * ==================================================================== */
+      async function runSelfTest() {
+        const el = document.getElementById('selfTestView');
+        el.classList.remove('hidden');
+        el.innerHTML = '<h2>System Self-Test</h2><p>Running checks...</p>';
+        const rows = [];
+        function addRow(name, ok, detail) {
+          rows.push('<tr style="background:' + (ok ? '#ecfdf5' : '#fef2f2') + ';">' +
+            '<td><strong>' + esc(name) + '</strong></td>' +
+            '<td style="font-weight:800;color:' + (ok ? '#15803d' : '#b91c1c') + ';">' + (ok ? 'PASS ✓' : 'FAIL ✕') + '</td>' +
+            '<td>' + esc(detail) + '</td></tr>');
+        }
+
+        // 1. localStorage
+        let lsOk = false;
+        try { localStorage.setItem('cit_test', '1'); lsOk = localStorage.getItem('cit_test') === '1'; localStorage.removeItem('cit_test'); } catch (e) {}
+        addRow('localStorage', lsOk, lsOk ? 'Read/write OK' : 'Blocked or unavailable');
+
+        // 2. content.json schema + AUTO keys
+        let content = null;
+        try {
+          const r = await fetch('./content.json', { cache: 'no-cache' });
+          content = await r.json();
+          const val = S.validateContent(content);
+          addRow('content.json Schema', val.valid, val.valid ? ('v' + content.version + ', ' + content.stages.length + ' stages') : val.errors.join(' | '));
+
+          let autoOk = true;
+          let autoCount = 0;
+          (content.stages || []).forEach(function (st) {
+            (st.tasks || []).forEach(function (t) {
+              if (t.gradingMode === 'AUTO') {
+                autoCount++;
+                const errs = S.TASK_REGISTRY[t.type].validate(t);
+                if (errs.length) autoOk = false;
+              }
+            });
+          });
+          addRow('AUTO Task Answer Keys', autoOk, autoCount + ' AUTO tasks checked');
+        } catch (e) {
+          addRow('content.json Load', false, e.message);
+        }
+
+        // 3. Media URLs check
+        if (content && content.media && content.media.images) {
+          const imgs = Object.values(content.media.images);
+          let imgPass = 0;
+          let imgEmpty = 0;
+          await Promise.all(imgs.map(function (im) {
+            return new Promise(function (resolve) {
+              if (!im.url) { imgEmpty++; resolve(); return; }
+              const i = new Image();
+              i.onload = function () { imgPass++; resolve(); };
+              i.onerror = function () { resolve(); };
+              i.src = im.url;
+            });
+          }));
+          addRow('Image URLs', imgEmpty === 0 && imgPass === imgs.length,
+            imgPass + '/' + imgs.length + ' loaded (' + imgEmpty + ' empty placeholders)');
+        }
+
+        // 4. Apps Script ping
+        try {
+          const ping = await S.API.get('ping');
+          addRow('Apps Script Ping', true, 'Connected · Server time: ' + ping.serverTime + ' · Live v' + ping.version);
+        } catch (e) {
+          addRow('Apps Script Ping', false, e.message);
+        }
+
+        // 5. SpeechSynthesis & MediaRecorder
+        const ttsOk = S.AudioManager.isAvailable();
+        const voices = ttsOk ? await S.AudioManager.loadVoicesAsync(1500) : [];
+        addRow('speechSynthesis (TTS)', ttsOk, ttsOk ? (voices.length + ' voices detected') : 'Not supported');
+
+        const mrOk = Boolean(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+        addRow('MediaRecorder (Voice)', mrOk, mrOk ? 'Supported' : 'Not supported (will fall back to typing)');
+
+        el.innerHTML = '<h2>System Self-Test</h2>' +
+          '<table class="data-table"><thead><tr><th>Check</th><th>Status</th><th>Details</th></tr></thead>' +
+          '<tbody>' + rows.join('') + '</tbody></table>' +
+          '<p style="margin-top:12px;"><a href="index.html" class="btn btn-primary">Open Student App</a></p>';
+      }
+
+      /* ====================================================================
+       * 5. STUDENT LOGIN & HEADER
+       * ==================================================================== */
+      function renderStartScreen() {
+        const m = state.content.meta;
+        document.getElementById('startHero').innerHTML =
+          '<div class="subtitle">' + esc(m.subtitle) + '</div>' +
+          '<h1>' + esc(m.title) + '</h1>' +
+          '<div class="guiding-q">' + esc(m.guidingQuestion) + '</div>' +
+          '<div class="hero-grid">' +
+            '<div class="hero-box"><h3>In this unit you will learn…</h3><ul>' +
+              (m.learnList || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') +
+            '</ul></div>' +
+            '<div class="hero-box"><h3>In this unit you will practise…</h3><ul>' +
+              (m.practiseList || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') +
+            '</ul></div>' +
+          '</div>' +
+          '<div style="margin-top:12px;font-size:0.9rem;opacity:0.92;">⏱ ' + esc(m.timeNote) + '</div>';
+
+        const classes = (m.settings && m.settings.classList) || ['9/1', '9/2', '9/3'];
+        const sel = document.getElementById('inpClass');
+        sel.innerHTML = '<option value="">-- Select your class --</option>' +
+          classes.map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('') +
+          '<option value="__OTHER__">Other</option>';
+
+        const priv = m.privacyNotice || { en: 'We collect your name, class, answers, and study time so your teacher can grade and give feedback.', vi: '' };
+        document.getElementById('privacyNoticeBox').innerHTML =
+          '<strong>Privacy notice:</strong> ' + esc(priv.en) +
+          (priv.vi ? '<div style="margin-top:4px;font-style:italic;">' + esc(priv.vi) + '</div>' : '');
+
+        document.getElementById('startScreen').classList.remove('hidden');
+      }
+
+      async function handleStudentLogin(ev) {
+        ev.preventDefault();
+        const errBox = document.getElementById('loginError');
+        errBox.classList.add('hidden');
+
+        const rawName = S.normalizeUnicode(document.getElementById('inpName').value);
+        const selClass = document.getElementById('inpClass').value;
+        const rawClass = selClass === '__OTHER__'
+          ? S.normalizeUnicode(document.getElementById('inpClassOther').value)
+          : S.normalizeUnicode(selClass);
+        const rawNum = S.normalizeUnicode(document.getElementById('inpNumber').value);
+        const rawEmail = S.normalizeUnicode(document.getElementById('inpEmail').value);
+
+        if (rawName.length < 2) {
+          errBox.textContent = 'Please enter your full name.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        if (!rawClass) {
+          errBox.textContent = 'Please choose or enter your class.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+
+        const cleanName = S.titleCaseName(rawName);
+        const studentKey = S.computeStudentKey(cleanName, rawClass, rawNum);
+        const btn = document.getElementById('btnStart');
+        btn.disabled = true;
+        btn.textContent = 'Loading your progress…';
+
+        let serverData = null;
+        try {
+          serverData = await S.API.post('studentInit', {
+            name: cleanName,
+            className: rawClass,
+            studentNumber: rawNum,
+            email: rawEmail
+          }, { studentKey: studentKey });
+        } catch (e) {
+          // Offline fallback: proceed locally
+          setSyncChip('offline');
+        }
+
+        btn.disabled = false;
+        btn.textContent = 'Start / Resume Unit';
+
+        if (serverData && serverData.duplicateNoNumber) {
+          errBox.textContent = 'Another student in your class has the same name. Please enter your Student Number to continue.';
+          errBox.classList.remove('hidden');
+          document.getElementById('numReqTag').textContent = '(required)';
+          document.getElementById('inpNumber').focus();
+          return;
+        }
+
+        state.student = (serverData && serverData.student) ? serverData.student : {
+          studentKey: studentKey,
+          name: cleanName,
+          className: rawClass,
+          studentNumber: rawNum,
+          email: rawEmail
+        };
+
+        try { localStorage.setItem(LS_KEYS.STUDENT, JSON.stringify(state.student)); } catch (e) {}
+        hydrateSession(serverData);
+        enterWorkspace();
+      }
+
+      function hydrateSession(serverData) {
+        const local = loadLocalState(state.student.studentKey);
+        if (local) {
+          state.progress = local.progress || {};
+          state.draftAnswers = local.draftAnswers || {};
+          state.flashcards = local.flashcards || {};
+          state.activeStageIndex = Number(local.activeStageIndex) || 0;
+          state.groupCode = local.groupCode || '';
+          state.pairCode = local.pairCode || '';
+          state.audioPlays = local.audioPlays || {};
+        }
+        if (serverData) {
+          (serverData.progress || []).forEach(function (p) {
+            const loc = state.progress[p.taskId];
+            if (!loc || (p.updatedAt && (!loc.updatedAt || p.updatedAt > loc.updatedAt))) {
+              state.progress[p.taskId] = p;
+              if (p.lastAnswer !== null && p.lastAnswer !== undefined) {
+                state.draftAnswers[p.taskId] = p.lastAnswer;
+              }
+            }
+          });
+          state.feedback = serverData.feedback || [];
+          if (serverData.flashcards) Object.assign(state.flashcards, serverData.flashcards);
+          state.stageOverrides = serverData.stageOverrides || {};
+          if (serverData.groupCode) state.groupCode = serverData.groupCode;
+          if (serverData.pairCode) state.pairCode = serverData.pairCode;
+        }
+      }
+
+      function enterWorkspace() {
+        document.getElementById('startScreen').classList.add('hidden');
+        document.getElementById('appHeader').classList.remove('hidden');
+        document.getElementById('workspace').classList.remove('hidden');
+
+        document.getElementById('hdrUnitTitle').textContent = state.content.meta.title;
+        document.getElementById('wsUnitTitle').textContent = state.content.meta.title;
+        document.getElementById('hdrStudentInfo').textContent =
+          state.student.name + ' · ' + state.student.className +
+          (state.student.studentNumber ? (' (#' + state.student.studentNumber + ')') : '');
+
+        const unread = state.feedback.filter(function (f) { return !f.isRead; }).length;
+        updateFeedbackBadge(unread);
+
+        renderStageNav();
+        renderActiveStage();
+        flushSyncQueue();
+      }
+
+      function updateFeedbackBadge(count) {
+        const b = document.getElementById('fbBadge');
+        if (!b) return;
+        if (count > 0) {
+          b.textContent = String(count);
+          b.classList.remove('hidden');
+        } else {
+          b.classList.add('hidden');
+        }
+      }
+
+      /* ====================================================================
+       * 6. STAGE MAP, PROGRESS & CELEBRATION
+       * ==================================================================== */
+      function computeOverallStats() {
+        let totalTasks = 0;
+        let doneTasks = 0;
+        let earnedPts = 0;
+        let maxPts = 0;
+        (state.content.stages || []).forEach(function (st) {
+          (st.tasks || []).forEach(function (t) {
+            totalTasks++;
+            const p = state.progress[t.id];
+            if (S.isTaskCompleted(t, p, st.unlockThreshold || 0)) doneTasks++;
+            if (t.points > 0) {
+              maxPts += Number(t.points);
+              if (p) earnedPts += Math.min(Number(t.points), Number(p.bestScore) || 0);
+            }
+          });
+        });
+        const pct = totalTasks ? Math.round((doneTasks / totalTasks) * 100) : 0;
+        const scorePct = maxPts ? Math.round((earnedPts / maxPts) * 100) : 0;
+        return { totalTasks: totalTasks, doneTasks: doneTasks, pct: pct, earnedPts: earnedPts, maxPts: maxPts, scorePct: scorePct };
+      }
+
+      function renderStageNav() {
+        const stats = computeOverallStats();
+        document.getElementById('unitProgressBar').style.width = stats.pct + '%';
+        document.getElementById('wsScoreSummary').textContent =
+          'Progress: ' + stats.doneTasks + '/' + stats.totalTasks + ' tasks (' + stats.pct + '%) · Score: ' +
+          stats.earnedPts + '/' + stats.maxPts + ' (' + stats.scorePct + '%)';
+
+        const nav = document.getElementById('stageNav');
+        nav.innerHTML = (state.content.stages || []).map(function (st, idx) {
+          const unlocked = IS_PREVIEW || S.isStageUnlocked(state.content, idx, state.progress, state.stageOverrides);
+          const reqTasks = (st.tasks || []).filter(function (t) { return t.required !== false; });
+          const allDone = reqTasks.length > 0 && reqTasks.every(function (t) {
+            return S.isTaskCompleted(t, state.progress[t.id], st.unlockThreshold || 0);
+          });
+          const cls = ['stage-tab'];
+          if (idx === state.activeStageIndex) cls.push('active');
+          if (allDone) cls.push('done');
+          if (!unlocked) cls.push('locked');
+          const icon = !unlocked ? '🔒' : (allDone ? '✓' : '○');
+          return '<button type="button" class="' + cls.join(' ') + '" data-stage-idx="' + idx + '" ' +
+            (unlocked ? '' : 'disabled aria-disabled="true"') + '>' +
+            '<span class="stage-tab-num">' + icon + ' Stage ' + st.order + '</span>' +
+            '<span class="stage-tab-name">' + esc(st.title) + '</span>' +
+          '</button>';
+        }).join('');
+      }
+
+      function showCelebration(stageTitle) {
+        const host = document.getElementById('celebrationHost');
+        host.innerHTML = '<div class="celebration-banner">' +
+          '<span>🎉 Stage completed: ' + esc(stageTitle) + '! The next stage is now unlocked.</span>' +
+          '<button type="button" class="btn btn-sm" id="btnDismissCeleb">Nice!</button>' +
+        '</div>';
+        const btn = document.getElementById('btnDismissCeleb');
+        if (btn) btn.onclick = function () { host.innerHTML = ''; };
+      }
+
+      function getTaskStatusChip(task, stage) {
+        const p = state.progress[task.id];
+        const hasFb = state.feedback.some(function (f) { return f.taskId === task.id; });
+        if (hasFb || (p && p.status === 'feedback_ready')) {
+          return '<span class="chip chip-fb">💬 Feedback ready</span>';
+        }
+        if (p && p.status === 'waiting_review') {
+          return '<span class="chip chip-wait">⏳ Waiting for teacher</span>';
+        }
+        if (S.isTaskCompleted(task, p, stage.unlockThreshold || 0)) {
+          const sc = task.points > 0 ? (' · ' + (p.bestScore || 0) + '/' + task.points) : '';
+          return '<span class="chip chip-done">✓ Done' + sc + '</span>';
+        }
+        if (p && p.status === 'in_progress') {
+          return '<span class="chip">✎ In progress</span>';
+        }
+        return '<span class="chip">○ Not started</span>';
+      }
+
+      /* ====================================================================
+       * 7. GLOSSARY DRAWER & FLASHCARDS (RULE 4.7)
+       * ==================================================================== */
+      function openGlossary(mode) {
+        document.getElementById('glossaryDrawer').classList.remove('hidden');
+        if (state.student && !IS_PREVIEW) {
+          const tid = state.activeTaskId || ('stage' + state.activeStageIndex);
+          state.glossaryOpensByTask[tid] = (state.glossaryOpensByTask[tid] || 0) + 1;
+          S.API.post('logGlossary', {
+            taskId: tid, actionType: 'open', word: '', rating: '', timestamp: new Date().toISOString()
+          }, { studentKey: state.student.studentKey }).catch(function () {});
+        }
+        switchGlossaryTab(mode || 'list');
+      }
+
+      function switchGlossaryTab(tab) {
+        const isList = tab === 'list';
+        document.getElementById('glossListPane').classList.toggle('hidden', !isList);
+        document.getElementById('glossCardsPane').classList.toggle('hidden', isList);
+        document.getElementById('tabGlossList').className = 'btn btn-sm ' + (isList ? 'btn-primary' : '');
+        document.getElementById('tabGlossCards').className = 'btn btn-sm ' + (!isList ? 'btn-primary' : '');
+        if (isList) renderGlossaryList('');
+        else renderFlashcard();
+      }
+
+      function renderGlossaryList(query) {
+        const q = S.normalizeUnicode(query).toLowerCase();
+        const list = (state.content.glossary || []).filter(function (g) {
+          if (!q) return true;
+          return g.word.toLowerCase().indexOf(q) !== -1 ||
+            g.meaningEn.toLowerCase().indexOf(q) !== -1 ||
+            g.meaningVi.toLowerCase().indexOf(q) !== -1;
+        });
+        document.getElementById('glossItems').innerHTML = list.map(function (g) {
+          return '<div class="card" style="padding:12px;margin-bottom:10px;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
+              '<div><strong>' + esc(g.word) + '</strong> <span style="color:var(--muted);">(' + esc(g.pos) + ')</span></div>' +
+              '<button type="button" class="btn btn-sm btn-soft" data-speak-word="' + esc(g.word) + '" data-audio-id="' + esc(g.audioId || '') + '">🔊</button>' +
+            '</div>' +
+            '<div style="margin-top:4px;">' + esc(g.meaningEn) + '</div>' +
+            '<div style="color:var(--primary-dark);font-weight:600;margin-top:2px;">🇻🇳 ' + esc(g.meaningVi) + '</div>' +
+          '</div>';
+        }).join('') || '<p>No matching words.</p>';
+      }
+
+      function renderFlashcard() {
+        const list = state.content.glossary || [];
+        if (!list.length) return;
+        const idx = ((state.flashcardIndex % list.length) + list.length) % list.length;
+        const item = list[idx];
+        const rating = state.flashcards[item.id] || '';
+        const flippedCount = Object.keys(state.flashcards).length;
+
+        document.getElementById('flashcardHost').innerHTML =
+          '<div style="display:flex;justify-content:space-between;font-size:0.9rem;color:var(--muted);">' +
+            '<span>Card ' + (idx + 1) + ' of ' + list.length + '</span>' +
+            '<span>Practised: ' + flippedCount + '/' + list.length + '</span>' +
+          '</div>' +
+          '<div class="flashcard" id="fcBox" tabindex="0" role="button">' +
+            (!state.flashcardFlipped
+              ? ('<div style="font-size:1.5rem;font-weight:800;">' + esc(item.word) + '</div>' +
+                 '<div style="color:var(--muted);margin-top:6px;">(' + esc(item.pos) + ') · Tap to flip</div>')
+              : ('<div style="font-size:1.1rem;font-weight:700;">' + esc(item.meaningEn) + '</div>' +
+                 '<div style="color:var(--primary-dark);font-weight:700;margin-top:8px;">🇻🇳 ' + esc(item.meaningVi) + '</div>')) +
+          '</div>' +
+          '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-sm btn-soft" data-speak-word="' + esc(item.word) + '">🔊 Listen</button>' +
+            '<button type="button" class="btn btn-sm ' + (rating === 'know' ? 'btn-success' : '') + '" data-fc-rate="know" data-fc-id="' + esc(item.id) + '">✓ I know it</button>' +
+            '<button type="button" class="btn btn-sm ' + (rating === 'practice' ? 'btn-primary' : '') + '" data-fc-rate="practice" data-fc-id="' + esc(item.id) + '">↻ Practise again</button>' +
+          '</div>' +
+          '<div style="display:flex;justify-content:space-between;margin-top:14px;">' +
+            '<button type="button" class="btn btn-sm" id="btnFcPrev">← Previous</button>' +
+            '<button type="button" class="btn btn-sm" id="btnFcNext">Next →</button>' +
+          '</div>';
+
+        document.getElementById('fcBox').onclick = function () {
+          state.flashcardFlipped = !state.flashcardFlipped;
+          if (!state.flashcards[item.id]) {
+            state.flashcards[item.id] = 'flipped';
+            syncFlashcardsState();
+          }
+          renderFlashcard();
+        };
+        document.getElementById('btnFcPrev').onclick = function () {
+          state.flashcardIndex--; state.flashcardFlipped = false; renderFlashcard();
+        };
+        document.getElementById('btnFcNext').onclick = function () {
+          state.flashcardIndex++; state.flashcardFlipped = false; renderFlashcard();
+        };
+      }
+
+      function syncFlashcardsState() {
+        enqueueSync({ recordType: 'flashcard', stageId: 'stage1', taskId: '__FLASHCARDS__', answer: state.flashcards });
+        // Update Task 1.1 card if currently visible
+        const t11 = document.getElementById('task-card-1.1');
+        if (t11) reRenderTaskById('1.1');
+      }
+
+      /* ====================================================================
+       * 8. MEDIA HELPERS (PICTURES, AUDIO BAR, VOICE RECORDER)
+       * ==================================================================== */
+      function renderPictureCard(picId) {
+        const pic = (state.content.media && state.content.media.images && state.content.media.images[picId]) ||
+          { id: picId, label: picId, url: '', alt: 'Picture', caption: '', credit: '' };
+        const hasUrl = Boolean(pic.url && String(pic.url).trim());
+        return '<figure class="pic-card" style="margin:0;" data-lightbox-pic="' + esc(picId) + '">' +
+          (hasUrl
+            ? '<img src="' + esc(pic.url) + '" alt="' + esc(pic.alt) + '" width="600" height="400" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.classList.remove(\'hidden\');">' +
+              '<div class="pic-placeholder hidden"><strong>' + esc(pic.label) + '</strong><span>' + esc(pic.alt) + '</span></div>'
+            : '<div class="pic-placeholder"><strong>' + esc(pic.label) + '</strong><span>' + esc(pic.alt) + '</span></div>') +
+          '<figcaption class="pic-caption"><strong>' + esc(pic.label) + ':</strong> ' + esc(pic.caption || pic.alt) + '</figcaption>' +
+        '</figure>';
+      }
+
+      function renderAudioBar(audioId, opts) {
+        const o = opts || {};
+        const aud = (state.content.media && state.content.media.audio && state.content.media.audio[audioId]) || {};
+        const playCount = state.audioPlays[o.limitKey || audioId] || 0;
+        const limit = Number(o.playLimit) || 0;
+        const maxed = limit > 0 && playCount >= limit;
+        return '<div class="audio-bar" data-audio-wrap="' + esc(audioId) + '">' +
+          '<button type="button" class="btn btn-primary btn-sm" data-play-audio="' + esc(audioId) + '" ' +
+            'data-limit-key="' + esc(o.limitKey || audioId) + '" data-play-limit="' + limit + '" ' + (maxed ? 'disabled' : '') + '>' +
+            '🔊 Listen</button>' +
+          '<button type="button" class="btn btn-sm" data-stop-audio="1">⏹ Stop</button>' +
+          '<select class="form-control" style="width:auto;min-height:36px;padding:4px 8px;" data-audio-rate="' + esc(audioId) + '" aria-label="Playback speed">' +
+            '<option value="1">1× Normal</option><option value="0.8">0.8× Slower</option>' +
+          '</select>' +
+          (limit > 0 ? '<span class="chip">Plays: ' + playCount + '/' + limit + '</span>' : '') +
+          '<span class="audio-status" style="font-size:0.85rem;color:var(--muted);" aria-live="polite"></span>' +
+        '</div>' +
+        (o.showTranscriptAccordion && aud.transcript
+          ? '<details class="accordion"><summary>Show transcript</summary><p style="margin:8px 0 0;">' + esc(aud.transcript) + '</p></details>'
+          : '');
+      }
+
+      function renderRecorderControl(taskId, slotId, existingUrl) {
+        const supported = Boolean(window.MediaRecorder && navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+        if (!supported) {
+          return '<div style="font-size:0.86rem;color:var(--muted);margin-top:6px;">🎤 Voice recording is not available on this device — please type your answer above.</div>';
+        }
+        return '<div class="audio-bar" style="margin-top:8px;" data-rec-box="' + esc(taskId + ':' + slotId) + '">' +
+          '<button type="button" class="btn btn-sm btn-soft" data-rec-toggle="1" data-task-id="' + esc(taskId) + '" data-slot-id="' + esc(slotId) + '">🎤 Record voice (max 60s)</button>' +
+          '<span class="rec-status" style="font-size:0.85rem;color:var(--muted);">' + (existingUrl ? 'Recording saved ✓' : '') + '</span>' +
+          (existingUrl ? '<a href="' + esc(existingUrl) + '" target="_blank" rel="noopener" class="btn btn-sm">▶ Play saved audio</a>' : '') +
+        '</div>';
+      }
+
+      async function toggleRecording(btn, taskId, slotId) {
+        const key = taskId + ':' + slotId;
+        const box = btn.closest('[data-rec-box]');
+        const statusEl = box ? box.querySelector('.rec-status') : null;
+
+        if (state.recorders[key] && state.recorders[key].state === 'recording') {
+          state.recorders[key].stop();
+          return;
+        }
+
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          const mimeCandidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
+          let mimeType = '';
+          for (let i = 0; i < mimeCandidates.length; i++) {
+            if (MediaRecorder.isTypeSupported(mimeCandidates[i])) { mimeType = mimeCandidates[i]; break; }
+          }
+          const rec = mimeType ? new MediaRecorder(stream, { mimeType: mimeType }) : new MediaRecorder(stream);
+          const chunks = [];
+          const startedAt = Date.now();
+          let secTimer = null;
+
+          rec.ondataavailable = function (e) { if (e.data && e.data.size > 0) chunks.push(e.data); };
+          rec.onstop = function () {
+            clearInterval(secTimer);
+            stream.getTracks().forEach(function (t) { t.stop(); });
+            btn.textContent = '🎤 Re-record (max 60s)';
+            const dur = Math.max(1, Math.round((Date.now() - startedAt) / 1000));
+            const blob = new Blob(chunks, { type: mimeType || 'audio/webm' });
+            const reader = new FileReader();
+            reader.onloadend = async function () {
+              if (statusEl) statusEl.textContent = 'Uploading (' + dur + 's)…';
+              try {
+                if (IS_PREVIEW) {
+                  if (statusEl) statusEl.textContent = 'Recorded locally (' + dur + 's) [Preview]';
+                  return;
+                }
+                const up = await S.API.post('uploadAudio', {
+                  taskId: taskId,
+                  mimeType: blob.type || 'audio/webm',
+                  durationSec: dur,
+                  base64: reader.result,
+                  fileName: taskId + '_' + slotId + '.webm'
+                }, { studentKey: state.student.studentKey, timeoutMs: 30000 });
+
+                if (!state.draftAnswers[taskId]) state.draftAnswers[taskId] = {};
+                if (!state.draftAnswers[taskId].audioUrls) state.draftAnswers[taskId].audioUrls = {};
+                state.draftAnswers[taskId].audioUrls[slotId] = up.url;
+                saveLocalState();
+                if (statusEl) statusEl.innerHTML = 'Saved ✓ <a href="' + esc(up.url) + '" target="_blank" rel="noopener">Open audio</a>';
+              } catch (err) {
+                if (statusEl) statusEl.textContent = 'Upload failed: ' + err.message;
+              }
+            };
+            reader.readAsDataURL(blob);
+          };
+
+          state.recorders[key] = rec;
+          rec.start();
+          btn.textContent = '⏹ Stop recording';
+          secTimer = setInterval(function () {
+            const elapsed = Math.floor((Date.now() - startedAt) / 1000);
+            if (statusEl) statusEl.textContent = 'Recording… ' + elapsed + 's / 60s';
+            if (elapsed >= S.APP_CONFIG.MAX_AUDIO_SEC) rec.stop();
+          }, 500);
+        } catch (err) {
+          if (statusEl) statusEl.textContent = 'Microphone permission denied or unavailable. You can type your answer instead.';
+        }
+      }
+      // === END CHUNK 1 ===
+     /* ====================================================================
+       * 9. STAGE RENDERING, SPLIT-SCREEN READING & TASK SHELL
+       * ==================================================================== */
+      function findTaskById(taskId) {
+        const stages = (state.content && state.content.stages) || [];
+        for (let i = 0; i < stages.length; i++) {
+          const tasks = stages[i].tasks || [];
+          for (let j = 0; j < tasks.length; j++) {
+            if (tasks[j].id === taskId) return { stage: stages[i], stageIndex: i, task: tasks[j] };
+          }
+        }
+        return null;
+      }
+
+      function renderActiveStage() {
+        const stage = state.content.stages[state.activeStageIndex];
+        if (!stage) return;
+
+        document.getElementById('stageHeading').textContent = 'Stage ' + stage.order + ' · ' + stage.title;
+        document.getElementById('stagePurpose').textContent = stage.purpose || '';
+
+        const glossBtn = document.getElementById('btnOpenGlossary');
+        if (stage.hasGlossaryButton) glossBtn.classList.remove('hidden');
+        else glossBtn.classList.add('hidden');
+
+        // Manage Stage 6 group polling
+        if (state.groupPollId) { clearInterval(state.groupPollId); state.groupPollId = null; }
+        if (stage.id === 'stage6' && state.groupCode && !IS_PREVIEW) {
+          refreshGroupState();
+          state.groupPollId = setInterval(function () {
+            if (document.visibilityState === 'visible') refreshGroupState();
+          }, S.APP_CONFIG.GROUP_POLL_MS);
+        }
+
+        const host = document.getElementById('stageHost');
+        let html = '';
+
+        // Stage 4 Sticky Remember Helper
+        if (stage.stickyHelper) {
+          const h = stage.stickyHelper;
+          html += '<div class="sticky-helper">' +
+            '<div>' + esc(h.introEn) + '</div>' +
+            (state.showVi && h.introVi ? '<div style="font-style:italic;color:#1e3a8a;margin-top:4px;">' + esc(h.introVi) + '</div>' : '') +
+            '<details class="accordion" open style="margin-top:8px;background:#fff;">' +
+              '<summary>📌 ' + esc(h.boxTitle || 'Remember') + '</summary>' +
+              '<div style="margin-top:8px;font-size:0.93rem;">' +
+                (h.boxLines || []).map(function (ln) { return '<div style="margin-bottom:4px;">' + esc(ln) + '</div>'; }).join('') +
+              '</div>' +
+            '</details>' +
+          '</div>';
+        }
+
+        const tasksHtml = (stage.tasks || []).map(function (t) {
+          return '<article class="task-card" id="task-card-' + esc(t.id) + '" data-task-id="' + esc(t.id) + '">' +
+            renderTaskCardInner(t, stage) +
+          '</article>';
+        }).join('');
+
+        // Stage 3 Split-Screen Reading (Rule 4.10)
+        if (stage.splitReading && stage.readingRef) {
+          html += '<button type="button" class="btn btn-soft mobile-reading-toggle" id="btnToggleSplitReading">📖 Show / Hide Reading Text</button>' +
+            '<div class="split-layout">' +
+              '<aside class="card split-reading-pane" id="splitReadingPane">' + renderSplitReadingHtml(stage.readingRef) + '</aside>' +
+              '<div>' + tasksHtml + '</div>' +
+            '</div>';
+        } else {
+          html += tasksHtml;
+        }
+
+        host.innerHTML = html;
+
+        // Draw canvas chart if Stage 6.1 is present
+        if (stage.id === 'stage6') {
+          drawSurveyChart();
+        }
+      }
+
+      function renderSplitReadingHtml(ref) {
+        const readStage = (state.content.stages || []).find(function (st) { return st.id === ref.stageId; });
+        const readTask = readStage && (readStage.tasks || []).find(function (t) { return t.type === 'reading_study'; });
+        if (!readTask || !readTask.config) return '<p>Reading text not found.</p>';
+
+        const cfg = readTask.config;
+        const allParas = [];
+        (cfg.parts || []).forEach(function (p) { (p.paragraphs || []).forEach(function (t) { allParas.push(t); }); });
+        const highlighted = S.highlightFirstOccurrences(allParas, state.content.glossary, cfg.highlightEnabled !== false);
+        let cursor = 0;
+
+        let out = '<h3 style="margin-top:0;">📖 Reading: Being a good citizen</h3>';
+        (cfg.parts || []).forEach(function (p) {
+          out += '<div class="reading-part"><h4>' + esc(p.title) + '</h4>';
+          (p.paragraphs || []).forEach(function (rawPara) {
+            const hlHtml = highlighted[cursor++];
+            out += '<p class="reading-para" data-raw-para="' + esc(rawPara.toLowerCase()) + '">' + hlHtml + '</p>';
+          });
+          if (p.callout) {
+            out += '<div class="callout-box"><strong>' + esc(p.callout.title) + '</strong> ' + esc(p.callout.text) + '</div>';
+          }
+          if (p.pictureId) {
+            out += '<div style="margin:10px 0;">' + renderPictureCard(p.pictureId) + '</div>';
+          }
+          out += '</div>';
+        });
+        return out;
+      }
+
+      function reRenderTaskById(taskId) {
+        const found = findTaskById(taskId);
+        if (!found) return;
+        const card = document.getElementById('task-card-' + taskId);
+        if (!card) return;
+        card.innerHTML = renderTaskCardInner(found.task, found.stage);
+        if (taskId === '6.1') drawSurveyChart();
+        renderStageNav();
+      }
+
+      function renderTaskCardInner(task, stage) {
+        const prog = state.progress[task.id] || {};
+        const timerObj = state.taskTimers[task.id] || {};
+        const showTimer = Boolean(timerObj.running);
+        const remSec = timerObj.countdownSec !== undefined ? timerObj.countdownSec : (Number(task.suggestedMinutes || 5) * 60);
+
+        let html = '<div class="task-header">' +
+          '<div>' +
+            '<h3 class="task-title">' + esc(task.id) + ' · ' + esc(task.title) + '</h3>' +
+            '<p class="task-purpose">' + esc(task.purpose) + '</p>' +
+          '</div>' +
+          '<div class="task-meta">' +
+            '<span class="chip">⏱ ~' + esc(task.suggestedMinutes || 5) + ' min</span>' +
+            (task.points > 0 ? '<span class="chip">★ ' + esc(task.points) + ' pts</span>' : '') +
+            getTaskStatusChip(task, stage) +
+            '<label class="timer-row">' +
+              '<input type="checkbox" data-timer-toggle="' + esc(task.id) + '" ' + (showTimer ? 'checked' : '') + '>' +
+              '<span>Enable timer</span>' +
+              (showTimer ? '<strong id="timer-val-' + esc(task.id) + '">' + S.formatDuration(remSec) + '</strong>' : '') +
+            '</label>' +
+          '</div>' +
+        '</div>';
+
+        // Instructions box (EN + VI toggle)
+        html += '<div class="instructions-box">' +
+          '<strong>Instructions:</strong> ' + esc(task.instructionsEn) +
+          (state.showVi && task.instructionsVi ? '<div class="vi-text">🇻🇳 ' + esc(task.instructionsVi) + '</div>' : '') +
+        '</div>';
+
+        if (task.instructionVideoUrl) {
+          html += '<div style="margin-bottom:12px;"><a href="' + esc(task.instructionVideoUrl) + '" target="_blank" rel="noopener" class="btn btn-sm btn-soft">🎬 Watch instruction video</a></div>';
+        }
+
+        // Teacher feedback inline banner if present
+        const fbList = state.feedback.filter(function (f) { return f.taskId === task.id; });
+        if (fbList.length) {
+          const latest = fbList[fbList.length - 1];
+          html += '<div class="status-msg ok" style="background:#f5f3ff;color:#4c1d95;border-color:#ddd6fe;">' +
+            '<strong>💬 Teacher feedback' + (latest.score !== null && latest.maxScore ? (' (' + latest.score + '/' + latest.maxScore + ')') : '') + ':</strong> ' +
+            esc(latest.comment || 'Graded.') +
+          '</div>';
+        }
+
+        // Timer gentle warning
+        if (timerObj.expired) {
+          html += '<div class="status-msg warn">⏱ Suggested time is up! Take your time to finish — nothing is auto-submitted.</div>';
+        }
+
+        // Task body by type
+        html += renderTaskBody(task, stage, prog);
+        return html;
+      }
+
+      /* ====================================================================
+       * 10. ALL 18 TASK TYPE RENDERERS
+       * ==================================================================== */
+      function renderTaskBody(task, stage, prog) {
+        const cfg = task.config || {};
+        const ans = state.draftAnswers[task.id] || {};
+        const grade = state.lastGradeDetails[task.id] || null;
+        const attempts = Number(prog.attemptsCount) || 0;
+        const limit = Number(task.attemptLimit) || 0; // 0 = Unlimited
+        const revealAt = Number(task.revealAfterAttempt) || 2;
+        const canReveal = (limit === 1 && attempts >= 1) || (attempts >= revealAt);
+        const canRetry = (limit === 0) || (attempts < limit);
+
+        switch (task.type) {
+          case 'info_page': {
+            return '<div><p>' + esc(cfg.bodyEn) + '</p>' +
+              (state.showVi && cfg.bodyVi ? '<p style="font-style:italic;color:var(--muted);">' + esc(cfg.bodyVi) + '</p>' : '') +
+              (cfg.audioId ? renderAudioBar(cfg.audioId, { showTranscriptAccordion: true }) : '') +
+              '<button type="button" class="btn btn-primary" data-submit-task="' + esc(task.id) + '">' + esc(cfg.confirmLabel || 'Mark as read') + '</button></div>';
+          }
+
+          case 'warmup_tick': {
+            const ticks = ans.ticks || {};
+            const showViVocab = Boolean(ans.showViVocab);
+            const checkedOnce = Boolean(ans.checkedOnce);
+            let h = '<div class="card" style="padding:14px;background:var(--surface-alt);">' +
+              '<strong>Step 1 – Look and listen</strong>' +
+              '<p style="margin:6px 0;">' + esc(cfg.step1En) + '</p>' +
+              (state.showVi && cfg.step1Vi ? '<p style="margin:0 0 8px;font-style:italic;color:var(--primary-dark);">' + esc(cfg.step1Vi) + '</p>' : '') +
+              '<div class="pic-grid">' + (cfg.pictureIds || []).map(renderPictureCard).join('') + '</div>' +
+              renderAudioBar(cfg.introAudioId, { showTranscriptAccordion: true }) +
+            '</div>';
+
+            h += '<div class="card" style="padding:14px;background:var(--surface-alt);">' +
+              '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">' +
+                '<strong>Step 2 – Vocabulary preview</strong>' +
+                '<button type="button" class="btn btn-sm btn-soft" data-toggle-vocab-vi="' + esc(task.id) + '">' +
+                  (showViVocab ? '🇻🇳 Hide Vietnamese Meanings' : '🇻🇳 Show Vietnamese Meanings') +
+                '</button>' +
+              '</div>' +
+              '<p style="margin:6px 0;">' + esc(cfg.step2En) + '</p>' +
+              (state.showVi && cfg.step2Vi ? '<p style="margin:0 0 8px;font-style:italic;color:var(--primary-dark);">' + esc(cfg.step2Vi) + '</p>' : '') +
+              '<div class="vocab-grid">' +
+                (cfg.vocab || []).map(function (v) {
+                  return '<div class="vocab-item">' +
+                    '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+                      '<strong>' + esc(v.word) + '</strong>' +
+                      '<button type="button" class="btn btn-sm btn-soft" style="min-height:34px;padding:4px 8px;" data-speak-word="' + esc(v.word) + '">🔊</button>' +
+                    '</div>' +
+                    (showViVocab ? '<div style="font-size:0.88rem;color:var(--primary-dark);">' + esc(v.vi) + '</div>' : '') +
+                  '</div>';
+                }).join('') +
+              '</div>' +
+            '</div>';
+
+            h += '<div class="card" style="padding:14px;background:var(--surface-alt);">' +
+              '<strong>Step 3 – Tick</strong>' +
+              '<p style="margin:6px 0;">' + esc(cfg.step3En) + '</p>' +
+              (state.showVi && cfg.step3Vi ? '<p style="margin:0 0 8px;font-style:italic;color:var(--primary-dark);">' + esc(cfg.step3Vi) + '</p>' : '') +
+              '<div class="vocab-grid">' +
+                (cfg.vocab || []).map(function (v) {
+                  const t = ticks[v.word] || { checked: false, where: '' };
+                  return '<div class="vocab-item">' +
+                    '<label style="display:flex;align-items:center;gap:8px;cursor:pointer;">' +
+                      '<input type="checkbox" style="min-height:22px;width:20px;height:20px;" data-wt-check="' + esc(v.word) + '" data-task-id="' + esc(task.id) + '" ' + (t.checked ? 'checked' : '') + '>' +
+                      '<strong>' + esc(v.word) + '</strong>' +
+                    '</label>' +
+                    (t.checked ? (
+                      '<select class="form-control" style="min-height:36px;padding:4px 8px;" data-wt-where="' + esc(v.word) + '" data-task-id="' + esc(task.id) + '">' +
+                        '<option value="">Where?</option>' +
+                        '<option value="pic1"' + (t.where === 'pic1' ? ' selected' : '') + '>Picture 1</option>' +
+                        '<option value="pic2"' + (t.where === 'pic2' ? ' selected' : '') + '>Picture 2</option>' +
+                        '<option value="both"' + (t.where === 'both' ? ' selected' : '') + '>Both</option>' +
+                      '</select>'
+                    ) : '') +
+                  '</div>';
+                }).join('') +
+              '</div>' +
+              '<button type="button" class="btn btn-primary" data-submit-task="' + esc(task.id) + '">Check</button>' +
+              (checkedOnce ? (
+                '<div class="status-msg ok" style="margin-top:12px;">' +
+                  '<strong>Teacher\'s suggestions — Did you find these too?</strong><br>' +
+                  '• Picture 1: ' + esc((cfg.suggestions && cfg.suggestions.pic1 || []).join(', ')) + '<br>' +
+                  '• Picture 2: ' + esc((cfg.suggestions && cfg.suggestions.pic2 || []).join(', ')) +
+                '</div>'
+              ) : '') +
+            '</div>';
+            return h;
+          }
+
+          case 'writing_audio': {
+            const texts = ans.texts || {};
+            const audioUrls = ans.audioUrls || {};
+            const submitted = Boolean(prog.status === 'waiting_review' || prog.status === 'feedback_ready' || prog.status === 'done');
+            let h = '';
+            if (cfg.softHintEn) {
+              h += '<div style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">💡 ' + esc(cfg.softHintEn) +
+                (state.showVi && cfg.softHintVi ? ' <em>(' + esc(cfg.softHintVi) + ')</em>' : '') + '</div>';
+            }
+            (cfg.questions || []).forEach(function (q, idx) {
+              const val = texts[q.id] || '';
+              const wc = S.countWords(val);
+              h += '<div class="form-group" style="padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-alt);">' +
+                '<label for="wa-' + esc(task.id + '-' + q.id) + '">' + (idx + 1) + '. ' + esc(q.promptEn) + '</label>' +
+                (q.starter ? '<div style="font-size:0.88rem;color:var(--muted);margin-bottom:6px;">Starter: <em>' + esc(q.starter) + '</em></div>' : '') +
+                '<textarea id="wa-' + esc(task.id + '-' + q.id) + '" class="form-control" data-wa-text="' + esc(q.id) + '" data-task-id="' + esc(task.id) + '" placeholder="' + esc(q.starter || 'Write your answer...') + '">' + esc(val) + '</textarea>' +
+                '<div style="font-size:0.84rem;color:' + (wc >= (cfg.minWords || 4) ? 'var(--success)' : 'var(--muted)') + ';margin-top:4px;">Words: ' + wc + ' (min ' + (cfg.minWords || 4) + ')</div>' +
+                (cfg.allowAudio ? renderRecorderControl(task.id, q.id, audioUrls[q.id] || '') : '') +
+              '</div>';
+            });
+            h += '<button type="button" class="btn btn-primary" data-submit-task="' + esc(task.id) + '">Submit to teacher</button>';
+            if (submitted && task.sampleAnswer && task.sampleAnswer.en) {
+              h += '<details class="accordion"><summary>Show a sample answer</summary><div style="margin-top:8px;white-space:pre-line;">' + esc(task.sampleAnswer.en) + '</div></details>';
+            }
+            return h;
+          }
+
+          case 'video_flashcards': {
+            const watched = Boolean(ans.watchedVideo);
+            const flippedCount = Object.keys(state.flashcards).length;
+            const minF = cfg.minFlashcards || 5;
+            let h = '';
+            if (cfg.videoUrl) {
+              h += '<div style="margin-bottom:12px;"><a href="' + esc(cfg.videoUrl) + '" target="_blank" rel="noopener" class="btn btn-primary">▶ Open Teacher Video</a></div>';
+            } else {
+              h += '<div class="callout-box">🎬 ' + esc(cfg.placeholderNote || 'Teacher video will appear here once added in the admin panel.') + '</div>';
+            }
+            h += '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;">' +
+              '<button type="button" class="btn ' + (watched ? 'btn-success' : 'btn-soft') + '" data-mark-watched="' + esc(task.id) + '">' +
+                (watched ? '✓ I watched the video' : 'Mark: I watched the video') +
+              '</button>' +
+              '<button type="button" class="btn btn-primary" data-open-flashcards="1">🃏 Practise Flashcards (' + flippedCount + '/' + minF + ')</button>' +
+            '</div>';
+            return h;
+          }
+
+          case 'matching': {
+            const pairs = ans.pairs || {};
+            const selWord = state.selectedMatchWord[task.id] || '';
+            const usedCodes = new Set(Object.values(pairs).filter(Boolean));
+            let h = '<div class="match-grid"><div><strong>Words</strong>';
+            (cfg.words || []).forEach(function (w) {
+              const code = pairs[w.id] || '';
+              const itemRes = grade && grade.items && grade.items[w.id];
+              const cls = ['match-row'];
+              if (selWord === w.id) cls.push('active');
+              if (itemRes) cls.push(itemRes.correct ? 'correct' : 'wrong');
+              h += '<div class="' + cls.join(' ') + '" data-match-word="' + esc(w.id) + '" data-task-id="' + esc(task.id) + '" tabindex="0">' +
+                '<span><strong>' + esc(w.id) + '.</strong> ' + esc(w.label) + '</span>' +
+                '<span style="display:inline-flex;align-items:center;gap:6px;">' +
+                  (code ? '<span class="chip">' + esc(code) + '</span><button type="button" class="btn btn-sm" style="min-height:30px;padding:2px 8px;" data-match-clear="' + esc(w.id) + '" data-task-id="' + esc(task.id) + '">Clear</button>' : '<span style="color:var(--muted);font-size:0.85rem;">Tap to pair</span>') +
+                '</span>' +
+              '</div>';
+            });
+            h += '</div><div><strong>Meanings</strong>';
+            (cfg.meanings || []).forEach(function (m) {
+              const isUsed = usedCodes.has(m.code);
+              h += '<div class="match-row ' + (isUsed ? 'used' : '') + '" data-match-meaning="' + esc(m.code) + '" data-task-id="' + esc(task.id) + '" tabindex="0">' +
+                '<span><strong>' + esc(m.code) + '.</strong> ' + esc(m.text) + '</span>' +
+              '</div>';
+            });
+            h += '</div></div>';
+            h += renderAutoFooter(task, grade, attempts, limit, canReveal, canRetry);
+            return h;
+          }
+
+          case 'reading_study': {
+            const opened = ans.openedParts || {};
+            const allParas = [];
+            (cfg.parts || []).forEach(function (p) { (p.paragraphs || []).forEach(function (t) { allParas.push(t); }); });
+            const hlParas = S.highlightFirstOccurrences(allParas, state.content.glossary, cfg.highlightEnabled !== false);
+            let cursor = 0;
+
+            let h = '';
+            (cfg.parts || []).forEach(function (p) {
+              const isOpen = opened[p.id] !== false; // default open on first visit, mark opened
+              opened[p.id] = true;
+              h += '<div class="card" style="padding:16px;background:var(--surface-alt);">' +
+                '<h4 style="margin:0 0 8px;color:var(--primary-dark);">' + esc(p.title) + '</h4>' +
+                (p.audioId ? renderAudioBar(p.audioId, { showTranscriptAccordion: false }) : '') +
+                '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start;margin-top:8px;">' +
+                  '<div>' +
+                    (p.paragraphs || []).map(function () { return '<p class="reading-para">' + hlParas[cursor++] + '</p>'; }).join('') +
+                    (p.callout ? '<div class="callout-box"><strong>' + esc(p.callout.title) + '</strong> ' + esc(p.callout.text) + '</div>' : '') +
+                  '</div>' +
+                  (p.pictureId ? '<div>' + renderPictureCard(p.pictureId) + '</div>' : '') +
+                '</div>' +
+              '</div>';
+            });
+
+            if (cfg.checkpoint) {
+              h += '<div class="card" style="padding:14px;border-color:var(--accent);background:var(--accent-soft);">' +
+                '<strong>Understanding checkpoint:</strong> ' + esc(cfg.checkpoint.question) +
+                '<details class="accordion" data-checkpoint-toggle="' + esc(task.id) + '" ' + (ans.checkpointOpened ? 'open' : '') + '>' +
+                  '<summary>Show model answer</summary>' +
+                  '<p style="margin:8px 0 0;font-weight:700;color:var(--accent);">' + esc(cfg.checkpoint.modelAnswer) + '</p>' +
+                '</details>' +
+              '</div>';
+            }
+
+            h += '<button type="button" class="btn btn-primary" data-submit-task="' + esc(task.id) + '">' +
+              (ans.finishedReading ? '✓ Finished reading' : 'I have finished reading') +
+            '</button>';
+            return h;
+          }
+
+          case 'fact_file_table': {
+            const gapsMap = {};
+            (cfg.gaps || []).forEach(function (g) { gapsMap[g.id] = g; });
+            let h = '<table class="data-table"><thead><tr><th>' + esc(cfg.headers[0]) + '</th><th>' + esc(cfg.headers[1]) + '</th></tr></thead><tbody>';
+            (cfg.rows || []).forEach(function (row) {
+              h += '<tr><td><strong>' + esc(row.label) + '</strong></td><td>' +
+                renderTemplateWithGaps(row.template, gapsMap, task.id, ans, grade, stage.splitReading) +
+              '</td></tr>';
+            });
+            h += '</tbody></table>';
+            h += renderAutoFooter(task, grade, attempts, limit, canReveal, canRetry);
+            return h;
+          }
+
+          case 'timeline_gaps': {
+            const gapsMap = {};
+            (cfg.gaps || []).forEach(function (g) { gapsMap[g.id] = g; });
+            let h = '<div class="timeline-grid">';
+            (cfg.columns || []).forEach(function (col) {
+              h += '<div class="timeline-col"><h4 style="margin:0 0 8px;color:var(--primary-dark);">' + esc(col.heading) + '</h4>' +
+                (col.items || []).map(function (it) {
+                  return '<div style="margin-bottom:8px;">' + renderTemplateWithGaps(it, gapsMap, task.id, ans, grade, stage.splitReading) + '</div>';
+                }).join('') +
+              '</div>';
+            });
+            h += '</div>';
+            h += renderAutoFooter(task, grade, attempts, limit, canReveal, canRetry);
+            return h;
+          }
+
+          case 'binary_classify': {
+            let h = '';
+            if (cfg.introEn) {
+              h += '<p style="margin-top:0;">' + esc(cfg.introEn) +
+                (state.showVi && cfg.introVi ? '<br><em style="color:var(--primary-dark);">' + esc(cfg.introVi) + '</em>' : '') + '</p>';
+            }
+            h += '<table class="data-table"><thead><tr><th>Action</th><th style="width:140px;">' + esc(cfg.labels.A) + ' or ' + esc(cfg.labels.B) + '?</th></tr></thead><tbody>';
+            (cfg.items || []).forEach(function (it, idx) {
+              const chosen = ans[it.id] || '';
+              const res = grade && grade.items && grade.items[it.id];
+              h += '<tr style="' + (res ? (res.correct ? 'background:#ecfdf5;' : 'background:#fef2f2;') : '') + '">' +
+                '<td><strong>' + (idx + 1) + '.</strong> ' + esc(it.text) +
+                  (res && !res.correct && it.sourceSentence ? ' <button type="button" class="btn btn-sm btn-soft" data-where-is="' + esc(it.sourceSentence) + '">Where is it?</button>' : '') +
+                '</td>' +
+                '<td><div class="gb-btns">' +
+                  '<button type="button" class="btn gb-btn ' + (chosen === cfg.labels.A ? 'selected' : '') + '" data-gb-pick="' + esc(it.id) + '" data-gb-val="' + esc(cfg.labels.A) + '" data-task-id="' + esc(task.id) + '">' + esc(cfg.labels.A) + '</button>' +
+                  '<button type="button" class="btn gb-btn ' + (chosen === cfg.labels.B ? 'selected' : '') + '" data-gb-pick="' + esc(it.id) + '" data-gb-val="' + esc(cfg.labels.B) + '" data-task-id="' + esc(task.id) + '">' + esc(cfg.labels.B) + '</button>' +
+                '</div></td>' +
+              '</tr>';
+            });
+            h += '</tbody></table>';
+            h += renderAutoFooter(task, grade, attempts, limit, canReveal, canRetry);
+            return h;
+          }
+
+          case 'select_and_explain': {
+            const entries = Array.isArray(ans.entries) ? ans.entries : [{ optionId: '', text: '' }, { optionId: '', text: '' }];
+            const submitted = Boolean(prog.status === 'waiting_review' || prog.status === 'feedback_ready' || prog.status === 'done');
+            let h = '<div class="callout-box" style="margin-top:0;"><strong>Example:</strong> ' + esc(cfg.exampleSentence) + '</div>';
+            for (let i = 0; i < (cfg.count || 2); i++) {
+              const e = entries[i] || { optionId: '', text: '' };
+              const wc = S.countWords(e.text);
+              const hasKw = !cfg.mustContain || String(e.text || '').toLowerCase().indexOf(cfg.mustContain.toLowerCase()) !== -1;
+              h += '<div class="form-group" style="padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-alt);">' +
+                '<label>Choice ' + (i + 1) + '</label>' +
+                '<select class="form-control" style="margin-bottom:8px;" data-se-opt="' + i + '" data-task-id="' + esc(task.id) + '">' +
+                  '<option value="">-- Choose an action --</option>' +
+                  (cfg.options || []).map(function (o) {
+                    return '<option value="' + esc(o.id) + '"' + (e.optionId === o.id ? ' selected' : '') + '>' + esc(o.id + '. ' + o.text) + '</option>';
+                  }).join('') +
+                '</select>' +
+                '<textarea class="form-control" data-se-txt="' + i + '" data-task-id="' + esc(task.id) + '" placeholder="' + esc(cfg.starter) + '">' + esc(e.text) + '</textarea>' +
+                '<div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">Words: ' + wc + ' (min ' + (cfg.minWords || 6) + ')' +
+                  (!hasKw && wc > 0 ? ' · <span style="color:var(--warn);">Tip: include "' + esc(cfg.mustContain) + '"</span>' : '') +
+                '</div>' +
+              '</div>';
+            }
+            h += '<button type="button" class="btn btn-primary" data-submit-task="' + esc(task.id) + '">Submit to teacher</button>';
+            if (submitted && Array.isArray(cfg.sampleAnswers) && cfg.sampleAnswers.length) {
+              h += '<details class="accordion"><summary>Show a sample answer</summary><ul style="margin:8px 0 0;">' +
+                cfg.sampleAnswers.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') +
+              '</ul></details>';
+            }
+            return h;
+          }
+
+          case 'listening_gaps': {
+            const gapsMap = {};
+            (cfg.gaps || []).forEach(function (g) { gapsMap[g.id] = g; });
+            const finished = S.isTaskCompleted(task, prog, stage.unlockThreshold || 0);
+            const aud = (state.content.media && state.content.media.audio && state.content.media.audio[cfg.audioId]) || {};
+            let h = renderAudioBar(cfg.audioId, {
+              limitKey: task.id,
+              playLimit: cfg.playLimit !== undefined ? cfg.playLimit : 3,
+              showTranscriptAccordion: false
+            });
+            h += '<div class="card" style="padding:14px;background:var(--surface-alt);line-height:2.1;">' +
+              renderTemplateWithGaps(cfg.summaryTemplate, gapsMap, task.id, ans, grade, false) +
+            '</div>';
+            h += renderAutoFooter(task, grade, attempts, limit, canReveal, canRetry);
+            if (finished && aud.transcript) {
+              h += '<details class="accordion"><summary>Show listening transcript</summary><p style="margin:8px 0 0;">' + esc(aud.transcript) + '</p></details>';
+            }
+            return h;
+          }
+
+          case 'mcq_instant': {
+            // Rule 4.4: instant feedback, changeable, no Submit button, no final score screen, no answer key
+            const finalChoices = ans.finalChoices || {};
+            const firstChoices = ans.firstChoices || {};
+            const qs = cfg.questions || [];
+            let firstCorrect = 0;
+            let answeredCount = 0;
+            qs.forEach(function (q) {
+              if (finalChoices[q.id]) answeredCount++;
+              if (firstChoices[q.id] && firstChoices[q.id] === q.key) firstCorrect++;
+            });
+
+            let h = '<div style="margin-bottom:10px;font-size:0.9rem;color:var(--muted);">First-try correct: <strong>' + firstCorrect + '/' + qs.length + '</strong> · Answered: ' + answeredCount + '/' + qs.length + '</div>';
+            qs.forEach(function (q, idx) {
+              const picked = finalChoices[q.id] || '';
+              const isRight = picked && picked === q.key;
+              h += '<div class="card" style="padding:14px;margin-bottom:12px;background:var(--surface-alt);">' +
+                '<div style="font-weight:700;margin-bottom:8px;">' + (idx + 1) + '. ' + esc(q.stem) + '</div>' +
+                (q.options || []).map(function (opt) {
+                  let cls = 'mcq-opt';
+                  if (picked === opt.code) cls += isRight ? ' selected-ok' : ' selected-err';
+                  return '<button type="button" class="' + cls + '" data-mcq-pick="' + esc(q.id) + '" data-mcq-opt="' + esc(opt.code) + '" data-task-id="' + esc(task.id) + '">' +
+                    '<strong>' + esc(opt.code) + '</strong><span>' + esc(opt.text) + '</span>' +
+                  '</button>';
+                }).join('') +
+                (picked ? (
+                  '<div class="status-msg ' + (isRight ? 'ok' : 'err') + '" aria-live="polite" style="margin-top:8px;">' +
+                    (isRight ? '✓ Correct! ' : '✕ Not quite — try another option. ') + esc(q.explanation || '') +
+                  '</div>'
+                ) : '') +
+              '</div>';
+            });
+            return h;
+          }
+
+          case 'wordbank_verbs': {
+            const gapsMap = {};
+            (cfg.gaps || []).forEach(function (g) { gapsMap[g.id] = g; });
+            const usedWords = new Set(Object.values(ans).map(function (v) { return S.normalizeAnswer(v); }));
+            const selChip = state.selectedChip[task.id] || '';
+
+            let h = '<div><strong>Word box</strong> <span style="font-size:0.86rem;color:var(--muted);">(tap a word, then tap a box — or type directly)</span></div>' +
+              '<div class="word-bank">' +
+                (cfg.wordBank || []).map(function (w) {
+                  const isUsed = usedWords.has(S.normalizeAnswer(w));
+                  const isSel = selChip === w;
+                  return '<button type="button" class="wb-chip ' + (isSel ? 'selected' : '') + (isUsed ? ' used' : '') + '" data-wb-chip="' + esc(w) + '" data-task-id="' + esc(task.id) + '">' + esc(w) + '</button>';
+                }).join('') +
+              '</div>';
+
+            h += '<ol style="padding-left:20px;line-height:2.2;">' +
+              (cfg.sentences || []).map(function (s) {
+                return '<li style="margin-bottom:8px;">' + renderTemplateWithGaps(s.template, gapsMap, task.id, ans, grade, false) + '</li>';
+              }).join('') +
+            '</ol>';
+
+            if (cfg.extraWordPrompt) {
+              h += '<div style="margin-top:10px;padding:10px;background:var(--surface-alt);border-radius:10px;">' +
+                renderTemplateWithGaps(cfg.extraWordPrompt, gapsMap, task.id, ans, grade, false) +
+              '</div>';
+            }
+            h += renderAutoFooter(task, grade, attempts, limit, canReveal, canRetry);
+            return h;
+          }
+
+          case 'live_speaking': {
+            const prep = ans.prep || {};
+            const sc = ans.selfCheck || {};
+            const conf = Number(ans.confidence) || 3;
+            const audioUrls = ans.audioUrls || {};
+            let h = '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">' +
+              '<input type="text" class="form-control" style="max-width:180px;" id="inpPairCode" value="' + esc(state.pairCode) + '" placeholder="Pair code (e.g. P01)">' +
+              '<button type="button" class="btn btn-soft btn-sm" data-join-pair="1">Join / Save Pair</button>' +
+            '</div>';
+
+            h += '<div class="pic-grid">' +
+              '<div class="card" style="padding:14px;background:var(--primary-soft);"><strong>Role A · Reporter</strong><p style="margin:6px 0 0;font-size:0.92rem;">Ask the 4 full questions below clearly. Listen to your partner, then swap roles.</p></div>' +
+              '<div class="card" style="padding:14px;background:var(--accent-soft);"><strong>Role B · Student</strong><p style="margin:6px 0 0;font-size:0.92rem;">Answer each question using <em>should / should not</em> + base verb (max ' + esc(cfg.maxPrepWords || 12) + ' words).</p></div>' +
+            '</div>';
+
+            (cfg.questions || []).forEach(function (q, idx) {
+              const pVal = prep[q.id] || '';
+              h += '<div class="form-group" style="padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface-alt);">' +
+                '<div style="font-weight:700;">' + (idx + 1) + '. ' + esc(q.question) + '</div>' +
+                (q.modelAnswer ? '<div style="font-size:0.86rem;color:var(--accent);margin:3px 0;">Model: ' + esc(q.modelAnswer) + '</div>' : '') +
+                '<input type="text" class="form-control" style="margin-top:6px;" data-ls-prep="' + esc(q.id) + '" data-task-id="' + esc(task.id) + '" value="' + esc(pVal) + '" placeholder="Optional prep note (max 12 words)...">' +
+              '</div>';
+            });
+
+            if (cfg.allowPracticeAudio) {
+              h += renderRecorderControl(task.id, 'practice', audioUrls.practice || '');
+            }
+
+            h += '<div class="card" style="padding:14px;margin-top:12px;background:var(--surface-alt);">' +
+              '<strong>After the live session — Self-check</strong>' +
+              (cfg.selfCheckItems || []).map(function (label, idx) {
+                const k = 'c' + idx;
+                return '<label style="display:flex;align-items:center;gap:8px;margin-top:6px;">' +
+                  '<input type="checkbox" style="min-height:20px;width:18px;height:18px;" data-ls-sc="' + k + '" data-task-id="' + esc(task.id) + '" ' + (sc[k] ? 'checked' : '') + '>' +
+                  '<span>' + esc(label) + '</span>' +
+                '</label>';
+              }).join('') +
+              '<div style="margin-top:10px;"><label><strong>Confidence (1–5):</strong> <span id="confVal">' + conf + '</span>/5</label>' +
+                '<input type="range" min="1" max="5" value="' + conf + '" data-ls-conf="' + esc(task.id) + '" style="width:100%;max-width:260px;display:block;">' +
+              '</div>' +
+            '</div>';
+
+            h += '<button type="button" class="btn btn-primary" data-submit-task="' + esc(task.id) + '">Save Self-Check</button>';
+            return h;
+          }
+
+          case 'project_survey': return renderProject61(task, cfg);
+          case 'project_sort': return renderProject62(task, cfg);
+          case 'project_poster': return renderProject63(task, cfg);
+          case 'project_peer': return renderProject64(task, cfg);
+
+          default:
+            return '<p>Unsupported task type: ' + esc(task.type) + '</p>';
+        }
+      }
+
+      function renderTemplateWithGaps(template, gapsMap, taskId, ans, grade, showWhereBtn) {
+        const parts = String(template || '').split(/(\{\{[^}]+\}\})/g);
+        return parts.map(function (part) {
+          const m = part.match(/^\{\{([^}]+)\}\}$/);
+          if (!m) return esc(part);
+          const gid = m[1];
+          const spec = gapsMap[gid] || { id: gid };
+          const val = ans[gid] || '';
+          const res = grade && grade.items && grade.items[gid];
+          let cls = 'gap-input';
+          if (res) cls += res.correct ? ' correct' : (res.almost ? ' almost' : ' wrong');
+          return '<span style="display:inline-block;vertical-align:top;">' +
+            '<input type="text" class="' + cls + '" data-gap-id="' + esc(gid) + '" data-task-id="' + esc(taskId) + '" value="' + esc(val) + '" ' +
+              'aria-label="Gap ' + esc(gid) + '" placeholder="Type here...">' +
+            (res && !res.correct ? '<span class="gap-msg ' + (res.almost ? 'warn' : 'err') + '">' + esc(res.message) +
+              (showWhereBtn && spec.sourceSentence ? ' <button type="button" class="btn btn-sm btn-soft" style="min-height:28px;padding:2px 8px;" data-where-is="' + esc(spec.sourceSentence) + '">Where is it?</button>' : '') +
+            '</span>' : '') +
+          '</span>';
+        }).join('');
+      }
+
+      function renderAutoFooter(task, grade, attempts, limit, canReveal, canRetry) {
+        let h = '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;">';
+        if (canRetry) {
+          h += '<button type="button" class="btn btn-primary" data-submit-task="' + esc(task.id) + '">' +
+            (attempts > 0 ? 'Try again' : 'Check answers') + '</button>';
+        }
+        if (attempts > 0 && canReveal) {
+          h += '<button type="button" class="btn btn-soft" data-finish-auto="' + esc(task.id) + '">Finish task</button>';
+        }
+        if (limit > 0) {
+          h += '<span class="chip">Attempts: ' + attempts + '/' + limit + '</span>';
+        } else if (attempts > 0) {
+          h += '<span class="chip">Attempts: ' + attempts + ' (Unlimited)</span>';
+        }
+        h += '</div>';
+
+        if (grade) {
+          h += '<div class="status-msg ' + (grade.score === grade.maxScore ? 'ok' : 'warn') + '" aria-live="polite">' +
+            'Score: <strong>' + grade.score + ' / ' + grade.maxScore + '</strong>' +
+            (!canReveal && grade.score < grade.maxScore ? ' — Review the red boxes and try again!' : '') +
+          '</div>';
+        }
+
+        if (canReveal) {
+          const shortKey = S.TASK_REGISTRY[task.type].formatShortKey(task);
+          if (shortKey) {
+            h += '<details class="accordion"><summary>Show answers</summary><div style="margin-top:8px;font-weight:600;">' + esc(shortKey) + '</div></details>';
+          }
+        }
+        return h;
+      }
+
+      /* ====================================================================
+       * 11. STAGE 6 PROJECT RENDERERS (6.1, 6.2, 6.3, 6.4)
+       * ==================================================================== */
+      function isSubmissionRequired() {
+        const s = state.content.meta && state.content.meta.settings;
+        return s ? s.submissionRequired !== false : true;
+      }
+
+      function getGroupFieldVal(key, fallback) {
+        if (state.groupState && state.groupState.fields && state.groupState.fields[key]) {
+          return state.groupState.fields[key].value;
+        }
+        const local = state.draftAnswers['stage6_fields'] || {};
+        return local[key] !== undefined ? local[key] : fallback;
+      }
+
+      function renderGroupBanner() {
+        const members = (state.groupState && state.groupState.members) || [];
+        return '<div class="card" style="padding:12px;background:var(--primary-soft);margin-bottom:14px;">' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
+            '<strong>Group Setup:</strong>' +
+            '<input type="text" id="inpGroupCode" class="form-control" style="max-width:130px;" value="' + esc(state.groupCode) + '" placeholder="e.g. G01">' +
+            '<input type="text" id="inpGroupRole" class="form-control" style="max-width:160px;" placeholder="Your role (e.g. Leader)">' +
+            '<button type="button" class="btn btn-primary btn-sm" data-join-group="1">Join / Create Group</button>' +
+          '</div>' +
+          (members.length ? '<div style="margin-top:8px;font-size:0.9rem;"><strong>Members:</strong> ' +
+            members.map(function (m) { return esc(m.name + ' (' + m.role + ')'); }).join(' · ') + '</div>' : '') +
+        '</div>';
+      }
+
+      function renderProject61(task, cfg) {
+        const subReq = isSubmissionRequired();
+        const minResp = (state.content.meta.settings && state.content.meta.settings.minSurveyStudents) || cfg.minRespondents || 15;
+        const rows = getGroupFieldVal('survey_rows', [
+          { q: '', a: 0, s: 0, n: 0 },
+          { q: '', a: 0, s: 0, n: 0 },
+          { q: '', a: 0, s: 0, n: 0 },
+          { q: '', a: 0, s: 0, n: 0 }
+        ]);
+        const respondents = Number(getGroupFieldVal('survey_respondents', minResp)) || minResp;
+
+        let h = renderGroupBanner();
+        if (!subReq) {
+          h += '<div class="status-msg warn">Submission is turned OFF by your teacher. Below is a read-only sample frame for your group.</div>';
+        }
+
+        h += '<div style="margin-bottom:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">' +
+          '<label><strong>Number of students asked (min ' + minResp + '):</strong></label>' +
+          '<input type="number" min="' + minResp + '" class="form-control" style="max-width:100px;" id="inpSurveyTotal" value="' + respondents + '" ' + (subReq ? '' : 'disabled') + '>' +
+          (subReq ? '<button type="button" class="btn btn-soft btn-sm" data-insert-suggested="1">✨ Insert 4 Suggested Questions</button>' : '') +
+        '</div>';
+
+        h += '<table class="data-table"><thead><tr><th>Our survey question</th><th>Always</th><th>Sometimes</th><th>Never</th><th>Total</th></tr></thead><tbody>' +
+          '<tr style="background:#f8fafc;"><td><em>' + esc(cfg.exampleQuestion) + '</em></td><td>—</td><td>—</td><td>—</td><td>Example</td></tr>';
+
+        rows.forEach(function (r, idx) {
+          const tot = (Number(r.a) || 0) + (Number(r.s) || 0) + (Number(r.n) || 0);
+          const valid = tot === respondents && respondents >= minResp;
+          h += '<tr>' +
+            '<td><input type="text" class="form-control" data-sv-q="' + idx + '" value="' + esc(r.q) + '" placeholder="Question ' + (idx + 1) + ' (How often...?)" ' + (subReq ? '' : 'disabled') + '></td>' +
+            ['a', 's', 'n'].map(function (col) {
+              const v = Number(r[col]) || 0;
+              const pct = tot > 0 ? Math.round((v / tot) * 100) + '%' : '0%';
+              return '<td><div class="tally-ctrl">' +
+                (subReq ? '<button type="button" class="btn tally-btn" data-sv-delta="-1" data-sv-row="' + idx + '" data-sv-col="' + col + '">−</button>' : '') +
+                '<strong>' + v + '</strong>' +
+                (subReq ? '<button type="button" class="btn tally-btn" data-sv-delta="1" data-sv-row="' + idx + '" data-sv-col="' + col + '">+</button>' : '') +
+              '</div><div style="font-size:0.8rem;color:var(--muted);">' + pct + '</div></td>';
+            }).join('') +
+            '<td style="font-weight:700;color:' + (valid ? 'var(--success)' : 'var(--warn)') + ';">' + tot + '/' + respondents + '</td>' +
+          '</tr>';
+        });
+        h += '</tbody></table>';
+
+        h += '<div style="margin-top:12px;">' +
+          '<canvas id="surveyChartCanvas" width="760" height="320" style="width:100%;max-width:760px;border:1px solid var(--border);border-radius:10px;background:#fff;"></canvas>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">' +
+            (subReq ? '<button type="button" class="btn btn-primary btn-sm" data-save-survey="1">Save Survey Data</button>' : '') +
+            '<button type="button" class="btn btn-soft btn-sm" data-download-chart="1">⬇ Download chart (PNG)</button>' +
+          '</div>' +
+        '</div>';
+        return h;
+      }
+
+      function drawSurveyChart() {
+        const canvas = document.getElementById('surveyChartCanvas');
+        if (!canvas || !canvas.getContext) return;
+        const ctx = canvas.getContext('2d');
+        const rows = getGroupFieldVal('survey_rows', []);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = '#142033';
+        ctx.font = 'bold 16px system-ui, sans-serif';
+        ctx.fillText('Class Survey Results', 20, 28);
+
+        // Legend
+        const colors = { a: '#15803d', s: '#d97706', n: '#dc2626' };
+        const labels = { a: 'Always', s: 'Sometimes', n: 'Never' };
+        let lx = 500;
+        ['a', 's', 'n'].forEach(function (k) {
+          ctx.fillStyle = colors[k];
+          ctx.fillRect(lx, 15, 14, 14);
+          ctx.fillStyle = '#142033';
+          ctx.font = '13px system-ui, sans-serif';
+          ctx.fillText(labels[k], lx + 18, 27);
+          lx += 88;
+        });
+
+        const maxVal = Math.max(15, ...rows.map(function (r) { return Math.max(r.a || 0, r.s || 0, r.n || 0); }));
+        const chartH = 210;
+        const baseY = 265;
+        const groupW = 165;
+
+        rows.forEach(function (r, idx) {
+          const x0 = 45 + idx * groupW;
+          ['a', 's', 'n'].forEach(function (k, ki) {
+            const val = Number(r[k]) || 0;
+            const bh = Math.round((val / maxVal) * chartH);
+            const bx = x0 + ki * 38;
+            ctx.fillStyle = colors[k];
+            ctx.fillRect(bx, baseY - bh, 30, bh);
+            ctx.fillStyle = '#142033';
+            ctx.font = '12px system-ui, sans-serif';
+            ctx.fillText(String(val), bx + 8, baseY - bh - 5);
+          });
+          ctx.fillStyle = '#52627a';
+          ctx.font = 'bold 13px system-ui, sans-serif';
+          ctx.fillText('Q' + (idx + 1), x0 + 42, baseY + 22);
+        });
+      }
+
+      function renderProject62(task, cfg) {
+        const subReq = isSubmissionRequired();
+        const sortData = getGroupFieldVal('sort_ideas', { often: [], more: [], other: [] });
+        let h = '<div class="timeline-grid">';
+        (cfg.columns || []).forEach(function (col) {
+          const list = sortData[col.id] || [];
+          h += '<div class="timeline-col"><h4 style="margin:0 0 8px;">' + esc(col.title) + '</h4>' +
+            '<div class="chip-list">' +
+              list.map(function (txt, idx) {
+                return '<span class="idea-chip">' + esc(txt) +
+                  (subReq ? ' <button type="button" style="border:none;background:none;cursor:pointer;min-height:auto;padding:0 4px;" data-del-idea="' + esc(col.id) + '" data-idea-idx="' + idx + '">✕</button>' : '') +
+                '</span>';
+              }).join('') +
+            '</div>' +
+            (subReq ? (
+              '<div style="display:flex;gap:6px;margin-top:10px;">' +
+                '<input type="text" class="form-control" id="inp-idea-' + esc(col.id) + '" placeholder="Add an idea...">' +
+                '<button type="button" class="btn btn-soft btn-sm" data-add-idea="' + esc(col.id) + '">Add</button>' +
+              '</div>'
+            ) : '') +
+          '</div>';
+        });
+        h += '</div>';
+        return h;
+      }
+
+      function renderProject63(task, cfg) {
+        const subReq = isSubmissionRequired();
+        const deadline = (state.content.meta.deadlines && state.content.meta.deadlines.project) || '30/12/2026';
+        const checklist = getGroupFieldVal('poster_checklist', []);
+        const grp = state.groupState && state.groupState.group;
+
+        let h = '<div class="pic-grid">' +
+          '<div class="card" style="padding:14px;background:var(--surface-alt);"><strong>Your poster must have:</strong><ul>' +
+            (cfg.requirements || []).map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') +
+          '</ul></div>' +
+          '<div class="card" style="padding:14px;background:var(--surface-alt);"><strong>Useful language:</strong><ul>' +
+            (cfg.usefulLanguage || []).map(function (u) { return '<li>' + esc(u) + '</li>'; }).join('') +
+          '</ul></div>' +
+        '</div>';
+
+        h += '<div class="card" style="padding:14px;background:var(--surface-alt);"><strong>Grading Rubric (20 points)</strong>' +
+          '<table class="data-table"><thead><tr><th>Criterion</th><th>Max Points</th></tr></thead><tbody>' +
+            (cfg.rubric || []).map(function (r) { return '<tr><td>' + esc(r.label) + '</td><td><strong>' + esc(r.maxScore) + '</strong></td></tr>'; }).join('') +
+          '</tbody></table></div>';
+
+        h += '<div class="card" style="padding:14px;background:var(--surface-alt);"><strong>Checklist</strong>' +
+          (cfg.checklist || []).map(function (c, idx) {
+            const chk = checklist.indexOf(idx) !== -1;
+            return '<label style="display:flex;align-items:center;gap:8px;margin-top:6px;">' +
+              '<input type="checkbox" style="min-height:20px;width:18px;height:18px;" data-p63-chk="' + idx + '" ' + (chk ? 'checked' : '') + (subReq ? '' : ' disabled') + '>' +
+              '<span>' + esc(c) + '</span>' +
+            '</label>';
+          }).join('') +
+        '</div>';
+
+        if (subReq) {
+          h += '<div class="card" style="padding:14px;border-color:var(--primary);">' +
+            '<strong>Submit your group poster or leaflet</strong> · Deadline: <span class="chip">' + esc(deadline) + '</span>' +
+            (grp && grp.status === 'submitted' ? '<div class="status-msg ok">Submitted ✓ <a href="' + esc(grp.submissionUrl) + '" target="_blank" rel="noopener">View submission</a></div>' : '') +
+            '<div class="form-group" style="margin-top:10px;">' +
+              '<label for="inpPosterLink">Paste Canva / Google Drive link</label>' +
+              '<input id="inpPosterLink" class="form-control" type="url" value="' + esc(grp ? grp.submissionUrl : '') + '" placeholder="https://...">' +
+            '</div>' +
+            '<div class="form-group">' +
+              '<label for="inpPosterFile">Or upload image/PDF (max ' + esc(cfg.maxFileMB || 10) + ' MB)</label>' +
+              '<input id="inpPosterFile" class="form-control" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf">' +
+            '</div>' +
+            '<button type="button" class="btn btn-primary" data-submit-poster="1">Submit Group Project</button>' +
+          '</div>';
+        }
+        return h;
+      }
+
+      function renderProject64(task, cfg) {
+        let h = '<div style="margin-bottom:12px;"><button type="button" class="btn btn-primary" data-load-class-groups="1">👥 Load Class Groups</button></div>';
+        if (!state.classGroups.length) {
+          h += '<p style="color:var(--muted);">Click "Load Class Groups" during your meet-up to view classmates\' posters and give feedback.</p>';
+          return h;
+        }
+        state.classGroups.forEach(function (g) {
+          const isMine = state.groupCode && g.groupCode.toUpperCase() === state.groupCode.toUpperCase();
+          h += '<div class="card" style="padding:14px;background:var(--surface-alt);">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
+              '<strong>Group ' + esc(g.groupCode) + (isMine ? ' (Your Group)' : '') + '</strong>' +
+              (g.submissionUrl ? '<a href="' + esc(g.submissionUrl) + '" target="_blank" rel="noopener" class="btn btn-sm btn-soft">🖼 View Poster</a>' : '<span class="chip">Not submitted yet</span>') +
+            '</div>';
+
+          if (isMine) {
+            h += '<div style="margin-top:10px;"><strong>Feedback received by your group:</strong>' +
+              (g.receivedFeedback && g.receivedFeedback.length
+                ? g.receivedFeedback.map(function (f) {
+                  return '<div class="card" style="padding:10px;margin-top:8px;">' +
+                    '<div>⭐ <strong>Star 1:</strong> ' + esc(f.star1) + '</div>' +
+                    '<div>⭐ <strong>Star 2:</strong> ' + esc(f.star2) + '</div>' +
+                    '<div>🌟 <strong>Wish:</strong> ' + esc(f.wish) + '</div>' +
+                    '<div style="font-size:0.86rem;color:var(--muted);margin-top:4px;">Peer rubric score: ' + esc(f.totalScore) + '/20</div>' +
+                  '</div>';
+                }).join('')
+                : '<p style="color:var(--muted);margin:6px 0 0;">No peer feedback yet.</p>') +
+            '</div>';
+          } else if (state.groupCode) {
+            h += '<div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">' +
+              '<strong>Give 2 Stars & 1 Wish to Group ' + esc(g.groupCode) + '</strong>' +
+              '<div class="form-group" style="margin-top:6px;"><input type="text" class="form-control" id="pf-s1-' + esc(g.groupCode) + '" placeholder="⭐ Star 1: One thing this group did well..."></div>' +
+              '<div class="form-group"><input type="text" class="form-control" id="pf-s2-' + esc(g.groupCode) + '" placeholder="⭐ Star 2: Another strength..."></div>' +
+              '<div class="form-group"><input type="text" class="form-control" id="pf-w-' + esc(g.groupCode) + '" placeholder="🌟 Wish: One suggestion to make it even better..."></div>' +
+              '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">' +
+                (cfg.rubric || []).map(function (r) {
+                  return '<label style="font-size:0.86rem;">' + esc(r.label) + ' (0–' + r.maxScore + '): ' +
+                    '<input type="number" min="0" max="' + r.maxScore + '" value="4" class="form-control" style="width:70px;display:inline-block;" id="pf-r-' + esc(g.groupCode + '-' + r.id) + '">' +
+                  '</label>';
+                }).join('') +
+              '</div>' +
+              '<button type="button" class="btn btn-accent btn-sm" data-send-peer="' + esc(g.groupCode) + '">Send Peer Feedback</button>' +
+            '</div>';
+          }
+          h += '</div>';
+        });
+        return h;
+      }
+
+      /* ====================================================================
+       * 12. SUBMISSION, GRADING & STAGE UNLOCKING
+       * ==================================================================== */
+      function getElapsedSec(taskId) {
+        const t = state.taskTimers[taskId];
+        if (!t || !t.startMs) return 15;
+        const sec = Math.max(1, Math.round((Date.now() - t.startMs) / 1000));
+        t.startMs = Date.now();
+        return sec;
+      }
+
+      function submitTask(taskId) {
+        const found = findTaskById(taskId);
+        if (!found) return;
+        const { task, stage, stageIndex } = found;
+        const reg = S.TASK_REGISTRY[task.type];
+        const ans = state.draftAnswers[taskId] || {};
+        const prevProg = state.progress[taskId] || { attemptsCount: 0, bestScore: 0 };
+        const wasStageDone = isStageAllDone(stage);
+
+        // Special pre-checks
+        if (task.type === 'warmup_tick') {
+          const res = reg.grade(task, ans);
+          if (!res.completed) {
+            alert('Please tick at least ' + (task.config.minTicks || 3) + ' words and choose Picture 1, Picture 2, or Both for each.');
+            return;
+          }
+          ans.checkedOnce = true;
+          state.draftAnswers[taskId] = ans;
+        } else if (task.type === 'writing_audio') {
+          const res = reg.grade(task, ans);
+          if (!res.completed) {
+            alert('Please write at least ' + (task.config.minWords || 4) + ' words (or record your voice) for each question.');
+            return;
+          }
+        } else if (task.type === 'select_and_explain') {
+          const res = reg.grade(task, ans);
+          if (!res.completed) {
+            alert('Please choose TWO different actions and write at least ' + (task.config.minWords || 6) + ' words for each.');
+            return;
+          }
+        } else if (task.type === 'reading_study') {
+          ans.finishedReading = true;
+          if (!ans.checkpointOpened) {
+            alert('Please open the "Understanding checkpoint" model answer at the end of Part B first.');
+            return;
+          }
+          state.draftAnswers[taskId] = ans;
+        }
+
+        const gradeRes = reg.grade(task, ans);
+        state.lastGradeDetails[taskId] = gradeRes;
+
+        const nextAttempt = (Number(prevProg.attemptsCount) || 0) + 1;
+        const maxScore = task.points > 0 ? task.points : (gradeRes.maxScore || 0);
+        const score = task.gradingMode === 'AUTO' ? (gradeRes.score || 0) : 0;
+
+        let newStatus = 'done';
+        if (task.gradingMode === 'REVIEW') {
+          newStatus = 'waiting_review';
+        } else if (task.gradingMode === 'AUTO') {
+          const limit = Number(task.attemptLimit) || 0;
+          const pct = maxScore > 0 ? (score / maxScore) * 100 : 100;
+          if (pct >= (stage.unlockThreshold || 0) || (limit > 0 && nextAttempt >= limit)) {
+            newStatus = 'done';
+          } else {
+            newStatus = 'in_progress';
+          }
+        }
+
+        state.progress[taskId] = {
+          stageId: stage.id,
+          taskId: taskId,
+          status: newStatus,
+          bestScore: Math.max(Number(prevProg.bestScore) || 0, score),
+          maxScore: maxScore,
+          attemptsCount: nextAttempt,
+          timeSpentSec: (Number(prevProg.timeSpentSec) || 0) + getElapsedSec(taskId),
+          firstTryCorrect: nextAttempt === 1 ? (score === maxScore && maxScore > 0) : Boolean(prevProg.firstTryCorrect),
+          lastAnswer: S.deepClone(ans),
+          updatedAt: new Date().toISOString()
+        };
+
+        enqueueSync({
+          recordType: 'attempt',
+          stageId: stage.id,
+          taskId: taskId,
+          attempt: nextAttempt,
+          answer: ans,
+          score: score,
+          maxScore: maxScore,
+          firstTryCorrect: state.progress[taskId].firstTryCorrect,
+          timeSpentSec: getElapsedSec(taskId),
+          hintUsed: false,
+          glossaryOpens: state.glossaryOpensByTask[taskId] || 0,
+          status: newStatus,
+          meta: { details: gradeRes }
+        });
+
+        reRenderTaskById(taskId);
+        if (!wasStageDone && isStageAllDone(stage)) {
+          showCelebration('Stage ' + stage.order + ' · ' + stage.title);
+        }
+      }
+
+      function isStageAllDone(stage) {
+        const req = (stage.tasks || []).filter(function (t) { return t.required !== false; });
+        return req.length > 0 && req.every(function (t) {
+          return S.isTaskCompleted(t, state.progress[t.id], stage.unlockThreshold || 0);
+        });
+      }
+
+      /* ====================================================================
+       * 13. GROUP COLLABORATION HELPERS (STAGE 6)
+       * ==================================================================== */
+      async function refreshGroupState() {
+        if (!state.groupCode || !state.student || IS_PREVIEW) return;
+        try {
+          const data = await S.API.post('getGroupState', { groupCode: state.groupCode }, { studentKey: state.student.studentKey });
+          state.groupState = data;
+          if (state.content.stages[state.activeStageIndex].id === 'stage6') {
+            reRenderTaskById('6.1');
+            reRenderTaskById('6.2');
+            reRenderTaskById('6.3');
+          }
+        } catch (e) {}
+      }
+
+      async function saveGroupField(fieldKey, value) {
+        if (!state.draftAnswers['stage6_fields']) state.draftAnswers['stage6_fields'] = {};
+        state.draftAnswers['stage6_fields'][fieldKey] = value;
+        saveLocalState();
+        if (!state.groupCode || IS_PREVIEW || !state.student) return;
+        const baseVer = (state.groupState && state.groupState.fields && state.groupState.fields[fieldKey])
+          ? state.groupState.fields[fieldKey].version : 0;
+        try {
+          const res = await S.API.post('saveGroupField', {
+            groupCode: state.groupCode, fieldKey: fieldKey, value: value, baseVersion: baseVer
+          }, { studentKey: state.student.studentKey });
+          if (!state.groupState) state.groupState = { group: {}, members: [], fields: {} };
+          state.groupState.fields[fieldKey] = res;
+          if (res.conflict) {
+            alert('Notice: A teammate edited this field while you were typing. Your latest version was saved.');
+          }
+        } catch (e) {}
+      }
+
+      /* ====================================================================
+       * 14. GLOBAL EVENT DELEGATION
+       * ==================================================================== */
+      document.addEventListener('click', async function (ev) {
+        const el = ev.target.closest('[data-stage-idx],[data-submit-task],[data-finish-auto],[data-play-audio],[data-stop-audio],[data-speak-word],[data-glossary-id],[data-lightbox-pic],[data-where-is],[data-toggle-vocab-vi],[data-mark-watched],[data-open-flashcards],[data-match-word],[data-match-meaning],[data-match-clear],[data-gb-pick],[data-mcq-pick],[data-wb-chip],[data-rec-toggle],[data-join-pair],[data-join-group],[data-insert-suggested],[data-sv-delta],[data-save-survey],[data-download-chart],[data-add-idea],[data-del-idea],[data-submit-poster],[data-load-class-groups],[data-send-peer],[data-fc-rate],#btnToggleSplitReading');
+        if (!el) return;
+
+        // Stage navigation
+        if (el.hasAttribute('data-stage-idx')) {
+          const idx = Number(el.getAttribute('data-stage-idx'));
+          if (IS_PREVIEW || S.isStageUnlocked(state.content, idx, state.progress, state.stageOverrides)) {
+            state.activeStageIndex = idx;
+            saveLocalState();
+            renderStageNav();
+            renderActiveStage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
+          return;
+        }
+
+        if (el.id === 'btnToggleSplitReading') {
+          const p = document.getElementById('splitReadingPane');
+          if (p) p.classList.toggle('hidden');
+          return;
+        }
+
+        // Audio playback (Rule 4.6)
+        if (el.hasAttribute('data-play-audio')) {
+          const audId = el.getAttribute('data-play-audio');
+          const limitKey = el.getAttribute('data-limit-key') || audId;
+          const playLimit = Number(el.getAttribute('data-play-limit')) || 0;
+          const cur = state.audioPlays[limitKey] || 0;
+          if (playLimit > 0 && cur >= playLimit) return;
+
+          const aud = (state.content.media && state.content.media.audio && state.content.media.audio[audId]) || {};
+          const wrap = el.closest('[data-audio-wrap]');
+          const rateSel = wrap ? wrap.querySelector('[data-audio-rate]') : null;
+          const statusEl = wrap ? wrap.querySelector('.audio-status') : null;
+          const rate = rateSel ? Number(rateSel.value) : 1.0;
+
+          state.audioPlays[limitKey] = cur + 1;
+          saveLocalState();
+          if (statusEl) statusEl.textContent = 'Playing…';
+
+          await S.AudioManager.play({
+            url: aud.url || '',
+            text: aud.ttsText || aud.transcript || '',
+            rate: rate,
+            lang: aud.lang || 'en-GB',
+            onEnd: function () { if (statusEl) statusEl.textContent = ''; },
+            onError: function (msg) { if (statusEl) statusEl.textContent = msg; }
+          });
+          if (playLimit > 0) reRenderTaskById(limitKey);
+          return;
+        }
+
+        if (el.hasAttribute('data-stop-audio')) {
+          S.AudioManager.stop();
+          return;
+        }
+
+        if (el.hasAttribute('data-speak-word')) {
+          const word = el.getAttribute('data-speak-word');
+          const audId = el.getAttribute('data-audio-id') || '';
+          const aud = audId && state.content.media && state.content.media.audio ? state.content.media.audio[audId] : null;
+          S.AudioManager.play({ url: aud ? aud.url : '', text: word, rate: 0.95, lang: 'en-GB' });
+          return;
+        }
+
+        // Highlighted reading word peek
+        if (el.hasAttribute('data-glossary-id')) {
+          const gid = el.getAttribute('data-glossary-id');
+          const g = (state.content.glossary || []).find(function (x) { return x.id === gid; });
+          if (g) {
+            document.getElementById('peekWord').textContent = g.word + ' (' + g.pos + ')';
+            document.getElementById('peekEn').textContent = g.meaningEn;
+            document.getElementById('peekVi').textContent = '🇻🇳 ' + g.meaningVi;
+            document.getElementById('btnPeekAudio').setAttribute('data-speak-word', g.word);
+            document.getElementById('peekModal').classList.remove('hidden');
+            if (state.student && !IS_PREVIEW) {
+              S.API.post('logGlossary', { taskId: state.activeTaskId || 'reading', actionType: 'lookup', word: g.word, rating: '', timestamp: new Date().toISOString() }, { studentKey: state.student.studentKey }).catch(function () {});
+            }
+          }
+          return;
+        }
+
+        // Lightbox
+        if (el.hasAttribute('data-lightbox-pic')) {
+          const pid = el.getAttribute('data-lightbox-pic');
+          const pic = state.content.media && state.content.media.images && state.content.media.images[pid];
+          if (pic && pic.url) {
+            document.getElementById('lbCaption').textContent = pic.label + ': ' + (pic.caption || pic.alt);
+            document.getElementById('lbImg').src = pic.url;
+            document.getElementById('lbImg').alt = pic.alt;
+            document.getElementById('lbCredit').textContent = pic.credit || '';
+            document.getElementById('lightboxModal').classList.remove('hidden');
+          }
+          return;
+        }
+
+        // "Where is it?" sentence locator in split-screen reading
+        if (el.hasAttribute('data-where-is')) {
+          const needle = el.getAttribute('data-where-is').toLowerCase();
+          const pane = document.getElementById('splitReadingPane');
+          if (pane) {
+            pane.classList.remove('hidden');
+            const paras = pane.querySelectorAll('.reading-para');
+            paras.forEach(function (p) {
+              p.classList.remove('hl-sentence-flash');
+              if (p.getAttribute('data-raw-para').indexOf(needle) !== -1) {
+                p.classList.add('hl-sentence-flash');
+                p.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
+            });
+          }
+          return;
+        }
+
+        // Flashcard rating
+        if (el.hasAttribute('data-fc-rate')) {
+          const id = el.getAttribute('data-fc-id');
+          const rate = el.getAttribute('data-fc-rate');
+          state.flashcards[id] = rate;
+          syncFlashcardsState();
+          renderFlashcard();
+          return;
+        }
+
+        // Task 0.1 toggle Vietnamese meanings
+        if (el.hasAttribute('data-toggle-vocab-vi')) {
+          const tid = el.getAttribute('data-toggle-vocab-vi');
+          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = {};
+          state.draftAnswers[tid].showViVocab = !state.draftAnswers[tid].showViVocab;
+          reRenderTaskById(tid);
+          return;
+        }
+
+        // Task 1.1 video watched / flashcards
+        if (el.hasAttribute('data-mark-watched')) {
+          const tid = el.getAttribute('data-mark-watched');
+          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = {};
+          state.draftAnswers[tid].watchedVideo = true;
+          state.draftAnswers[tid].flippedCount = Object.keys(state.flashcards).length;
+          submitTask(tid);
+          return;
+        }
+        if (el.hasAttribute('data-open-flashcards')) {
+          openGlossary('cards');
+          return;
+        }
+
+        // Task 1.2 Matching
+        if (el.hasAttribute('data-match-clear')) {
+          const tid = el.getAttribute('data-task-id');
+          const wid = el.getAttribute('data-match-clear');
+          if (state.draftAnswers[tid] && state.draftAnswers[tid].pairs) {
+            delete state.draftAnswers[tid].pairs[wid];
+            saveLocalState();
+            reRenderTaskById(tid);
+          }
+          return;
+        }
+        if (el.hasAttribute('data-match-word')) {
+          const tid = el.getAttribute('data-task-id');
+          state.selectedMatchWord[tid] = el.getAttribute('data-match-word');
+          reRenderTaskById(tid);
+          return;
+        }
+        if (el.hasAttribute('data-match-meaning')) {
+          const tid = el.getAttribute('data-task-id');
+          const wid = state.selectedMatchWord[tid];
+          if (!wid) return;
+          const code = el.getAttribute('data-match-meaning');
+          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = { pairs: {} };
+          if (!state.draftAnswers[tid].pairs) state.draftAnswers[tid].pairs = {};
+          // Ensure each meaning used once
+          Object.keys(state.draftAnswers[tid].pairs).forEach(function (k) {
+            if (state.draftAnswers[tid].pairs[k] === code) delete state.draftAnswers[tid].pairs[k];
+          });
+          state.draftAnswers[tid].pairs[wid] = code;
+          state.selectedMatchWord[tid] = '';
+          saveLocalState();
+          reRenderTaskById(tid);
+          return;
+        }
+
+        // Task 3C_1 G/B toggle
+        if (el.hasAttribute('data-gb-pick')) {
+          const tid = el.getAttribute('data-task-id');
+          const iid = el.getAttribute('data-gb-pick');
+          const val = el.getAttribute('data-gb-val');
+          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = {};
+          state.draftAnswers[tid][iid] = val;
+          saveLocalState();
+          reRenderTaskById(tid);
+          return;
+        }
+
+        // Task 4.2 Instant-check MCQ (Rule 4.4)
+        if (el.hasAttribute('data-mcq-pick')) {
+          const tid = el.getAttribute('data-task-id');
+          const qid = el.getAttribute('data-mcq-pick');
+          const opt = el.getAttribute('data-mcq-opt');
+          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = { firstChoices: {}, finalChoices: {}, changes: 0 };
+          const a = state.draftAnswers[tid];
+          if (!a.firstChoices[qid]) a.firstChoices[qid] = opt;
+          else if (a.finalChoices[qid] && a.finalChoices[qid] !== opt) a.changes = (a.changes || 0) + 1;
+          a.finalChoices[qid] = opt;
+
+          const found = findTaskById(tid);
+          const grade = S.TASK_REGISTRY.mcq_instant.grade(found.task, a);
+          const status = grade.completed ? 'done' : 'in_progress';
+          state.progress[tid] = {
+            stageId: found.stage.id, taskId: tid, status: status,
+            bestScore: grade.score, maxScore: grade.maxScore, attemptsCount: 1,
+            timeSpentSec: getElapsedSec(tid), firstTryCorrect: grade.firstTryCount === grade.maxScore,
+            lastAnswer: S.deepClone(a), updatedAt: new Date().toISOString()
+          };
+          enqueueSync({
+            recordType: 'attempt', stageId: found.stage.id, taskId: tid, attempt: 1,
+            answer: a, score: grade.score, maxScore: grade.maxScore,
+            firstTryCorrect: grade.firstTryCount === grade.maxScore,
+            timeSpentSec: getElapsedSec(tid), status: status,
+            meta: { firstTryCount: grade.firstTryCount, changes: a.changes, details: grade }
+          });
+          reRenderTaskById(tid);
+          return;
+        }
+
+        // Task 5A Wordbank chip
+        if (el.hasAttribute('data-wb-chip')) {
+          const tid = el.getAttribute('data-task-id');
+          const w = el.getAttribute('data-wb-chip');
+          state.selectedChip[tid] = (state.selectedChip[tid] === w) ? '' : w;
+          reRenderTaskById(tid);
+          return;
+        }
+
+        // Voice recorder
+        if (el.hasAttribute('data-rec-toggle')) {
+          toggleRecording(el, el.getAttribute('data-task-id'), el.getAttribute('data-slot-id'));
+          return;
+        }
+
+        // Task 5B Join Pair
+        if (el.hasAttribute('data-join-pair')) {
+          const code = S.normalizeUnicode(document.getElementById('inpPairCode').value).toUpperCase();
+          if (!code) { alert('Enter a pair code (e.g. P01).'); return; }
+          state.pairCode = code;
+          saveLocalState();
+          if (!IS_PREVIEW && state.student) {
+            try {
+              await S.API.post('managePair', { op: 'join', pairCode: code, className: state.student.className }, { studentKey: state.student.studentKey });
+              alert('Joined Pair ' + code + ' ✓');
+            } catch (e) { alert(e.message); }
+          }
+          return;
+        }
+
+        // Stage 6 Group actions
+        if (el.hasAttribute('data-join-group')) {
+          const code = S.normalizeUnicode(document.getElementById('inpGroupCode').value).toUpperCase();
+          const role = S.normalizeUnicode(document.getElementById('inpGroupRole').value) || 'Member';
+          if (!code) { alert('Enter a group code (e.g. G01).'); return; }
+          state.groupCode = code;
+          saveLocalState();
+          if (!IS_PREVIEW && state.student) {
+            try {
+              state.groupState = await S.API.post('joinOrCreateGroup', {
+                groupCode: code, role: role, className: state.student.className, name: state.student.name
+              }, { studentKey: state.student.studentKey });
+              renderActiveStage();
+            } catch (e) { alert(e.message); }
+          }
+          return;
+        }
+
+        if (el.hasAttribute('data-insert-suggested')) {
+          const t = findTaskById('6.1').task;
+          const rows = (t.config.suggestedQuestions || []).slice(0, 4).map(function (q) { return { q: q, a: 0, s: 0, n: 0 }; });
+          await saveGroupField('survey_rows', rows);
+          reRenderTaskById('6.1');
+          return;
+        }
+
+        if (el.hasAttribute('data-sv-delta')) {
+          const rowIdx = Number(el.getAttribute('data-sv-row'));
+          const col = el.getAttribute('data-sv-col');
+          const delta = Number(el.getAttribute('data-sv-delta'));
+          const rows = S.deepClone(getGroupFieldVal('survey_rows', [{ q: '', a: 0, s: 0, n: 0 }, { q: '', a: 0, s: 0, n: 0 }, { q: '', a: 0, s: 0, n: 0 }, { q: '', a: 0, s: 0, n: 0 }]));
+          rows[rowIdx][col] = Math.max(0, (Number(rows[rowIdx][col]) || 0) + delta);
+          await saveGroupField('survey_rows', rows);
+          reRenderTaskById('6.1');
+          return;
+        }
+
+        if (el.hasAttribute('data-save-survey')) {
+          const resp = Number(document.getElementById('inpSurveyTotal').value) || 15;
+          await saveGroupField('survey_respondents', resp);
+          state.draftAnswers['6.1'] = { saved: true };
+          submitTask('6.1');
+          return;
+        }
+
+        if (el.hasAttribute('data-download-chart')) {
+          const canvas = document.getElementById('surveyChartCanvas');
+          if (canvas) {
+            const a = document.createElement('a');
+            a.download = 'survey-chart-' + (state.groupCode || 'group') + '.png';
+            a.href = canvas.toDataURL('image/png');
+            a.click();
+          }
+          return;
+        }
+
+        if (el.hasAttribute('data-add-idea')) {
+          const cid = el.getAttribute('data-add-idea');
+          const inp = document.getElementById('inp-idea-' + cid);
+          const txt = S.normalizeUnicode(inp ? inp.value : '');
+          if (!txt) return;
+          const data = S.deepClone(getGroupFieldVal('sort_ideas', { often: [], more: [], other: [] }));
+          if (!data[cid]) data[cid] = [];
+          data[cid].push(txt);
+          await saveGroupField('sort_ideas', data);
+          state.draftAnswers['6.2'] = { saved: true };
+          submitTask('6.2');
+          reRenderTaskById('6.2');
+          return;
+        }
+
+        if (el.hasAttribute('data-del-idea')) {
+          const cid = el.getAttribute('data-del-idea');
+          const idx = Number(el.getAttribute('data-idea-idx'));
+          const data = S.deepClone(getGroupFieldVal('sort_ideas', { often: [], more: [], other: [] }));
+          if (data[cid]) data[cid].splice(idx, 1);
+          await saveGroupField('sort_ideas', data);
+          reRenderTaskById('6.2');
+          return;
+        }
+
+        if (el.hasAttribute('data-submit-poster')) {
+          if (!state.groupCode) { alert('Please join or create a group first (in 6.1).'); return; }
+          const linkVal = S.normalizeUnicode(document.getElementById('inpPosterLink').value);
+          const fileInp = document.getElementById('inpPosterFile');
+          const checklist = getGroupFieldVal('poster_checklist', []);
+          let finalUrl = linkVal;
+          let subType = 'link';
+          let fileName = '';
+
+          if (fileInp && fileInp.files && fileInp.files[0]) {
+            const f = fileInp.files[0];
+            if (f.size > S.APP_CONFIG.MAX_FILE_MB * 1024 * 1024) {
+              alert('File is larger than ' + S.APP_CONFIG.MAX_FILE_MB + ' MB.');
+              return;
+            }
+            const b64 = await new Promise(function (res) {
+              const r = new FileReader();
+              r.onloadend = function () { res(r.result); };
+              r.readAsDataURL(f);
+            });
+            el.disabled = true;
+            el.textContent = 'Uploading file…';
+            try {
+              const up = await S.API.post('uploadStudentFile', {
+                taskId: '6.3', groupCode: state.groupCode, mimeType: f.type, base64: b64, fileName: f.name
+              }, { studentKey: state.student.studentKey, timeoutMs: 40000 });
+              finalUrl = up.url; subType = 'file'; fileName = up.fileName;
+            } catch (e) {
+              alert('Upload failed: ' + e.message);
+              el.disabled = false; el.textContent = 'Submit Group Project';
+              return;
+            }
+          }
+
+          if (!finalUrl) { alert('Please paste a link or choose a file to upload.'); return; }
+          try {
+            await S.API.post('submitGroupProject', {
+              groupCode: state.groupCode, submissionUrl: finalUrl, submissionType: subType, fileName: fileName, checklist: checklist
+            }, { studentKey: state.student.studentKey });
+            state.draftAnswers['6.3'] = { submitted: true, submissionUrl: finalUrl };
+            submitTask('6.3');
+            await refreshGroupState();
+            alert('Group project submitted ✓');
+          } catch (e) { alert(e.message); }
+          return;
+        }
+
+        if (el.hasAttribute('data-load-class-groups')) {
+          try {
+            const res = await S.API.post('loadClassGroups', {
+              className: state.student ? state.student.className : '',
+              groupCode: state.groupCode
+            }, { studentKey: state.student ? state.student.studentKey : '' });
+            state.classGroups = res.groups || [];
+            reRenderTaskById('6.4');
+          } catch (e) { alert(e.message); }
+          return;
+        }
+
+        if (el.hasAttribute('data-send-peer')) {
+          const toGroup = el.getAttribute('data-send-peer');
+          const star1 = S.normalizeUnicode(document.getElementById('pf-s1-' + toGroup).value);
+          const star2 = S.normalizeUnicode(document.getElementById('pf-s2-' + toGroup).value);
+          const wish = S.normalizeUnicode(document.getElementById('pf-w-' + toGroup).value);
+          if (!star1 || !star2 || !wish) { alert('Please fill in 2 Stars and 1 Wish.'); return; }
+          const rubricScores = {
+            survey: Number(document.getElementById('pf-r-' + toGroup + '-survey').value) || 0,
+            rules: Number(document.getElementById('pf-r-' + toGroup + '-rules').value) || 0,
+            vocab: Number(document.getElementById('pf-r-' + toGroup + '-vocab').value) || 0,
+            design: Number(document.getElementById('pf-r-' + toGroup + '-design').value) || 0
+          };
+          const totalScore = rubricScores.survey + rubricScores.rules + rubricScores.vocab + rubricScores.design;
+          try {
+            await S.API.post('addPeerComment', {
+              fromGroupCode: state.groupCode, toGroupCode: toGroup, star1: star1, star2: star2, wish: wish, rubricScores: rubricScores, totalScore: totalScore
+            }, { studentKey: state.student.studentKey });
+            state.draftAnswers['6.4'] = { ratedCount: ((state.draftAnswers['6.4'] && state.draftAnswers['6.4'].ratedCount) || 0) + 1 };
+            submitTask('6.4');
+            alert('Peer feedback sent to Group ' + toGroup + ' ✓');
+          } catch (e) { alert(e.message); }
+          return;
+        }
+
+        // Submit / Finish buttons
+        if (el.hasAttribute('data-submit-task')) {
+          submitTask(el.getAttribute('data-submit-task'));
+          return;
+        }
+        if (el.hasAttribute('data-finish-auto')) {
+          const tid = el.getAttribute('data-finish-auto');
+          const found = findTaskById(tid);
+          if (found && state.progress[tid]) {
+            state.progress[tid].status = 'done';
+            enqueueSync({
+              recordType: 'progress', stageId: found.stage.id, taskId: tid,
+              attempt: state.progress[tid].attemptsCount || 1,
+              answer: state.draftAnswers[tid] || {},
+              score: state.progress[tid].bestScore || 0,
+              maxScore: state.progress[tid].maxScore || found.task.points || 0,
+              status: 'done'
+            });
+            reRenderTaskById(tid);
+          }
+        }
+      });
+
+      // Input & Change delegation
+      document.addEventListener('input', function (ev) {
+        const t = ev.target;
+        const tid = t.getAttribute('data-task-id');
+        if (tid) {
+          state.activeTaskId = tid;
+          if (!state.taskTimers[tid]) state.taskTimers[tid] = { startMs: Date.now() };
+        }
+        if (t.hasAttribute('data-gap-id')) {
+          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = {};
+          state.draftAnswers[tid][t.getAttribute('data-gap-id')] = t.value;
+          saveLocalState();
+        } else if (t.hasAttribute('data-wa-text')) {
+          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = { texts: {} };
+          if (!state.draftAnswers[tid].texts) state.draftAnswers[tid].texts = {};
+          state.draftAnswers[tid].texts[t.getAttribute('data-wa-text')] = t.value;
+          saveLocalState();
+        } else if (t.hasAttribute('data-se-txt')) {
+          const idx = Number(t.getAttribute('data-se-txt'));
+          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = { entries: [{ optionId: '', text: '' }, { optionId: '', text: '' }] };
+          state.draftAnswers[tid].entries[idx].text = t.value;
+          saveLocalState();
+        } else if (t.hasAttribute('data-ls-prep')) {
+          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = { prep: {} };
+          if (!state.draftAnswers[tid].prep) state.draftAnswers[tid].prep = {};
+          state.draftAnswers[tid].prep[t.getAttribute('data-ls-prep')] = t.value;
+          saveLocalState();
+        } else if (t.hasAttribute('data-ls-conf')) {
+          const cTid = t.getAttribute('data-ls-conf');
+          if (!state.draftAnswers[cTid]) state.draftAnswers[cTid] = {};
+          state.draftAnswers[cTid].confidence = Number(t.value);
+          const sp = document.getElementById('confVal');
+          if (sp) sp.textContent = t.value;
+          saveLocalState();
+        } else if (t.hasAttribute('data-sv-q')) {
+          const idx = Number(t.getAttribute('data-sv-q'));
+          const rows = S.deepClone(getGroupFieldVal('survey_rows', [{ q: '', a: 0, s: 0, n: 0 }, { q: '', a: 0, s: 0, n: 0 }, { q: '', a: 0, s: 0, n: 0 }, { q: '', a: 0, s: 0, n: 0 }]));
+          rows[idx].q = t.value;
+          saveGroupField('survey_rows', rows);
+        }
+      });
+
+      // Tap a gap input while a word-bank chip is selected (Task 5A)
+      document.addEventListener('focusin', function (ev) {
+        const t = ev.target;
+        if (t.hasAttribute('data-gap-id')) {
+          const tid = t.getAttribute('data-task-id');
+          if (state.selectedChip[tid]) {
+            const gid = t.getAttribute('data-gap-id');
+            if (!state.draftAnswers[tid]) state.draftAnswers[tid] = {};
+            state.draftAnswers[tid][gid] = state.selectedChip[tid];
+            state.selectedChip[tid] = '';
+            saveLocalState();
+            reRenderTaskById(tid);
+          }
+        }
+      });
+
+      document.addEventListener('change', function (ev) {
+        const t = ev.target;
+        const tid = t.getAttribute('data-task-id');
+        if (t.hasAttribute('data-wt-check')) {
+          const w = t.getAttribute('data-wt-check');
+          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = { ticks: {} };
+          if (!state.draftAnswers[tid].ticks) state.draftAnswers[tid].ticks = {};
+          state.draftAnswers[tid].ticks[w] = { checked: t.checked, where: (state.draftAnswers[tid].ticks[w] && state.draftAnswers[tid].ticks[w].where) || '' };
+          saveLocalState();
+          reRenderTaskById(tid);
+        } else if (t.hasAttribute('data-wt-where')) {
+          const w = t.getAttribute('data-wt-where');
+          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = { ticks: {} };
+          state.draftAnswers[tid].ticks[w] = { checked: true, where: t.value };
+          saveLocalState();
+        } else if (t.hasAttribute('data-se-opt')) {
+          const idx = Number(t.getAttribute('data-se-opt'));
+          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = { entries: [{ optionId: '', text: '' }, { optionId: '', text: '' }] };
+          state.draftAnswers[tid].entries[idx].optionId = t.value;
+          saveLocalState();
+        } else if (t.hasAttribute('data-ls-sc')) {
+          const k = t.getAttribute('data-ls-sc');
+          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = { selfCheck: {} };
+          if (!state.draftAnswers[tid].selfCheck) state.draftAnswers[tid].selfCheck = {};
+          state.draftAnswers[tid].selfCheck[k] = t.checked;
+          saveLocalState();
+        } else if (t.hasAttribute('data-p63-chk')) {
+          const idx = Number(t.getAttribute('data-p63-chk'));
+          const cur = S.deepClone(getGroupFieldVal('poster_checklist', []));
+          const pos = cur.indexOf(idx);
+          if (t.checked && pos === -1) cur.push(idx);
+          if (!t.checked && pos !== -1) cur.splice(pos, 1);
+          saveGroupField('poster_checklist', cur);
+        } else if (t.hasAttribute('data-timer-toggle')) {
+          const tId = t.getAttribute('data-timer-toggle');
+          const found = findTaskById(tId);
+          if (!found) return;
+          if (!state.taskTimers[tId]) state.taskTimers[tId] = { startMs: Date.now() };
+          const obj = state.taskTimers[tId];
+          if (obj.intervalId) { clearInterval(obj.intervalId); obj.intervalId = null; }
+          obj.running = t.checked;
+          if (t.checked) {
+            obj.countdownSec = Number(found.task.suggestedMinutes || 5) * 60;
+            obj.expired = false;
+            obj.intervalId = setInterval(function () {
+              obj.countdownSec = Math.max(0, obj.countdownSec - 1);
+              const valEl = document.getElementById('timer-val-' + tId);
+              if (valEl) valEl.textContent = S.formatDuration(obj.countdownSec);
+              if (obj.countdownSec === 0) {
+                clearInterval(obj.intervalId);
+                obj.intervalId = null;
+                obj.expired = true;
+                reRenderTaskById(tId);
+              }
+            }, 1000);
+          }
+          reRenderTaskById(tId);
+        }
+      });
+
+      // Reading checkpoint toggle listener
+      document.addEventListener('toggle', function (ev) {
+        const d = ev.target;
+        if (d.hasAttribute && d.hasAttribute('data-checkpoint-toggle') && d.open) {
+          const tid = d.getAttribute('data-checkpoint-toggle');
+          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = {};
+          state.draftAnswers[tid].checkpointOpened = true;
+          saveLocalState();
+        }
+      }, true);
+
+      /* ====================================================================
+       * 15. STATIC CONTROLS, MODALS, PREVIEW & BOOT
+       * ==================================================================== */
+      document.getElementById('inpClass').addEventListener('change', function (e) {
+        document.getElementById('otherClassWrap').classList.toggle('hidden', e.target.value !== '__OTHER__');
+      });
+      document.getElementById('loginForm').addEventListener('submit', handleStudentLogin);
+      document.getElementById('btnViToggle').addEventListener('click', function () {
+        state.showVi = !state.showVi;
+        this.textContent = state.showVi ? '🇻🇳 VI: ON' : '🇻🇳 VI: OFF';
+        this.setAttribute('aria-pressed', String(state.showVi));
+        renderActiveStage();
+      });
+      document.getElementById('btnOpenGlossary').addEventListener('click', function () { openGlossary('list'); });
+      document.getElementById('btnCloseGlossary').addEventListener('click', function () {
+        document.getElementById('glossaryDrawer').classList.add('hidden');
+      });
+      document.getElementById('tabGlossList').addEventListener('click', function () { switchGlossaryTab('list'); });
+      document.getElementById('tabGlossCards').addEventListener('click', function () { switchGlossaryTab('cards'); });
+      document.getElementById('glossSearch').addEventListener('input', function (e) { renderGlossaryList(e.target.value); });
+      document.getElementById('btnCloseLb').addEventListener('click', function () { document.getElementById('lightboxModal').classList.add('hidden'); });
+      document.getElementById('btnClosePeek').addEventListener('click', function () { document.getElementById('peekModal').classList.add('hidden'); });
+
+      document.getElementById('btnMyFeedback').addEventListener('click', function () {
+        const list = document.getElementById('feedbackList');
+        list.innerHTML = state.feedback.length
+          ? state.feedback.map(function (f) {
+            return '<div class="card" style="padding:12px;margin-bottom:10px;">' +
+              '<strong>Task ' + esc(f.taskId) + (f.score !== null && f.maxScore ? (' · ' + f.score + '/' + f.maxScore) : '') + '</strong>' +
+              '<div style="margin-top:4px;">' + esc(f.comment || 'Graded.') + '</div>' +
+              '<div style="font-size:0.82rem;color:var(--muted);margin-top:4px;">' + S.formatDateDDMMYYYY(f.createdAt) + '</div>' +
+            '</div>';
+          }).join('')
+          : '<p style="color:var(--muted);">No teacher feedback yet.</p>';
+        document.getElementById('feedbackModal').classList.remove('hidden');
+
+        const unreadIds = state.feedback.filter(function (f) { return !f.isRead; }).map(function (f) { return f.feedbackId; });
+        if (unreadIds.length && state.student && !IS_PREVIEW) {
+          state.feedback.forEach(function (f) { f.isRead = true; });
+          updateFeedbackBadge(0);
+          S.API.post('markFeedbackRead', { feedbackIds: unreadIds }, { studentKey: state.student.studentKey }).catch(function () {});
+        }
+      });
+      document.getElementById('btnCloseFeedback').addEventListener('click', function () { document.getElementById('feedbackModal').classList.add('hidden'); });
+
+      document.getElementById('btnChangeUser').addEventListener('click', function () {
+        if (!confirm('Switch to a different student? Your saved progress remains safe.')) return;
+        try { localStorage.removeItem(LS_KEYS.STUDENT); } catch (e) {}
+        location.reload();
+      });
+
+      document.getElementById('btnContinueStopped').addEventListener('click', function () {
+        const stages = state.content.stages || [];
+        for (let i = 0; i < stages.length; i++) {
+          if (!isStageAllDone(stages[i]) && S.isStageUnlocked(state.content, i, state.progress, state.stageOverrides)) {
+            state.activeStageIndex = i;
+            renderStageNav();
+            renderActiveStage();
+            return;
+          }
+        }
+      });
+
+      // Global error boundary (Rule 1.5)
+      window.addEventListener('error', function (ev) {
+        S.API.logError('index.html', ev.message, ev.error && ev.error.stack, state.student && state.student.studentKey);
+      });
+      window.addEventListener('unhandledrejection', function (ev) {
+        S.API.logError('index.html', String(ev.reason), '', state.student && state.student.studentKey);
+      });
+
+      // Preview postMessage receiver (Rule 1.2)
+      window.addEventListener('message', function (ev) {
+        if (IS_PREVIEW && ev.data && ev.data.type === 'PREVIEW_CONTENT' && ev.data.content) {
+          state.content = ev.data.content;
+          renderStageNav();
+          renderActiveStage();
+        }
+      });
+
+      // Boot
+      (async function boot() {
+        if (IS_SELFTEST) {
+          runSelfTest();
+          return;
+        }
+        try {
+          state.content = await loadUnitContent();
+        } catch (err) {
+          document.body.innerHTML = '<div class="container"><div class="card"><h2>Unable to load unit</h2><p>Please refresh the page or check that content.json is uploaded.</p></div></div>';
+          return;
+        }
+
+        if (IS_PREVIEW) {
+          document.getElementById('previewBanner').classList.remove('hidden');
+          state.student = { studentKey: 'preview_student', name: 'Preview Student', className: '9/1', studentNumber: '01' };
+          enterWorkspace();
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'PREVIEW_READY' }, '*');
+          }
+          return;
+        }
+
+        let savedStudent = null;
+        try {
+          const raw = localStorage.getItem(LS_KEYS.STUDENT);
+          if (raw) savedStudent = JSON.parse(raw);
+        } catch (e) {}
+
+        if (savedStudent && savedStudent.studentKey) {
+          state.student = savedStudent;
+          hydrateSession(null);
+          enterWorkspace();
+          // Background refresh from server
+          S.API.post('studentInit', {
+            name: savedStudent.name, className: savedStudent.className,
+            studentNumber: savedStudent.studentNumber, email: savedStudent.email
+          }, { studentKey: savedStudent.studentKey }).then(function (data) {
+            if (data && !data.duplicateNoNumber) {
+              hydrateSession(data);
+              renderStageNav();
+              renderActiveStage();
+            }
+          }).catch(function () {});
+        } else {
+          renderStartScreen();
+        }
+      })();
+    })();
+  </script>
+</body>
+</html>
