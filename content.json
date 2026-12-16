@@ -1,0 +1,948 @@
+{
+  "unitId": "citizenship-g9-u1",
+  "version": 1,
+  "updatedAt": "2026-12-16T00:00:00.000Z",
+  "meta": {
+    "title": "Citizenship: Being part of society",
+    "subtitle": "SOCIAL STUDIES · A2–B1 · Self-study unit for Grade 9",
+    "guidingQuestion": "How do people live together in a society? How do good citizens behave, and why do we need to use resources carefully?",
+    "learnList": [
+      "what a society and a citizen are",
+      "what it means to be part of society",
+      "what a multicultural society is"
+    ],
+    "practiseList": [
+      "using should / should not for rules and responsibilities",
+      "using the present simple to describe facts",
+      "doing a short survey",
+      "designing a poster or a leaflet"
+    ],
+    "timeNote": "Self-study time: about 90–120 minutes at home (Tasks 0–5). Task 6 is a group project.",
+    "privacyNotice": {
+      "en": "We collect your name, class, optional student number/email, answers, voice recordings, and study time so your teacher can track progress, grade your work, and give feedback. Only you and your teacher can see your personal data.",
+      "vi": "Hệ thống lưu họ tên, lớp, mã số/email (nếu có), câu trả lời, bản ghi âm và thời gian học để giáo viên theo dõi tiến độ, chấm điểm và nhận xét. Chỉ em và giáo viên mới xem được dữ liệu cá nhân của em."
+    },
+    "deadlines": {
+      "project": "30/12/2026"
+    },
+    "settings": {
+      "classList": ["9/1", "9/2", "9/3", "9/4"],
+      "defaultAttemptLimit": 0,
+      "defaultRevealAfterAttempt": 2,
+      "defaultAudioPlayLimit": 3,
+      "minSurveyStudents": 15,
+      "submissionRequired": true,
+      "ttsDefaultVoice": "en-GB",
+      "ttsDefaultRate": 1.0,
+      "quickFeedbackTemplates": [
+        "Great job! Clear ideas and accurate grammar.",
+        "Good effort! Remember to use the base verb after 'should'.",
+        "Nice use of unit vocabulary! Try adding a clearer reason with 'because'.",
+        "Well done on your fluency and pronunciation!"
+      ]
+    }
+  },
+  "media": {
+    "images": {
+      "pic1": {
+        "id": "pic1",
+        "label": "Picture 1",
+        "url": "",
+        "alt": "People clean a beach together.",
+        "caption": "People clean a beach together.",
+        "credit": ""
+      },
+      "pic2": {
+        "id": "pic2",
+        "label": "Picture 2",
+        "url": "",
+        "alt": "A cultural ceremony or festival.",
+        "caption": "A cultural ceremony or festival.",
+        "credit": ""
+      },
+      "pic3": {
+        "id": "pic3",
+        "label": "Picture 3",
+        "url": "",
+        "alt": "A society is made up of all the people who live in one area.",
+        "caption": "A society is made up of all the people who live in one area.",
+        "credit": ""
+      },
+      "pic4": {
+        "id": "pic4",
+        "label": "Picture 4",
+        "url": "",
+        "alt": "People with different cultures live in the same place.",
+        "caption": "People with different cultures live in the same place.",
+        "credit": ""
+      }
+    },
+    "audio": {
+      "aud_0_1": {
+        "id": "aud_0_1",
+        "url": "",
+        "lang": "en-GB",
+        "ttsText": "Look at Picture 1 and Picture 2. In Picture 1, people clean a beach together. In Picture 2, people celebrate a cultural festival. These two places are different, but both pictures show people living together in a society. Some things in the pictures may look familiar to you. Let's find them.",
+        "transcript": "Look at Picture 1 and Picture 2. In Picture 1, people clean a beach together. In Picture 2, people celebrate a cultural festival. These two places are different, but both pictures show people living together in a society. Some things in the pictures may look familiar to you. Let's find them."
+      },
+      "aud_2_A": {
+        "id": "aud_2_A",
+        "url": "",
+        "lang": "en-GB",
+        "ttsText": "A. Society and citizenship. You live in a society, so you are a citizen. What does a good citizen do? Why do people with different cultures need to respect each other? Why must we use water, paper and food carefully? A society is a group of people who live together in organised communities. The people share similar traditions, values and ideas. A society also has rules or laws, and everybody should obey them. These things help people live together. Shared traditions help people understand each other. Shared values help people respect each other and treat each other well. Shared ideas help people work together to make their society better. A country's laws should make sure that everyone is treated fairly. Everybody knows what they should do and what they should not do. Being part of a society is like being part of a big group. We get benefits from the group, but we also have responsibilities. A good citizen behaves in the way the society expects. He or she cares about other people's feelings, rights, safety, and well-being. Good citizens know what is happening around them, and they use the society's resources well. They also use their skills to make life better for everyone.",
+        "transcript": ""
+      },
+      "aud_2_B": {
+        "id": "aud_2_B",
+        "url": "",
+        "lang": "en-GB",
+        "ttsText": "B. Living in a multicultural society. In the past, the people of the Arabian Gulf countries shared the same culture. It was based on Arab heritage and the faith of Islam, and it did not change for a very long time. In the 1960s, the oil industry grew and brought big changes. Many people from India and Pakistan came to live and work there. Today the region is important for global business, and people from many countries move there. So the societies of the Arabian Gulf are multicultural. In a multicultural society, people should respect and value different cultures. They should not do anything to offend people from another culture. Some values are important in almost all cultures: kindness, honesty, respect, and living in peace.",
+        "transcript": ""
+      },
+      "aud_4_1": {
+        "id": "aud_4_1",
+        "url": "",
+        "lang": "en-GB",
+        "ttsText": "Hello everyone. Today I want to talk about good citizens. What makes a good citizen? First, a good citizen should obey the law and respect other people. He or she should also be kind and responsible. Second, people should volunteer in their local community, for example by cleaning the beach or helping elderly neighbours. Third, citizens should care about the place where they live. Finally, adults should vote in elections. Young people cannot vote yet, but they should share their opinions at school. When good citizens work together, everyone has a better community.",
+        "transcript": "Hello everyone. Today I want to talk about good citizens. What makes a good citizen? First, a good citizen should obey the law and respect other people. He or she should also be kind and responsible. Second, people should volunteer in their local community, for example by cleaning the beach or helping elderly neighbours. Third, citizens should care about the place where they live. Finally, adults should vote in elections. Young people cannot vote yet, but they should share their opinions at school. When good citizens work together, everyone has a better community."
+      }
+    }
+  },
+  "glossary": [
+    { "id": "g_citizen", "word": "citizen", "pos": "n", "meaningEn": "a person who belongs to a country or a community", "meaningVi": "công dân", "audioId": "", "isKeyWord": true, "aliases": ["citizens"] },
+    { "id": "g_community", "word": "community", "pos": "n", "meaningEn": "a group of people who live in the same area", "meaningVi": "cộng đồng", "audioId": "", "isKeyWord": false, "aliases": ["communities"] },
+    { "id": "g_law", "word": "law", "pos": "n", "meaningEn": "a rule made by a country that everyone must obey", "meaningVi": "luật pháp", "audioId": "", "isKeyWord": false, "aliases": ["laws"] },
+    { "id": "g_multicultural", "word": "multicultural", "pos": "adj", "meaningEn": "with people from many different cultures", "meaningVi": "đa văn hoá", "audioId": "", "isKeyWord": true, "aliases": ["multi-cultural"] },
+    { "id": "g_offend", "word": "offend", "pos": "v", "meaningEn": "to make someone feel upset or angry", "meaningVi": "xúc phạm", "audioId": "", "isKeyWord": true, "aliases": ["offends", "offended", "offending"] },
+    { "id": "g_respect", "word": "respect", "pos": "v, n", "meaningEn": "to treat someone or something as important", "meaningVi": "tôn trọng; sự tôn trọng", "audioId": "", "isKeyWord": false, "aliases": ["respects", "respected", "respecting"] },
+    { "id": "g_responsibility", "word": "responsibility", "pos": "n", "meaningEn": "something you must do because it is your duty", "meaningVi": "trách nhiệm", "audioId": "", "isKeyWord": true, "aliases": ["responsibilities"] },
+    { "id": "g_society", "word": "society", "pos": "n", "meaningEn": "a group of people who live together and share rules and ideas", "meaningVi": "xã hội", "audioId": "", "isKeyWord": true, "aliases": ["societies"] },
+    { "id": "g_survey", "word": "survey", "pos": "n", "meaningEn": "a set of questions you ask many people to find out what they think or do", "meaningVi": "cuộc khảo sát", "audioId": "", "isKeyWord": false, "aliases": ["surveys"] },
+    { "id": "g_tradition", "word": "tradition", "pos": "n", "meaningEn": "a custom that people keep for a very long time", "meaningVi": "truyền thống", "audioId": "", "isKeyWord": true, "aliases": ["traditions"] },
+    { "id": "g_value", "word": "value", "pos": "n", "meaningEn": "a belief about what is good and important", "meaningVi": "giá trị (quan niệm sống)", "audioId": "", "isKeyWord": true, "aliases": ["values", "valued"] },
+    { "id": "g_obey", "word": "obey", "pos": "v", "meaningEn": "to follow rules or laws", "meaningVi": "tuân thủ (pháp luật, mệnh lệnh)", "audioId": "", "isKeyWord": true, "aliases": ["obeys", "obeyed", "obeying"] },
+    { "id": "g_wellbeing", "word": "well-being", "pos": "n", "meaningEn": "the state of being healthy, happy, and comfortable.", "meaningVi": "trạng thái khỏe mạnh, hạnh phúc và thịnh vượng", "audioId": "", "isKeyWord": true, "aliases": ["wellbeing", "well being"] },
+    { "id": "g_heritage", "word": "heritage", "pos": "n", "meaningEn": "traditions, beliefs, and ways of life passed down from the past", "meaningVi": "di sản, văn hóa", "audioId": "", "isKeyWord": true, "aliases": [] }
+  ],
+  "stages": [
+    {
+      "id": "stage0",
+      "order": 0,
+      "title": "Warm-up",
+      "purpose": "Explore two pictures of people living together in a society.",
+      "unlockThreshold": 0,
+      "hasGlossaryButton": false,
+      "splitReading": false,
+      "tasks": [
+        {
+          "id": "0.1",
+          "type": "warmup_tick",
+          "title": "Look, listen and tick",
+          "purpose": "In this task, you look at two pictures, listen to the context and find familiar things.",
+          "instructionsEn": "Follow Steps 1, 2 and 3 below. Tick at least 3 words you can see and choose Picture 1, Picture 2, or both.",
+          "instructionsVi": "Thực hiện lần lượt Bước 1, 2 và 3 bên dưới. Đánh dấu ít nhất 3 từ em thấy trong tranh và chọn Tranh 1, Tranh 2 hoặc cả hai.",
+          "suggestedMinutes": 5,
+          "timerEnabledDefault": false,
+          "gradingMode": "UNGRADED",
+          "points": 0,
+          "required": true,
+          "attemptLimit": 0,
+          "revealAfterAttempt": 2,
+          "instructionVideoUrl": "",
+          "sampleAnswer": { "en": "", "vi": "" },
+          "config": {
+            "introAudioId": "aud_0_1",
+            "pictureIds": ["pic1", "pic2"],
+            "step1En": "Look at Pictures 1 and 2 and press \"Listen\" to hear the short introduction.",
+            "step1Vi": "Quan sát Tranh 1 và Tranh 2 và nhấn \"Listen\" để nghe đoạn giới thiệu ngắn.",
+            "step2En": "Here are 12 words you may find in the pictures. Read and listen to the words. Click the button to see the Vietnamese meanings.",
+            "step2Vi": "Dưới đây là 12 từ có thể xuất hiện trong tranh. Đọc và nghe phát âm các từ. Nhấn nút để xem nghĩa tiếng Việt.",
+            "step3En": "Look at Pictures 1 and 2 again. Tick (✓) all the words you can see. For each word you tick, choose where you see it: Picture 1, Picture 2 or both.",
+            "step3Vi": "Quan sát cả hai bức tranh. Đánh dấu (✓) vào tất cả những từ chỉ sự vật hoặc người mà em nhìn thấy trong tranh và chọn tranh tương ứng.",
+            "minTicks": 3,
+            "vocab": [
+              { "word": "people", "vi": "mọi người" },
+              { "word": "rubbish", "vi": "rác" },
+              { "word": "beach", "vi": "bãi biển" },
+              { "word": "shop", "vi": "cửa hàng" },
+              { "word": "paper", "vi": "giấy" },
+              { "word": "cat", "vi": "con mèo" },
+              { "word": "books", "vi": "sách" },
+              { "word": "food", "vi": "thức ăn" },
+              { "word": "pencils", "vi": "bút chì" },
+              { "word": "bicycles", "vi": "xe đạp" },
+              { "word": "clothes", "vi": "quần áo" },
+              { "word": "school", "vi": "trường học" }
+            ],
+            "suggestions": {
+              "pic1": ["people", "rubbish", "beach"],
+              "pic2": ["people", "clothes", "food"]
+            }
+          }
+        },
+        {
+          "id": "0.2",
+          "type": "writing_audio",
+          "title": "Think and write",
+          "purpose": "In this task, you talk about the pictures in your own words.",
+          "instructionsEn": "Answer each question in 1–2 short sentences. Use the sentence starters to help you. You can type your answer AND/OR record your voice.",
+          "instructionsVi": "Quan sát từng bức tranh và trả lời câu hỏi bằng 1–2 câu ngắn. Sử dụng gợi ý đầu câu. Em có thể gõ câu trả lời VÀ/HOẶC ghi âm giọng nói.",
+          "suggestedMinutes": 6,
+          "timerEnabledDefault": false,
+          "gradingMode": "REVIEW",
+          "points": 0,
+          "required": true,
+          "attemptLimit": 0,
+          "revealAfterAttempt": 2,
+          "instructionVideoUrl": "",
+          "sampleAnswer": {
+            "en": "1. They are cleaning the beach. This helps the community by making the place clean for everyone.\n2. One cultural festival in my area is Tet. People visit family, eat traditional food, and give lucky money.",
+            "vi": ""
+          },
+          "config": {
+            "softHintEn": "Tip: Try to use some words from Task 0.1 (e.g. people, rubbish, beach, food, clothes).",
+            "softHintVi": "Gợi ý: Thử dùng các từ ở Bài 0.1 nhé.",
+            "minWords": 4,
+            "allowAudio": true,
+            "maxAudioSec": 60,
+            "questions": [
+              {
+                "id": "q1",
+                "promptEn": "What are the people in Picture 1 doing? How does this help their community?",
+                "starter": "They are … This helps their community by …"
+              },
+              {
+                "id": "q2",
+                "promptEn": "Think of one cultural ceremony or festival celebrated in your area. What is it called? What do people usually do during it?",
+                "starter": "One cultural festival in my area is … People usually …"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stage1",
+      "order": 1,
+      "title": "Citizenship words",
+      "purpose": "Learn and practise the 10 key words of the unit.",
+      "unlockThreshold": 0,
+      "hasGlossaryButton": true,
+      "splitReading": false,
+      "tasks": [
+        {
+          "id": "1.1",
+          "type": "video_flashcards",
+          "title": "Watch and explore",
+          "purpose": "In this task, you learn the key words of the unit.",
+          "instructionsEn": "Watch the teacher's video about the key words. Then open the Glossary and practise with the flashcards.",
+          "instructionsVi": "Xem video của giáo viên giới thiệu các từ khóa. Sau đó mở Glossary (Bảng từ vựng) và luyện tập với thẻ ghi nhớ (flashcards).",
+          "suggestedMinutes": 5,
+          "timerEnabledDefault": false,
+          "gradingMode": "UNGRADED",
+          "points": 0,
+          "required": true,
+          "attemptLimit": 0,
+          "revealAfterAttempt": 2,
+          "instructionVideoUrl": "",
+          "sampleAnswer": { "en": "", "vi": "" },
+          "config": {
+            "videoUrl": "",
+            "placeholderNote": "Teacher video will appear here once added in the admin panel. You can still mark watched and practise at least 5 flashcards.",
+            "minFlashcards": 5
+          }
+        },
+        {
+          "id": "1.2",
+          "type": "matching",
+          "title": "Match words and meanings",
+          "purpose": "In this task, you match 10 words to their meanings.",
+          "instructionsEn": "Match each word with its correct meaning. You can use the Glossary to help you.",
+          "instructionsVi": "Nối mỗi từ với nghĩa đúng. Sử dụng phần Glossary (Bảng từ vựng) để hỗ trợ nếu cần.",
+          "suggestedMinutes": 6,
+          "timerEnabledDefault": false,
+          "gradingMode": "AUTO",
+          "points": 10,
+          "required": true,
+          "attemptLimit": 0,
+          "revealAfterAttempt": 2,
+          "instructionVideoUrl": "",
+          "sampleAnswer": { "en": "", "vi": "" },
+          "config": {
+            "words": [
+              { "id": "1", "label": "society (n)" },
+              { "id": "2", "label": "citizen (n)" },
+              { "id": "3", "label": "tradition (n)" },
+              { "id": "4", "label": "value (n)" },
+              { "id": "5", "label": "responsibility (n)" },
+              { "id": "6", "label": "multicultural (adj)" },
+              { "id": "7", "label": "offend (v)" },
+              { "id": "8", "label": "obey (v)" },
+              { "id": "9", "label": "well-being (n)" },
+              { "id": "10", "label": "heritage (n)" }
+            ],
+            "meanings": [
+              { "code": "a", "text": "A custom that people keep for a very long time" },
+              { "code": "b", "text": "Something you must do because it is your duty" },
+              { "code": "c", "text": "To make someone feel upset, hurt, or angry" },
+              { "code": "d", "text": "A group of people who live together in a community." },
+              { "code": "e", "text": "To follow rules or laws." },
+              { "code": "f", "text": "The state of being healthy, happy, and comfortable." },
+              { "code": "g", "text": "A belief about what is good and important, e.g. honesty" },
+              { "code": "h", "text": "A person who lives in and belongs to a society or country." },
+              { "code": "i", "text": "Traditions, beliefs, and ways of life passed down from the past." },
+              { "code": "j", "text": "Including people from many different cultures" }
+            ],
+            "key": {
+              "1": "d", "2": "h", "3": "a", "4": "g", "5": "b",
+              "6": "j", "7": "c", "8": "e", "9": "f", "10": "i"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stage2",
+      "order": 2,
+      "title": "Reading: Being a good citizen",
+      "purpose": "Read and listen to Parts A and B, then check your understanding.",
+      "unlockThreshold": 0,
+      "hasGlossaryButton": true,
+      "splitReading": false,
+      "tasks": [
+        {
+          "id": "2.1",
+          "type": "reading_study",
+          "title": "Reading: Being a good citizen",
+          "purpose": "In this task, you learn how people live together in a society.",
+          "instructionsEn": "Read the text. Press \"Listen\" to hear each part. If you do not understand a word, use the Glossary at the top of the page. Then check your understanding.",
+          "instructionsVi": "Đọc bài khóa. Nhấn \"Listen\" để nghe từng phần. Nếu không hiểu từ nào, hãy dùng nút Glossary ở đầu trang. Sau đó kiểm tra mức độ hiểu bài.",
+          "suggestedMinutes": 12,
+          "timerEnabledDefault": false,
+          "gradingMode": "UNGRADED",
+          "points": 0,
+          "required": true,
+          "attemptLimit": 0,
+          "revealAfterAttempt": 2,
+          "instructionVideoUrl": "",
+          "sampleAnswer": { "en": "", "vi": "" },
+          "config": {
+            "highlightEnabled": true,
+            "parts": [
+              {
+                "id": "partA",
+                "title": "A. Society and citizenship",
+                "audioId": "aud_2_A",
+                "pictureId": "pic3",
+                "paragraphs": [
+                  "You live in a society, so you are a citizen. What does a good citizen do? Why do people with different cultures need to respect each other? Why must we use water, paper and food carefully?",
+                  "A society is a group of people who live together in organised communities. The people share similar traditions, values and ideas. A society also has rules or laws, and everybody should obey them. These things help people live together. Shared traditions help people understand each other. Shared values help people respect each other and treat each other well. Shared ideas help people work together to make their society better. A country's laws should make sure that everyone is treated fairly. Everybody knows what they should do and what they should not do.",
+                  "Being part of a society is like being part of a big group. We get benefits from the group, but we also have responsibilities. A good citizen behaves in the way the society expects. He or she cares about other people's feelings, rights, safety, and well-being. Good citizens know what is happening around them, and they use the society's resources well. They also use their skills to make life better for everyone."
+                ]
+              },
+              {
+                "id": "partB",
+                "title": "B. Living in a multicultural society",
+                "audioId": "aud_2_B",
+                "pictureId": "pic4",
+                "paragraphs": [
+                  "In the past, the people of the Arabian Gulf countries shared the same culture. It was based on Arab heritage and the faith of Islam, and it did not change for a very long time. In the 1960s, the oil industry grew and brought big changes. Many people from India and Pakistan came to live and work there. Today the region is important for global business, and people from many countries move there. So the societies of the Arabian Gulf are multicultural.",
+                  "In a multicultural society, people should respect and value different cultures. They should not do anything to offend people from another culture. Some values are important in almost all cultures: kindness, honesty, respect, and living in peace."
+                ],
+                "callout": {
+                  "title": "Did you know?",
+                  "text": "In some Arab cultural contexts, showing the sole of your shoe to another person can be considered disrespectful."
+                }
+              }
+            ],
+            "checkpoint": {
+              "question": "What is a multicultural society?",
+              "modelAnswer": "A society where people from different cultures live together."
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "stage3",
+      "order": 3,
+      "title": "Check your understanding",
+      "purpose": "Use the reading text to complete the activities.",
+      "unlockThreshold": 0,
+      "hasGlossaryButton": true,
+      "splitReading": true,
+      "readingRef": { "stageId": "stage2", "includePictures": ["pic3", "pic4"] },
+      "tasks": [
+        {
+          "id": "3A",
+          "type": "fact_file_table",
+          "title": "Fact file",
+          "purpose": "In this task, you complete a fact file about society and citizens.",
+          "instructionsEn": "Use the information in Part A. Write in the gaps. Pay attention to the word limit.",
+          "instructionsVi": "Sử dụng thông tin ở Phần A để điền vào chỗ trống. Chú ý giới hạn số từ.",
+          "suggestedMinutes": 6,
+          "timerEnabledDefault": false,
+          "gradingMode": "AUTO",
+          "points": 7,
+          "required": true,
+          "attemptLimit": 0,
+          "revealAfterAttempt": 2,
+          "instructionVideoUrl": "",
+          "sampleAnswer": { "en": "", "vi": "" },
+          "config": {
+            "headers": ["Fact file: society and citizens", "Your answers"],
+            "rows": [
+              { "label": "What is a society?", "template": "1. {{g1}}" },
+              { "label": "What do people in a society share? Write 3 things.", "template": "traditions, 2. {{g2}}, 3. {{g3}}" },
+              { "label": "What makes sure that everyone is treated fairly?", "template": "4. {{g4}}" },
+              { "label": "What do we get from a society? What do we also have?", "template": "We get 5. {{g5}} and we also have 6. {{g6}}." },
+              { "label": "A good citizen cares about…", "template": "feelings, rights, safety and well-being.", "staticOnly": true },
+              { "label": "Good citizens use their skills to…", "template": "7. {{g7}}" }
+            ],
+            "gaps": [
+              {
+                "id": "g1", "maxWords": 12, "specType": "keywords",
+                "keywordGroups": [["people"], ["live together", "living together", "together"], ["community", "communities", "organised", "organized"]],
+                "modelAnswer": "A group of people who live together in organised communities.",
+                "sourceSentence": "a society is a group of people who live together in organised communities."
+              },
+              {
+                "id": "g2", "maxWords": 1, "specType": "set", "setGroup": "share2",
+                "accepted": ["values", "ideas"],
+                "modelAnswer": "values",
+                "sourceSentence": "the people share similar traditions, values and ideas."
+              },
+              {
+                "id": "g3", "maxWords": 1, "specType": "set", "setGroup": "share2",
+                "accepted": ["values", "ideas"],
+                "modelAnswer": "ideas",
+                "sourceSentence": "the people share similar traditions, values and ideas."
+              },
+              {
+                "id": "g4", "maxWords": 1, "specType": "exact",
+                "accepted": ["laws", "rules", "law", "rule"],
+                "modelAnswer": "laws / rules",
+                "sourceSentence": "a country's laws should make sure that everyone is treated fairly."
+              },
+              {
+                "id": "g5", "maxWords": 1, "specType": "exact",
+                "accepted": ["benefits", "benefit"],
+                "modelAnswer": "benefits",
+                "sourceSentence": "we get benefits from the group, but we also have responsibilities."
+              },
+              {
+                "id": "g6", "maxWords": 1, "specType": "exact",
+                "accepted": ["responsibilities", "responsibility"],
+                "modelAnswer": "responsibilities",
+                "sourceSentence": "we get benefits from the group, but we also have responsibilities."
+              },
+              {
+                "id": "g7", "maxWords": 6, "specType": "keywords",
+                "keywordGroups": [["life"], ["better"], ["everyone", "everybody", "all"]],
+                "modelAnswer": "make life better for everyone",
+                "sourceSentence": "they also use their skills to make life better for everyone."
+              }
+            ]
+          }
+        },
+        {
+          "id": "3B",
+          "type": "timeline_gaps",
+          "title": "Timeline",
+          "purpose": "In this task, you complete a timeline of the Arabian Gulf.",
+          "instructionsEn": "Use the information in Part B. Write in the gaps. Pay attention to the word limit (max. 4 words).",
+          "instructionsVi": "Sử dụng thông tin ở Phần B để hoàn thành dòng thời gian. Chú ý giới hạn tối đa 4 từ mỗi chỗ trống.",
+          "suggestedMinutes": 4,
+          "timerEnabledDefault": false,
+          "gradingMode": "AUTO",
+          "points": 6,
+          "required": true,
+          "attemptLimit": 0,
+          "revealAfterAttempt": 2,
+          "instructionVideoUrl": "",
+          "sampleAnswer": { "en": "", "vi": "" },
+          "config": {
+            "columns": [
+              {
+                "heading": "In the past",
+                "items": ["People shared common cultural traditions based on:", "- {{t1}}", "- {{t2}}"]
+              },
+              {
+                "heading": "In the 1960s",
+                "items": ["1. The {{t3}} industry grew.", "2. People from {{t4}} and {{t5}} came to live and work in the region."]
+              },
+              {
+                "heading": "Today",
+                "items": ["People from many different countries live and work there. The region is now {{t6}}."]
+              }
+            ],
+            "gaps": [
+              {
+                "id": "t1", "maxWords": 4, "specType": "set", "setGroup": "past2",
+                "accepted": ["Arab heritage", "the faith of Islam", "faith of Islam", "Islam"],
+                "modelAnswer": "Arab heritage",
+                "sourceSentence": "it was based on arab heritage and the faith of islam"
+              },
+              {
+                "id": "t2", "maxWords": 4, "specType": "set", "setGroup": "past2",
+                "accepted": ["Arab heritage", "the faith of Islam", "faith of Islam", "Islam"],
+                "modelAnswer": "the faith of Islam",
+                "sourceSentence": "it was based on arab heritage and the faith of islam"
+              },
+              {
+                "id": "t3", "maxWords": 4, "specType": "exact",
+                "accepted": ["oil"],
+                "modelAnswer": "oil",
+                "sourceSentence": "in the 1960s, the oil industry grew and brought big changes."
+              },
+              {
+                "id": "t4", "maxWords": 4, "specType": "set", "setGroup": "countries2",
+                "accepted": ["India", "Pakistan"],
+                "modelAnswer": "India",
+                "sourceSentence": "many people from india and pakistan came to live and work there."
+              },
+              {
+                "id": "t5", "maxWords": 4, "specType": "set", "setGroup": "countries2",
+                "accepted": ["India", "Pakistan"],
+                "modelAnswer": "Pakistan",
+                "sourceSentence": "many people from india and pakistan came to live and work there."
+              },
+              {
+                "id": "t6", "maxWords": 4, "specType": "exact",
+                "accepted": ["multicultural", "multi-cultural", "important for global business"],
+                "modelAnswer": "multicultural",
+                "sourceSentence": "so the societies of the arabian gulf are multicultural."
+              }
+            ]
+          }
+        },
+        {
+          "id": "3C_1",
+          "type": "binary_classify",
+          "title": "Be a good citizen: think and decide (Part 1)",
+          "purpose": "In this task, you decide what a good citizen does.",
+          "instructionsEn": "Part 1: Read the eight actions. Choose G if a good citizen does this. Choose B if a good citizen does not do this.",
+          "instructionsVi": "Đọc tám hành động dưới đây. Chọn G nếu đó là việc mà một công dân tốt nên làm. Chọn B nếu đó không phải là việc mà một công dân tốt nên làm.",
+          "suggestedMinutes": 4,
+          "timerEnabledDefault": false,
+          "gradingMode": "AUTO",
+          "points": 8,
+          "required": true,
+          "attemptLimit": 0,
+          "revealAfterAttempt": 2,
+          "instructionVideoUrl": "",
+          "sampleAnswer": { "en": "", "vi": "" },
+          "config": {
+            "introEn": "Good citizens think about other people and respect their traditions, values and beliefs.",
+            "introVi": "Những công dân tốt luôn nghĩ đến người khác và tôn trọng truyền thống, giá trị và niềm tin của họ.",
+            "labels": { "A": "G", "B": "B" },
+            "items": [
+              { "id": "a1", "text": "Pick up rubbish on the beach with other people.", "key": "G", "sourceSentence": "use their skills to make life better for everyone." },
+              { "id": "a2", "text": "Show the sole of your shoe to a guest from an Arab country.", "key": "B", "sourceSentence": "showing the sole of your shoe" },
+              { "id": "a3", "text": "Laugh at a classmate because of his accent.", "key": "B", "sourceSentence": "they should not do anything to offend people" },
+              { "id": "a4", "text": "Report a broken streetlight so the area is safer at night.", "key": "G", "sourceSentence": "cares about other people's feelings, rights, safety, and well-being." },
+              { "id": "a5", "text": "Push ahead of others in a queue because you are in a hurry.", "key": "B", "sourceSentence": "treat each other well." },
+              { "id": "a6", "text": "Help a new student from another culture.", "key": "G", "sourceSentence": "people should respect and value different cultures." },
+              { "id": "a7", "text": "Help an elderly neighbour carry heavy shopping bags.", "key": "G", "sourceSentence": "kindness, honesty, respect, and living in peace." },
+              { "id": "a8", "text": "Learn about the traditions of your classmates.", "key": "G", "sourceSentence": "shared traditions help people understand each other." }
+            ]
+          }
+        },
+        {
+          "id": "3C_2",
+          "type": "select_and_explain",
+          "title": "Be a good citizen: explain your choices (Part 2)",
+          "purpose": "In this task, you explain two of your choices from Part 1.",
+          "instructionsEn": "Part 2: Choose TWO actions and write one short sentence for each to explain your choice.",
+          "instructionsVi": "Chọn HAI hành động và giải thích lý do em đưa ra lựa chọn đó. Viết một câu ngắn cho mỗi hành động.",
+          "suggestedMinutes": 4,
+          "timerEnabledDefault": false,
+          "gradingMode": "REVIEW",
+          "points": 2,
+          "required": true,
+          "attemptLimit": 0,
+          "revealAfterAttempt": 2,
+          "instructionVideoUrl": "",
+          "sampleAnswer": { "en": "", "vi": "" },
+          "config": {
+            "count": 2,
+            "exampleSentence": "I think a good citizen recycles their paper because it is good for the environment.",
+            "starter": "I think a good citizen … because …",
+            "mustContain": "because",
+            "minWords": 6,
+            "options": [
+              { "id": "1", "text": "Pick up rubbish on the beach with other people." },
+              { "id": "2", "text": "Show the sole of your shoe to a guest from an Arab country." },
+              { "id": "3", "text": "Laugh at a classmate because of his accent." },
+              { "id": "4", "text": "Report a broken streetlight so the area is safer at night." },
+              { "id": "5", "text": "Push ahead of others in a queue because you are in a hurry." },
+              { "id": "6", "text": "Help a new student from another culture." },
+              { "id": "7", "text": "Help an elderly neighbour carry heavy shopping bags." },
+              { "id": "8", "text": "Learn about the traditions of your classmates." }
+            ],
+            "sampleAnswers": [
+              "I think a good citizen picks up rubbish on the beach because it keeps the community clean for everyone.",
+              "I think a good citizen does not laugh at a classmate's accent because it can offend them."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stage4",
+      "order": 4,
+      "title": "Language focus: should / should not and the present simple",
+      "purpose": "Practise should / should not for rules and the present simple for facts.",
+      "unlockThreshold": 0,
+      "hasGlossaryButton": true,
+      "splitReading": false,
+      "stickyHelper": {
+        "introEn": "We use should and should not to talk about what people should or should not do. We use the present simple to talk about facts, rules and responsibilities.",
+        "introVi": "Chúng ta sử dụng should và should not để nói về những điều mọi người nên hoặc không nên làm. Thì hiện tại đơn được sử dụng để nói về các sự thật hiển nhiên, chân lý, quy tắc và trách nhiệm.",
+        "boxTitle": "Remember",
+        "boxLines": [
+          "Form: subject + should / should not (shouldn't) + base verb. There is no -s and no to after should.",
+          "People should respect each other. ✓   People should to respect each other. ✗   He should respects … ✗",
+          "Question: Should we waste water? - No, we should not. / What should citizens do?",
+          "Meaning: should = what is right or expected (advice, responsibility). must = a strong duty. need to = it is necessary.",
+          "Present simple for facts: A society has rules. People share values. Add -s / -es with he/she/it: A good citizen cares about others."
+        ]
+      },
+      "tasks": [
+        {
+          "id": "4.1",
+          "type": "listening_gaps",
+          "title": "Listening: What makes a good citizen?",
+          "purpose": "In this task, you listen and complete a summary.",
+          "instructionsEn": "Listen and complete the summary. Write ONE WORD ONLY in each gap. You can listen up to 3 times.",
+          "instructionsVi": "Hãy nghe và hoàn thành phần tóm tắt dưới đây. Viết KHÔNG QUÁ MỘT TỪ cho mỗi câu trả lời.",
+          "suggestedMinutes": 6,
+          "timerEnabledDefault": false,
+          "gradingMode": "AUTO",
+          "points": 5,
+          "required": true,
+          "attemptLimit": 0,
+          "revealAfterAttempt": 2,
+          "instructionVideoUrl": "",
+          "sampleAnswer": { "en": "", "vi": "" },
+          "config": {
+            "audioId": "aud_4_1",
+            "playLimit": 3,
+            "summaryTemplate": "A good citizen should (1) {{l1}} the law, respect others, and be kind and (2) {{l2}}. People should also (3) {{l3}} and help their local community. Citizens should (4) {{l4}} about where they live. Adults should (5) {{l5}} in elections, while young people should express their opinions. Good citizens help build a better community for everyone.",
+            "gaps": [
+              { "id": "l1", "maxWords": 1, "specType": "exact", "accepted": ["obey"], "hint": "After should, use the base verb." },
+              { "id": "l2", "maxWords": 1, "specType": "exact", "accepted": ["responsible", "helpful"], "hint": "Listen for an adjective after 'kind and'." },
+              { "id": "l3", "maxWords": 1, "specType": "exact", "accepted": ["volunteer"], "hint": "After should, use the base verb." },
+              { "id": "l4", "maxWords": 1, "specType": "exact", "accepted": ["care"], "hint": "After should, use the base verb." },
+              { "id": "l5", "maxWords": 1, "specType": "exact", "accepted": ["vote"], "hint": "After should, use the base verb." }
+            ]
+          }
+        },
+        {
+          "id": "4.2",
+          "type": "mcq_instant",
+          "title": "Choose the best answer",
+          "purpose": "In this task, you check how well you use should / should not and the present simple.",
+          "instructionsEn": "Choose the best answer (A, B, C or D) for each question. You will see straight away if your answer is correct. You can change your answer.",
+          "instructionsVi": "Chọn đáp án đúng nhất (A, B, C hoặc D) cho mỗi câu hỏi. Em sẽ thấy ngay đáp án đúng hay sai và có thể đổi lựa chọn.",
+          "suggestedMinutes": 6,
+          "timerEnabledDefault": false,
+          "gradingMode": "AUTO",
+          "points": 5,
+          "required": true,
+          "attemptLimit": 0,
+          "revealAfterAttempt": 1,
+          "instructionVideoUrl": "",
+          "sampleAnswer": { "en": "", "vi": "" },
+          "config": {
+            "shuffleOptions": false,
+            "questions": [
+              {
+                "id": "q1",
+                "stem": "“Everybody should obey the laws.” The writer uses should because…",
+                "options": [
+                  { "code": "A", "text": "it happened in the past." },
+                  { "code": "B", "text": "it shows what is right and expected." },
+                  { "code": "C", "text": "it is a plan for the future." },
+                  { "code": "D", "text": "it is a habit of one person." }
+                ],
+                "key": "B",
+                "explanation": "Should shows what is right and expected."
+              },
+              {
+                "id": "q2",
+                "stem": "“A good citizen ______ about other people’s feelings.”",
+                "options": [
+                  { "code": "A", "text": "care" },
+                  { "code": "B", "text": "cares" },
+                  { "code": "C", "text": "caring" },
+                  { "code": "D", "text": "cared" }
+                ],
+                "key": "B",
+                "explanation": "With he / she / it (a good citizen), the present simple verb takes -s: cares."
+              },
+              {
+                "id": "q3",
+                "stem": "Which sentence is correct?",
+                "options": [
+                  { "code": "A", "text": "People should to respect traditions." },
+                  { "code": "B", "text": "People should respects traditions." },
+                  { "code": "C", "text": "People should respect traditions." },
+                  { "code": "D", "text": "People shoulds respect traditions." }
+                ],
+                "key": "C",
+                "explanation": "After should, use the base verb: no -s and no to."
+              },
+              {
+                "id": "q4",
+                "stem": "“We ______ waste water.”",
+                "options": [
+                  { "code": "A", "text": "not should" },
+                  { "code": "B", "text": "should not" },
+                  { "code": "C", "text": "do not should" },
+                  { "code": "D", "text": "should not to" }
+                ],
+                "key": "B",
+                "explanation": "Negative: should not + base verb."
+              },
+              {
+                "id": "q5",
+                "stem": "Which question is correct?",
+                "options": [
+                  { "code": "A", "text": "What should citizens do?" },
+                  { "code": "B", "text": "What citizens should do?" },
+                  { "code": "C", "text": "What do citizens should?" },
+                  { "code": "D", "text": "What should citizens to do?" }
+                ],
+                "key": "A",
+                "explanation": "Question: What + should + subject + base verb."
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stage5",
+      "order": 5,
+      "title": "Practice",
+      "purpose": "Apply unit vocabulary and grammar in writing and speaking.",
+      "unlockThreshold": 0,
+      "hasGlossaryButton": true,
+      "splitReading": false,
+      "tasks": [
+        {
+          "id": "5A",
+          "type": "wordbank_verbs",
+          "title": "Rules for a good society",
+          "purpose": "In this task, you complete sentences about rules for a good society.",
+          "instructionsEn": "Type the correct form of the verb in brackets in the first gap. Choose the correct word from the word box for the other gap. Sentence 1 has no verb in brackets. One word in the box is extra. Type the extra word in the box at the bottom.",
+          "instructionsVi": "Chia các động từ trong ngoặc ở dạng đúng. Điền từ thích hợp trong khung vào mỗi chỗ trống. Có MỘT từ không được sử dụng.",
+          "suggestedMinutes": 8,
+          "timerEnabledDefault": false,
+          "gradingMode": "AUTO",
+          "points": 10,
+          "required": true,
+          "attemptLimit": 0,
+          "revealAfterAttempt": 2,
+          "instructionVideoUrl": "",
+          "sampleAnswer": { "en": "", "vi": "" },
+          "config": {
+            "wordBank": ["feelings", "traditions", "rubbish", "cultures", "society", "laws"],
+            "sentences": [
+              { "id": "s1", "template": "A {{p1}} is made up of people who live together in organised communities." },
+              { "id": "s2", "template": "Everybody {{p2v}} (obey) the {{p2w}}, so that people are treated fairly." },
+              { "id": "s3", "template": "A good citizen {{p3v}} (care) about other people’s {{p3w}}." },
+              { "id": "s4", "template": "In a multicultural society, people {{p4v}} (respect) different {{p4w}}." },
+              { "id": "s5", "template": "Volunteers {{p5v}} (pick) up {{p5w}} on the beach." }
+            ],
+            "extraWordPrompt": "One word in the box is extra. Which one? {{pExtra}}",
+            "gaps": [
+              { "id": "p1", "label": "1", "maxWords": 1, "specType": "exact", "accepted": ["society"] },
+              { "id": "p2v", "label": "2a", "maxWords": 2, "specType": "exact", "accepted": ["should obey", "obeys"], "grammarTagMap": { "should obey": "should+base", "obeys": "present_simple" } },
+              { "id": "p2w", "label": "2b", "maxWords": 1, "specType": "exact", "accepted": ["laws"] },
+              { "id": "p3v", "label": "3a", "maxWords": 1, "specType": "exact", "accepted": ["cares"] },
+              { "id": "p3w", "label": "3b", "maxWords": 1, "specType": "exact", "accepted": ["feelings"] },
+              { "id": "p4v", "label": "4a", "maxWords": 2, "specType": "exact", "accepted": ["should respect", "respect"], "grammarTagMap": { "should respect": "should+base", "respect": "present_simple" } },
+              { "id": "p4w", "label": "4b", "maxWords": 1, "specType": "exact", "accepted": ["cultures"] },
+              { "id": "p5v", "label": "5a", "maxWords": 1, "specType": "exact", "accepted": ["pick"] },
+              { "id": "p5w", "label": "5b", "maxWords": 1, "specType": "exact", "accepted": ["rubbish"] },
+              { "id": "pExtra", "label": "Extra", "maxWords": 1, "specType": "exact", "accepted": ["traditions"] }
+            ]
+          }
+        },
+        {
+          "id": "5B",
+          "type": "live_speaking",
+          "title": "Interview a good citizen (pairs, live session)",
+          "purpose": "In this task, you practise asking and answering questions about good citizens with a partner.",
+          "instructionsEn": "Before the live session (optional): prepare your answers using should / should not (max. 12 words each). In the live session: Student A is a reporter and asks the questions. Student B is a student from a school with good citizens and answers. Then swap roles.",
+          "instructionsVi": "Hãy làm việc theo cặp. Học sinh A đóng vai phóng viên, còn học sinh B đóng vai một học sinh đến từ một ngôi trường có những công dân tốt. Học sinh A đặt câu hỏi, học sinh B trả lời bằng should/should not. Sau đó, hai bạn đổi vai cho nhau.",
+          "suggestedMinutes": 10,
+          "timerEnabledDefault": false,
+          "gradingMode": "REVIEW",
+          "points": 9,
+          "required": true,
+          "attemptLimit": 0,
+          "revealAfterAttempt": 2,
+          "instructionVideoUrl": "",
+          "sampleAnswer": { "en": "", "vi": "" },
+          "config": {
+            "maxPrepWords": 12,
+            "allowPracticeAudio": true,
+            "questions": [
+              { "id": "iq1", "question": "What should students do to keep the school clean?", "modelAnswer": "Students should put rubbish in the bin." },
+              { "id": "iq2", "question": "What should people not do in a multicultural society?", "modelAnswer": "" },
+              { "id": "iq3", "question": "What should you do to help your community?", "modelAnswer": "" },
+              { "id": "iq4", "question": "What should you do if you see someone being treated unfairly?", "modelAnswer": "" }
+            ],
+            "selfCheckItems": [
+              "I used should / should not",
+              "I used base verbs after should",
+              "I asked full questions"
+            ],
+            "rubric": [
+              { "id": "shouldUse", "label": "Use of should / should not", "maxScore": 3 },
+              { "id": "relevance", "label": "Relevance and ideas", "maxScore": 3 },
+              { "id": "fluency", "label": "Fluency and pronunciation", "maxScore": 3 }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "stage6",
+      "order": 6,
+      "title": "Project: Small actions, stronger community",
+      "purpose": "Work in a group of 3–4 to run a survey, design a poster or leaflet, and share peer feedback.",
+      "unlockThreshold": 0,
+      "hasGlossaryButton": true,
+      "splitReading": false,
+      "tasks": [
+        {
+          "id": "6.1",
+          "type": "project_survey",
+          "title": "Write 4 survey questions and ask 15 students",
+          "purpose": "In this task, you do a short survey in your class or school with your group.",
+          "instructionsEn": "Work in a group of 3–4. Use the present simple and How often…? Students answer always / sometimes / never. Make a tally mark for each answer.",
+          "instructionsVi": "Làm việc theo nhóm 3–4 bạn. Đặt 4 câu hỏi khảo sát với thì hiện tại đơn và How often…?, hỏi ít nhất 15 học sinh và ghi nhận kết quả.",
+          "suggestedMinutes": 15,
+          "timerEnabledDefault": false,
+          "gradingMode": "UNGRADED",
+          "points": 0,
+          "required": true,
+          "attemptLimit": 0,
+          "revealAfterAttempt": 2,
+          "instructionVideoUrl": "",
+          "sampleAnswer": { "en": "", "vi": "" },
+          "config": {
+            "exampleQuestion": "Example: How often do you help your classmates with their studies?",
+            "rowCount": 4,
+            "minRespondents": 15,
+            "suggestedQuestions": [
+              "How often do you help your classmates when they have difficulties with their studies?",
+              "How often do you take part in school volunteer activities?",
+              "How often do you help elderly people in your neighbourhood?",
+              "How often do you take part in activities to keep your community clean?"
+            ]
+          }
+        },
+        {
+          "id": "6.2",
+          "type": "project_sort",
+          "title": "What do the results show? Sort your ideas",
+          "purpose": "In this task, you organise your survey results into three clear categories.",
+          "instructionsEn": "Sort your survey findings and group ideas into the three columns below.",
+          "instructionsVi": "Phân loại kết quả khảo sát và ý tưởng của nhóm vào ba cột bên dưới.",
+          "suggestedMinutes": 10,
+          "timerEnabledDefault": false,
+          "gradingMode": "UNGRADED",
+          "points": 0,
+          "required": true,
+          "attemptLimit": 0,
+          "revealAfterAttempt": 2,
+          "instructionVideoUrl": "",
+          "sampleAnswer": { "en": "", "vi": "" },
+          "config": {
+            "columns": [
+              { "id": "often", "title": "Students often do this activity" },
+              { "id": "more", "title": "Students should do this more" },
+              { "id": "other", "title": "Other ways students can help their community" }
+            ]
+          }
+        },
+        {
+          "id": "6.3",
+          "type": "project_poster",
+          "title": "Make your poster or leaflet",
+          "purpose": "In this task, you create and submit a poster or leaflet with your group.",
+          "instructionsEn": "Design a poster or leaflet to encourage students to take part in community activities and help people around them. Check the rubric and checklist before submitting.",
+          "instructionsVi": "Thiết kế một áp phích hoặc tờ rơi khuyến khích học sinh tham gia hoạt động cộng đồng. Kiểm tra tiêu chí chấm điểm và danh sách kiểm tra trước khi nộp.",
+          "suggestedMinutes": 25,
+          "timerEnabledDefault": false,
+          "gradingMode": "REVIEW",
+          "points": 20,
+          "required": true,
+          "attemptLimit": 0,
+          "revealAfterAttempt": 2,
+          "instructionVideoUrl": "",
+          "sampleAnswer": { "en": "", "vi": "" },
+          "config": {
+            "maxFileMB": 10,
+            "requirements": [
+              "A suitable title.",
+              "A chart or table showing your survey results.",
+              "Three suggestions using should / should not.",
+              "One picture with a caption."
+            ],
+            "usefulLanguage": [
+              "Our survey shows that most students always … / never …",
+              "Students should … . They should not ….",
+              "Helping others makes …..",
+              "A good citizen cares about …."
+            ],
+            "checklist": [
+              "We asked at least 15 students.",
+              "We used the present simple for the results and should / should not for the rules.",
+              "We used at least 6 words from this unit.",
+              "We added a chart or table and a picture with a caption.",
+              "Everybody in the group can present one part."
+            ],
+            "rubric": [
+              { "id": "survey", "label": "Survey data", "maxScore": 5 },
+              { "id": "rules", "label": "Rules with should / should not", "maxScore": 5 },
+              { "id": "vocab", "label": "Vocabulary from the unit", "maxScore": 5 },
+              { "id": "design", "label": "Design and presentation", "maxScore": 5 }
+            ]
+          }
+        },
+        {
+          "id": "6.4",
+          "type": "project_peer",
+          "title": "Meet-up and peer feedback",
+          "purpose": "In this task, you view classmates' posters and give constructive peer feedback.",
+          "instructionsEn": "During the meet-up, click \"Load Class Groups\" to view your classmates' posters. Give feedback in the \"2 Stars & 1 Wish\" format, give a rubric score, and read the feedback you receive.",
+          "instructionsVi": "Trong buổi gặp mặt, nhấn \"Load Class Groups\" để xem sản phẩm của các nhóm khác, nhận xét theo mẫu 2 Stars & 1 Wish, chấm điểm theo rubric và đọc nhận xét nhóm em nhận được.",
+          "suggestedMinutes": 15,
+          "timerEnabledDefault": false,
+          "gradingMode": "UNGRADED",
+          "points": 0,
+          "required": false,
+          "attemptLimit": 0,
+          "revealAfterAttempt": 2,
+          "instructionVideoUrl": "",
+          "sampleAnswer": { "en": "", "vi": "" },
+          "config": {
+            "anonymousToStudents": true,
+            "rubric": [
+              { "id": "survey", "label": "Survey data", "maxScore": 5 },
+              { "id": "rules", "label": "Rules with should / should not", "maxScore": 5 },
+              { "id": "vocab", "label": "Vocabulary from the unit", "maxScore": 5 },
+              { "id": "design", "label": "Design and presentation", "maxScore": 5 }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
