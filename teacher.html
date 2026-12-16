@@ -1,0 +1,1376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Teacher Admin — Citizenship: Being part of society</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #d8e0ea;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-soft: #eff6ff;
+      --accent: #0f766e;
+      --success: #15803d;
+      --success-soft: #ecfdf5;
+      --warn: #b45309;
+      --warn-soft: #fffbeb;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --sidebar-w: 235px;
+      --radius: 12px;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg); color: var(--text);
+      line-height: 1.5; font-size: 15px;
+    }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button, .btn { min-height: 40px; }
+    :focus-visible { outline: 3px solid rgba(29, 78, 216, 0.4); outline-offset: 1px; }
+    .hidden { display: none !important; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface); font-weight: 600; cursor: pointer; text-decoration: none;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); border-color: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+    .btn-soft { background: var(--primary-soft); border-color: #bfdbfe; color: var(--primary-dark); }
+    .btn-sm { min-height: 34px; padding: 5px 10px; font-size: 0.86rem; }
+
+    /* Login */
+    .login-wrap { max-width: 420px; margin: 60px auto; padding: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-weight: 700; margin-bottom: 4px; font-size: 0.9rem; }
+    .form-control {
+      width: 100%; min-height: 40px; padding: 8px 10px;
+      border: 1px solid var(--border); border-radius: 8px; background: var(--surface);
+    }
+    textarea.form-control { min-height: 82px; resize: vertical; font-family: inherit; }
+    textarea.code-area { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem; min-height: 120px; }
+
+    /* Shell Layout */
+    .admin-shell { display: flex; min-height: 100vh; }
+    .sidebar {
+      width: var(--sidebar-w); background: #0f172a; color: #e2e8f0;
+      padding: 16px 12px; flex-shrink: 0; display: flex; flex-direction: column; gap: 4px;
+    }
+    .sidebar-brand { font-weight: 800; font-size: 1.02rem; color: #fff; padding: 6px 10px 14px; border-bottom: 1px solid #334155; margin-bottom: 8px; }
+    .nav-item {
+      display: flex; align-items: center; gap: 8px; width: 100%; text-align: left;
+      padding: 10px 12px; border: none; border-radius: 9px; background: transparent;
+      color: #cbd5e1; font-weight: 600; cursor: pointer;
+    }
+    .nav-item:hover { background: #1e293b; color: #fff; }
+    .nav-item.active { background: var(--primary); color: #fff; }
+    .main-area { flex: 1; min-width: 0; padding: 18px; overflow-x: auto; }
+    .topbar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 10px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    @media (max-width: 860px) {
+      .admin-shell { flex-direction: column; }
+      .sidebar { width: 100%; flex-direction: row; flex-wrap: wrap; padding: 10px; }
+      .sidebar-brand { width: 100%; padding: 4px 6px 8px; margin-bottom: 4px; }
+      .nav-item { width: auto; padding: 8px 10px; font-size: 0.86rem; }
+    }
+
+    /* Tables & Chips */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    .data-table th, .data-table td {
+      border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top;
+    }
+    .data-table th { background: var(--surface-alt); font-weight: 700; white-space: nowrap; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      background: var(--surface-alt); border: 1px solid var(--border);
+    }
+    .chip-ok { background: var(--success-soft); color: var(--success); border-color: #bbf7d0; }
+    .chip-warn { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; }
+    .chip-err { background: var(--danger-soft); color: var(--danger); border-color: #fecaca; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .stat-card {
+      background: var(--surface-alt); border: 1px solid var(--border);
+      border-radius: 10px; padding: 14px;
+    }
+    .stat-num { font-size: 1.55rem; font-weight: 800; color: var(--primary-dark); }
+
+    /* Editor Tree */
+    .editor-layout { display: grid; grid-template-columns: 290px 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 960px) { .editor-layout { grid-template-columns: 1fr; } }
+    .tree-stage {
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+      margin-bottom: 10px; background: var(--surface-alt);
+    }
+    .tree-task {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 7px 9px; margin-top: 6px; border-radius: 8px;
+      border: 1px solid var(--border); background: var(--surface); cursor: pointer; font-size: 0.88rem;
+    }
+    .tree-task.active { border-color: var(--primary); background: var(--primary-soft); font-weight: 700; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6); z-index: 90;
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-box {
+      background: var(--surface); border-radius: 14px; padding: 20px;
+      width: min(920px, 100%); max-height: 92vh; overflow-y: auto;
+    }
+    .status-msg { padding: 10px 12px; border-radius: 8px; margin: 10px 0; font-weight: 600; }
+    .status-msg.ok { background: var(--success-soft); color: var(--success); border: 1px solid #bbf7d0; }
+    .status-msg.err { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
+    .status-msg.warn { background: var(--warn-soft); color: var(--warn); border: 1px solid #fde68a; }
+    .preview-frame { width: 100%; height: 76vh; border: 1px solid var(--border); border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <!-- Passcode Login Screen -->
+  <section id="loginView" class="login-wrap">
+    <div class="card">
+      <h1 style="margin:0 0 6px;font-size:1.35rem;">Teacher Admin Panel</h1>
+      <p style="margin:0 0 16px;color:var(--muted);">Citizenship: Being part of society (Grade 9)</p>
+      <form id="teacherLoginForm">
+        <div class="form-group">
+          <label for="inpPasscode">Teacher Passcode</label>
+          <input id="inpPasscode" type="password" class="form-control" required autocomplete="current-password" placeholder="Enter passcode">
+        </div>
+        <div id="loginErr" class="status-msg err hidden" role="alert"></div>
+        <button type="submit" id="btnLogin" class="btn btn-primary" style="width:100%;">Log in</button>
+      </form>
+      <p style="margin:14px 0 0;font-size:0.84rem;color:var(--muted);">Default first-run passcode: <code>teacher2026</code> (change in Settings).</p>
+    </div>
+  </section>
+
+  <!-- Main Admin Shell -->
+  <div id="adminShell" class="admin-shell hidden">
+    <aside class="sidebar" aria-label="Admin navigation">
+      <div class="sidebar-brand">📚 Citizenship Admin</div>
+      <button type="button" class="nav-item active" data-nav="dashboard">📊 Dashboard</button>
+      <button type="button" class="nav-item" data-nav="editor">✏️ Content Editor</button>
+      <button type="button" class="nav-item" data-nav="students">👩‍🎓 Students</button>
+      <button type="button" class="nav-item" data-nav="review">📝 Review & Feedback</button>
+      <button type="button" class="nav-item" data-nav="live">🎤 Live Speaking</button>
+      <button type="button" class="nav-item" data-nav="groups">👥 Groups & Pairs</button>
+      <button type="button" class="nav-item" data-nav="settings">⚙️ Settings</button>
+      <button type="button" class="nav-item" data-nav="backup">💾 Backup</button>
+      <button type="button" class="nav-item" data-nav="syscheck">🩺 System Check</button>
+      <div style="margin-top:auto;padding-top:12px;">
+        <button type="button" id="btnLogout" class="btn btn-danger btn-sm" style="width:100%;">Log out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <div class="topbar">
+        <h2 id="viewTitle" style="margin:0;">Dashboard</h2>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <span id="refreshNote" style="font-size:0.84rem;color:var(--muted);"></span>
+          <a href="index.html" target="_blank" rel="noopener" class="btn btn-soft btn-sm">Open Student App ↗</a>
+        </div>
+      </div>
+
+      <div id="viewHost"></div>
+    </main>
+  </div>
+
+  <!-- Generic Modal (Student Detail / Preview / Merge) -->
+  <div id="adminModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 id="modalTitle" style="margin:0;"></h3>
+        <button type="button" id="btnCloseModal" class="btn btn-sm">Close ✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="shared.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const S = window.SharedApp;
+      const esc = S.escapeHtml;
+
+      const admin = {
+        token: '',
+        activeView: 'dashboard',
+        dashData: null,
+        classFilter: '',
+        searchText: '',
+        page: 1,
+        reviewItems: [],
+        quickTemplates: [],
+        reviewIdx: 0,
+        selectedBulkKeys: new Set(),
+        contentDraft: null,
+        contentPublished: null,
+        contentVersions: [],
+        settings: {},
+        editorTab: 'tasks', // tasks | glossary | media | reading | meta
+        selectedStageIdx: 0,
+        selectedTaskIdx: 0,
+        pollId: null
+      };
+
+      const TOKEN_KEY = 'cit_teacher_token_v1';
+
+      function tPost(action, payload, opts) {
+        return S.API.post(action, payload, Object.assign({ token: admin.token }, opts || {}))
+          .catch(function (err) {
+            if (err && err.code === 'UNAUTHORIZED') {
+              clearSession();
+            }
+            throw err;
+          });
+      }
+
+      function clearSession() {
+        admin.token = '';
+        try { sessionStorage.removeItem(TOKEN_KEY); } catch (e) {}
+        if (admin.pollId) clearInterval(admin.pollId);
+        document.getElementById('adminShell').classList.add('hidden');
+        document.getElementById('loginView').classList.remove('hidden');
+      }
+
+      function openModal(title, html) {
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalBody').innerHTML = html;
+        document.getElementById('adminModal').classList.remove('hidden');
+      }
+
+      function closeModal() {
+        document.getElementById('adminModal').classList.add('hidden');
+        document.getElementById('modalBody').innerHTML = '';
+      }
+
+      document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+
+      /* ====================================================================
+       * 1. LOGIN & NAVIGATION
+       * ==================================================================== */
+      document.getElementById('teacherLoginForm').addEventListener('submit', async function (ev) {
+        ev.preventDefault();
+        const errEl = document.getElementById('loginErr');
+        errEl.classList.add('hidden');
+        const pass = document.getElementById('inpPasscode').value.trim();
+        const btn = document.getElementById('btnLogin');
+        btn.disabled = true;
+        btn.textContent = 'Signing in…';
+        try {
+          const data = await S.API.post('teacherLogin', { passcode: pass });
+          admin.token = data.token;
+          try { sessionStorage.setItem(TOKEN_KEY, data.token); } catch (e) {}
+          document.getElementById('inpPasscode').value = '';
+          enterAdmin();
+        } catch (err) {
+          errEl.textContent = err.message;
+          errEl.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Log in';
+        }
+      });
+
+      document.getElementById('btnLogout').addEventListener('click', async function () {
+        try { await tPost('teacherLogout', {}); } catch (e) {}
+        clearSession();
+      });
+
+      document.querySelectorAll('.nav-item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchView(btn.getAttribute('data-nav'));
+        });
+      });
+
+      async function enterAdmin() {
+        document.getElementById('loginView').classList.add('hidden');
+        document.getElementById('adminShell').classList.remove('hidden');
+        await loadAdminContent();
+        switchView('dashboard');
+
+        if (admin.pollId) clearInterval(admin.pollId);
+        admin.pollId = setInterval(function () {
+          if (document.visibilityState === 'visible' && admin.activeView === 'dashboard') {
+            loadDashboard(true);
+          }
+        }, S.APP_CONFIG.DASHBOARD_POLL_MS);
+      }
+
+      async function loadAdminContent() {
+        try {
+          const data = await tPost('getContentAdmin', {});
+          admin.contentPublished = data.published || null;
+          admin.contentDraft = data.draft || data.published || null;
+          admin.contentVersions = data.versions || [];
+          admin.settings = data.settings || {};
+        } catch (e) {}
+        if (!admin.contentDraft) {
+          try {
+            const r = await fetch('./content.json', { cache: 'no-cache' });
+            admin.contentDraft = await r.json();
+          } catch (e) {}
+        }
+      }
+
+      function switchView(name) {
+        admin.activeView = name;
+        document.querySelectorAll('.nav-item').forEach(function (b) {
+          b.classList.toggle('active', b.getAttribute('data-nav') === name);
+        });
+        const titles = {
+          dashboard: 'Dashboard & Analytics',
+          editor: 'Content Editor (No-Code)',
+          students: 'Students Management',
+          review: 'Review & Feedback Queue',
+          live: 'Live Speaking Grader (Task 5B)',
+          groups: 'Groups & Pairs',
+          settings: 'Unit Settings',
+          backup: 'Backup & Restore',
+          syscheck: 'System Check'
+        };
+        document.getElementById('viewTitle').textContent = titles[name] || name;
+
+        if (name === 'dashboard') loadDashboard(false);
+        else if (name === 'students') loadStudentsView();
+        else if (name === 'review') loadReviewQueue();
+        else if (name === 'live') renderLiveSpeakingView();
+        else if (name === 'groups') renderGroupsPairsView();
+        else if (name === 'editor') renderContentEditor();
+        else if (name === 'settings') renderSettingsView();
+        else if (name === 'backup') renderBackupView();
+        else if (name === 'syscheck') renderSystemCheck();
+      }
+
+      /* ====================================================================
+       * 2. DASHBOARD & ANALYTICS
+       * ==================================================================== */
+      async function loadDashboard(silent) {
+        const host = document.getElementById('viewHost');
+        if (!silent) host.innerHTML = '<div class="card">Loading dashboard…</div>';
+        try {
+          admin.dashData = await tPost('getDashboard', {
+            classFilter: admin.classFilter,
+            search: admin.searchText,
+            page: admin.page,
+            pageSize: 50
+          });
+          document.getElementById('refreshNote').textContent = 'Updated ' + new Date().toLocaleTimeString();
+          if (admin.activeView === 'dashboard') renderDashboard();
+        } catch (err) {
+          if (!silent) host.innerHTML = '<div class="status-msg err">' + esc(err.message) + '</div>';
+        }
+      }
+
+      function renderDashboard() {
+        const d = admin.dashData || { totalStudents: 0, students: [], analytics: { taskAverages: {}, mostMissed: [], mcq42FirstTryRate: 0 }, classList: [] };
+        const stuckCount = d.students.filter(function (s) { return s.stuck; }).length;
+        const inactCount = d.students.filter(function (s) { return s.inactive; }).length;
+        const avgProg = d.students.length
+          ? Math.round(d.students.reduce(function (a, s) { return a + s.progressPct; }, 0) / d.students.length) : 0;
+
+        let html = '<div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">' +
+          '<select id="dashClassFilter" class="form-control" style="max-width:170px;">' +
+            '<option value="">All classes</option>' +
+            (d.classList || []).map(function (c) {
+              return '<option value="' + esc(c) + '"' + (admin.classFilter === c ? ' selected' : '') + '>' + esc(c) + '</option>';
+            }).join('') +
+          '</select>' +
+          '<input id="dashSearch" class="form-control" style="max-width:240px;" type="search" value="' + esc(admin.searchText) + '" placeholder="Search name or #...">' +
+          '<button type="button" class="btn btn-primary btn-sm" id="btnDashApply">Filter</button>' +
+          '<button type="button" class="btn btn-soft btn-sm" id="btnExportCsv">⬇ Export CSV (Gradebook)</button>' +
+          '<button type="button" class="btn btn-soft btn-sm" id="btnExportXls">⬇ Export Excel (.xls)</button>' +
+        '</div>';
+
+        html += '<div class="grid-3" style="margin-bottom:16px;">' +
+          '<div class="stat-card"><div>Total Students</div><div class="stat-num">' + d.totalStudents + '</div></div>' +
+          '<div class="stat-card"><div>Average Progress</div><div class="stat-num">' + avgProg + '%</div></div>' +
+          '<div class="stat-card"><div>Task 4.2 First-Try Rate</div><div class="stat-num">' + (d.analytics.mcq42FirstTryRate || 0) + '%</div></div>' +
+          '<div class="stat-card"><div>Attention Needed</div><div class="stat-num" style="color:var(--danger);">' + stuckCount + ' stuck · ' + inactCount + ' inactive</div></div>' +
+        '</div>';
+
+        html += '<div class="card"><h3 style="margin-top:0;">Student Progress</h3><div style="overflow-x:auto;">' +
+          '<table class="data-table"><thead><tr>' +
+            '<th>Name</th><th>Class</th><th>Progress</th><th>Stage</th><th>Score</th><th>Time</th><th>Attempts</th><th>Glossary</th><th>Last Active</th><th>Flags</th><th>Action</th>' +
+          '</tr></thead><tbody>' +
+          (d.students.map(function (s) {
+            return '<tr>' +
+              '<td><strong>' + esc(s.name) + '</strong>' + (s.studentNumber ? ' <span style="color:var(--muted);">#' + esc(s.studentNumber) + '</span>' : '') + '</td>' +
+              '<td>' + esc(s.className) + '</td>' +
+              '<td><strong>' + s.progressPct + '%</strong></td>' +
+              '<td>' + esc(s.currentStageId) + '</td>' +
+              '<td>' + s.score + '/' + s.maxScore + '</td>' +
+              '<td>' + S.formatDuration(s.timeSpentSec) + '</td>' +
+              '<td>' + s.attempts + '</td>' +
+              '<td>' + s.glossaryOpens + '</td>' +
+              '<td>' + S.formatDateDDMMYYYY(s.lastActiveAt) + '</td>' +
+              '<td>' +
+                (s.stuck ? '<span class="chip chip-err">Stuck</span> ' : '') +
+                (s.inactive ? '<span class="chip chip-warn">Inactive ≥3d</span>' : '') +
+                (!s.stuck && !s.inactive ? '<span class="chip chip-ok">OK</span>' : '') +
+              '</td>' +
+              '<td><button type="button" class="btn btn-sm btn-soft" data-open-student="' + esc(s.studentKey) + '">Details</button></td>' +
+            '</tr>';
+          }).join('') || '<tr><td colspan="11">No students yet.</td></tr>') +
+          '</tbody></table></div></div>';
+
+        // Analytics: Most-missed items + Task averages
+        html += '<div class="grid-2">' +
+          '<div class="card"><h3 style="margin-top:0;">Most-Missed Items</h3>' +
+            '<table class="data-table"><thead><tr><th>Task : Item</th><th>Misses</th><th>Common Wrong Answers</th></tr></thead><tbody>' +
+            ((d.analytics.mostMissed || []).map(function (m) {
+              return '<tr><td><strong>' + esc(m.itemKey) + '</strong></td><td>' + m.misses + '</td><td>' + esc((m.topWrong || []).join(', ') || '—') + '</td></tr>';
+            }).join('') || '<tr><td colspan="3">No data yet.</td></tr>') +
+            '</tbody></table></div>' +
+          '<div class="card"><h3 style="margin-top:0;">Average Score per Task</h3>' +
+            '<table class="data-table"><thead><tr><th>Task</th><th>Avg Score</th><th>Submissions</th></tr></thead><tbody>' +
+            (Object.keys(d.analytics.taskAverages || {}).sort().map(function (tid) {
+              const t = d.analytics.taskAverages[tid];
+              return '<tr><td><strong>' + esc(tid) + '</strong></td><td>' + t.avg + ' / ' + t.max + '</td><td>' + t.count + '</td></tr>';
+            }).join('') || '<tr><td colspan="3">No data yet.</td></tr>') +
+            '</tbody></table></div>' +
+        '</div>';
+
+        document.getElementById('viewHost').innerHTML = html;
+
+        document.getElementById('btnDashApply').onclick = function () {
+          admin.classFilter = document.getElementById('dashClassFilter').value;
+          admin.searchText = document.getElementById('dashSearch').value.trim();
+          admin.page = 1;
+          loadDashboard(false);
+        };
+        document.getElementById('btnExportCsv').onclick = function () { exportGradebook('csv'); };
+        document.getElementById('btnExportXls').onclick = function () { exportGradebook('xls'); };
+      }
+
+      function exportGradebook(ext) {
+        const list = (admin.dashData && admin.dashData.students) || [];
+        const headers = ['Name', 'Class', 'Student Number', 'Progress %', 'Score', 'Max Score', 'Time (sec)', 'Attempts', 'Glossary Opens', 'Last Active'];
+        const rows = [headers].concat(list.map(function (s) {
+          return [s.name, s.className, s.studentNumber, s.progressPct, s.score, s.maxScore, s.timeSpentSec, s.attempts, s.glossaryOpens, S.formatDateDDMMYYYY(s.lastActiveAt)];
+        }));
+        const csv = '\uFEFF' + rows.map(function (r) {
+          return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(',');
+        }).join('\r\n');
+        const mime = ext === 'xls' ? 'application/vnd.ms-excel;charset=utf-8;' : 'text/csv;charset=utf-8;';
+        const blob = new Blob([csv], { type: mime });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'gradebook-' + (admin.classFilter || 'all') + '.' + ext;
+        a.click();
+      }
+
+      /* ====================================================================
+       * 3. STUDENTS VIEW & DETAIL MODAL
+       * ==================================================================== */
+      async function loadStudentsView() {
+        if (!admin.dashData) await loadDashboard(true);
+        const d = admin.dashData || { students: [], classList: [] };
+        const stages = (admin.contentDraft && admin.contentDraft.stages) || [];
+
+        let html = '<div class="card"><h3 style="margin-top:0;">Class-Wide Stage Unlock / Reset</h3>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
+            '<select id="bulkCls" class="form-control" style="max-width:160px;">' +
+              (d.classList || []).map(function (c) { return '<option value="' + esc(c) + '">' + esc(c) + '</option>'; }).join('') +
+            '</select>' +
+            '<select id="bulkStage" class="form-control" style="max-width:200px;">' +
+              stages.map(function (st) { return '<option value="' + esc(st.id) + '">Stage ' + st.order + ': ' + esc(st.title) + '</option>'; }).join('') +
+            '</select>' +
+            '<button type="button" class="btn btn-primary btn-sm" id="btnBulkUnlock">Unlock Stage for Class</button>' +
+            '<button type="button" class="btn btn-danger btn-sm" id="btnBulkReset">Reset Stage for Class</button>' +
+          '</div></div>';
+
+        html += '<div class="card"><h3 style="margin-top:0;">All Students</h3>' +
+          '<table class="data-table"><thead><tr><th>Name</th><th>Class</th><th>#</th><th>Email</th><th>Actions</th></tr></thead><tbody>' +
+          (d.students.map(function (s) {
+            return '<tr>' +
+              '<td><strong>' + esc(s.name) + '</strong></td>' +
+              '<td>' + esc(s.className) + '</td>' +
+              '<td>' + esc(s.studentNumber || '—') + '</td>' +
+              '<td>' + esc(s.email || '—') + '</td>' +
+              '<td><button type="button" class="btn btn-sm btn-soft" data-open-student="' + esc(s.studentKey) + '">Inspect / Edit / Merge</button></td>' +
+            '</tr>';
+          }).join('') || '<tr><td colspan="5">No students yet.</td></tr>') +
+          '</tbody></table></div>';
+
+        document.getElementById('viewHost').innerHTML = html;
+
+        document.getElementById('btnBulkUnlock').onclick = async function () {
+          const cls = document.getElementById('bulkCls').value;
+          const sid = document.getElementById('bulkStage').value;
+          if (!cls || !confirm('Unlock ' + sid + ' for all students in ' + cls + '?')) return;
+          const res = await tPost('unlockOrReset', { targetType: 'class', targetId: cls, scope: 'stage', scopeId: sid, mode: 'unlock' });
+          alert('Unlocked for ' + res.affectedCount + ' student(s).');
+        };
+        document.getElementById('btnBulkReset').onclick = async function () {
+          const cls = document.getElementById('bulkCls').value;
+          const sid = document.getElementById('bulkStage').value;
+          if (!cls || !confirm('Reset all progress in ' + sid + ' for class ' + cls + '?')) return;
+          const res = await tPost('unlockOrReset', { targetType: 'class', targetId: cls, scope: 'stage', scopeId: sid, mode: 'reset' });
+          alert('Reset ' + res.affectedCount + ' task record(s).');
+        };
+      }
+
+      async function openStudentDetail(studentKey) {
+        openModal('Student Details', '<p>Loading student record…</p>');
+        try {
+          const d = await tPost('getStudentDetail', { studentKey: studentKey });
+          const st = d.student;
+          const stages = (admin.contentDraft && admin.contentDraft.stages) || [];
+          const otherStudents = ((admin.dashData && admin.dashData.students) || []).filter(function (x) { return x.studentKey !== studentKey; });
+
+          let html = '<div class="grid-2">' +
+            '<div class="card" style="padding:12px;">' +
+              '<h4 style="margin-top:0;">Edit Identity</h4>' +
+              '<div class="form-group"><label>Name</label><input id="edStName" class="form-control" value="' + esc(st.name) + '"></div>' +
+              '<div class="form-group"><label>Class</label><input id="edStClass" class="form-control" value="' + esc(st.className) + '"></div>' +
+              '<div class="form-group"><label>Student #</label><input id="edStNum" class="form-control" value="' + esc(st.studentNumber || '') + '"></div>' +
+              '<button type="button" class="btn btn-primary btn-sm" id="btnSaveStEdit">Save Identity</button>' +
+            '</div>' +
+            '<div class="card" style="padding:12px;">' +
+              '<h4 style="margin-top:0;">Unlock / Reset & Merge Duplicate</h4>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;">' +
+                '<select id="stScopeStage" class="form-control" style="max-width:180px;">' +
+                  stages.map(function (sg) { return '<option value="' + esc(sg.id) + '">Stage ' + sg.order + '</option>'; }).join('') +
+                '</select>' +
+                '<button type="button" class="btn btn-soft btn-sm" id="btnStUnlock">Unlock Stage</button>' +
+                '<button type="button" class="btn btn-danger btn-sm" id="btnStReset">Reset Stage</button>' +
+              '</div>' +
+              '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
+                '<select id="stMergeInto" class="form-control" style="max-width:220px;">' +
+                  '<option value="">-- Merge into another record --</option>' +
+                  otherStudents.map(function (o) { return '<option value="' + esc(o.studentKey) + '">' + esc(o.name + ' (' + o.className + ')') + '</option>'; }).join('') +
+                '</select>' +
+                '<button type="button" class="btn btn-danger btn-sm" id="btnStMerge">Merge</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>';
+
+          html += '<h4>Attempts & Answers (' + d.answers.length + ')</h4>' +
+            '<table class="data-table"><thead><tr><th>Task</th><th>Attempt</th><th>Answer JSON</th><th>Details</th><th>Date</th></tr></thead><tbody>' +
+            (d.answers.map(function (a) {
+              return '<tr><td><strong>' + esc(a.taskId) + '</strong></td><td>#' + a.attempt + '</td>' +
+                '<td style="max-width:260px;word-break:break-word;font-size:0.82rem;"><code>' + esc(String(a.answerJson).slice(0, 300)) + '</code></td>' +
+                '<td style="max-width:220px;word-break:break-word;font-size:0.82rem;"><code>' + esc(String(a.detailsJson).slice(0, 220)) + '</code></td>' +
+                '<td>' + S.formatDateDDMMYYYY(a.timestamp) + '</td></tr>';
+            }).join('') || '<tr><td colspan="5">No attempts yet.</td></tr>') +
+            '</tbody></table>';
+
+          if (d.audio && d.audio.length) {
+            html += '<h4>Audio Recordings</h4><ul>' +
+              d.audio.map(function (au) {
+                return '<li>Task ' + esc(au.taskId) + ' (' + au.durationSec + 's): <a href="' + esc(au.url) + '" target="_blank" rel="noopener">Open Audio ↗</a></li>';
+              }).join('') + '</ul>';
+          }
+
+          html += '<h4>Feedback History (' + d.feedback.length + ') & Glossary Lookups (' + d.glossaryLogs.length + ')</h4>' +
+            (d.feedback.map(function (f) {
+              return '<div style="padding:6px 0;border-bottom:1px solid var(--border);"><strong>Task ' + esc(f.taskId) + '</strong> (' + esc(f.score) + '/' + esc(f.maxScore) + '): ' + esc(f.comment) + '</div>';
+            }).join('') || '<p style="color:var(--muted);">No feedback yet.</p>');
+
+          openModal('Student: ' + st.name + ' (' + st.className + ')', html);
+
+          document.getElementById('btnSaveStEdit').onclick = async function () {
+            await tPost('updateStudent', {
+              op: 'edit', studentKey: studentKey,
+              name: document.getElementById('edStName').value.trim(),
+              className: document.getElementById('edStClass').value.trim(),
+              studentNumber: document.getElementById('edStNum').value.trim()
+            });
+            alert('Student updated ✓');
+            closeModal();
+            loadDashboard(true);
+          };
+          document.getElementById('btnStUnlock').onclick = async function () {
+            await tPost('unlockOrReset', { targetType: 'student', targetId: studentKey, scope: 'stage', scopeId: document.getElementById('stScopeStage').value, mode: 'unlock' });
+            alert('Stage unlocked ✓');
+          };
+          document.getElementById('btnStReset').onclick = async function () {
+            if (!confirm('Reset this stage for ' + st.name + '?')) return;
+            await tPost('unlockOrReset', { targetType: 'student', targetId: studentKey, scope: 'stage', scopeId: document.getElementById('stScopeStage').value, mode: 'reset' });
+            alert('Stage reset ✓');
+          };
+          document.getElementById('btnStMerge').onclick = async function () {
+            const target = document.getElementById('stMergeInto').value;
+            if (!target || !confirm('Merge all records of ' + st.name + ' into the selected student?')) return;
+            await tPost('updateStudent', { op: 'merge', studentKey: studentKey, mergeIntoKey: target });
+            alert('Merged ✓');
+            closeModal();
+            loadDashboard(false);
+          };
+        } catch (err) {
+          openModal('Error', '<div class="status-msg err">' + esc(err.message) + '</div>');
+        }
+      }
+
+      /* ====================================================================
+       * 4. REVIEW & FEEDBACK QUEUE
+       * ==================================================================== */
+      async function loadReviewQueue() {
+        const host = document.getElementById('viewHost');
+        host.innerHTML = '<div class="card">Loading review queue…</div>';
+        try {
+          const res = await tPost('getReviewQueue', { classFilter: admin.classFilter, taskIdFilter: '', statusFilter: 'all' });
+          admin.reviewItems = res.items || [];
+          admin.quickTemplates = res.quickTemplates || [];
+          admin.reviewIdx = 0;
+          admin.selectedBulkKeys.clear();
+          renderReviewQueue();
+        } catch (err) {
+          host.innerHTML = '<div class="status-msg err">' + esc(err.message) + '</div>';
+        }
+      }
+
+      function renderReviewQueue() {
+        const items = admin.reviewItems;
+        const cur = items[admin.reviewIdx] || null;
+        let html = '<div class="grid-2">';
+
+        // Left: Queue list with bulk select
+        html += '<div class="card"><h3 style="margin-top:0;">Queue (' + items.length + ')</h3>' +
+          '<div style="max-height:460px;overflow-y:auto;">' +
+          (items.map(function (it, idx) {
+            const sel = idx === admin.reviewIdx;
+            const chk = it.studentKey && admin.selectedBulkKeys.has(it.studentKey + '|' + it.taskId);
+            return '<div class="tree-task ' + (sel ? 'active' : '') + '" data-rev-idx="' + idx + '">' +
+              '<span>' +
+                (it.studentKey ? '<input type="checkbox" style="min-height:18px;" data-bulk-rev="' + esc(it.studentKey + '|' + it.taskId) + '" ' + (chk ? 'checked' : '') + '> ' : '') +
+                '<strong>' + esc(it.taskId) + '</strong> · ' + esc(it.name) + ' (' + esc(it.className) + ')' +
+              '</span>' +
+              '<span class="chip ' + (it.status === 'graded' ? 'chip-ok' : 'chip-warn') + '">' + esc(it.status) + '</span>' +
+            '</div>';
+          }).join('') || '<p style="color:var(--muted);">No submissions in queue.</p>') +
+          '</div>' +
+          '<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--border);">' +
+            '<strong>Bulk comment to selected (' + admin.selectedBulkKeys.size + ')</strong>' +
+            '<input id="inpBulkComment" class="form-control" style="margin:6px 0;" placeholder="Comment for all selected students...">' +
+            '<button type="button" class="btn btn-soft btn-sm" id="btnSendBulkComment">Send Bulk Comment</button>' +
+          '</div></div>';
+
+        // Right: Active grading pane
+        html += '<div class="card">';
+        if (!cur) {
+          html += '<p style="color:var(--muted);">Select an item from the queue to grade.</p>';
+        } else {
+          html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
+            '<h3 style="margin:0;">Task ' + esc(cur.taskId) + ' · ' + esc(cur.name) + '</h3>' +
+            '<button type="button" class="btn btn-sm" id="btnNextReview">Next student →</button>' +
+          '</div>' +
+          '<div style="background:var(--surface-alt);padding:12px;border-radius:10px;margin-bottom:12px;white-space:pre-wrap;font-size:0.9rem;">' +
+            esc(JSON.stringify(cur.answer, null, 2)) +
+          '</div>';
+
+          if (cur.audio && cur.audio.length) {
+            html += '<div style="margin-bottom:10px;">' +
+              cur.audio.map(function (a) { return '<a href="' + esc(a.url) + '" target="_blank" rel="noopener" class="btn btn-soft btn-sm">🔊 Play Recording (' + a.durationSec + 's)</a> '; }).join('') +
+            '</div>';
+          }
+
+          if (cur.taskId === '6.3') {
+            const rb = cur.rubric || {};
+            html += '<div class="grid-2" style="margin-bottom:10px;">' +
+              '<div class="form-group"><label>Survey data (0–5)</label><input id="prSurvey" type="number" min="0" max="5" class="form-control" value="' + (rb.survey || 4) + '"></div>' +
+              '<div class="form-group"><label>Rules should/should not (0–5)</label><input id="prRules" type="number" min="0" max="5" class="form-control" value="' + (rb.rules || 4) + '"></div>' +
+              '<div class="form-group"><label>Unit vocabulary (0–5)</label><input id="prVocab" type="number" min="0" max="5" class="form-control" value="' + (rb.vocab || 4) + '"></div>' +
+              '<div class="form-group"><label>Design & presentation (0–5)</label><input id="prDesign" type="number" min="0" max="5" class="form-control" value="' + (rb.design || 4) + '"></div>' +
+            '</div>';
+          } else {
+            html += '<div class="form-group"><label>Score (0–' + (cur.maxScore || 2) + ')</label>' +
+              '<input id="revScore" type="number" min="0" max="' + (cur.maxScore || 10) + '" class="form-control" value="' + (cur.score !== null ? cur.score : '') + '"></div>';
+          }
+
+          html += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">' +
+            admin.quickTemplates.map(function (tpl) {
+              return '<button type="button" class="btn btn-sm btn-soft" data-quick-tpl="' + esc(tpl) + '">+ ' + esc(tpl.slice(0, 32)) + '…</button>';
+            }).join('') +
+          '</div>' +
+          '<div class="form-group"><label>Teacher Comment</label><textarea id="revComment" class="form-control">' + esc(cur.comment || '') + '</textarea></div>' +
+          '<button type="button" class="btn btn-success" id="btnSaveGrade">Save Grade & Send Feedback ✓</button>';
+        }
+        html += '</div></div>';
+
+        document.getElementById('viewHost').innerHTML = html;
+
+        const btnNext = document.getElementById('btnNextReview');
+        if (btnNext) btnNext.onclick = function () {
+          admin.reviewIdx = (admin.reviewIdx + 1) % Math.max(1, admin.reviewItems.length);
+          renderReviewQueue();
+        };
+        const btnSave = document.getElementById('btnSaveGrade');
+        if (btnSave && cur) btnSave.onclick = async function () {
+          const comment = document.getElementById('revComment').value.trim();
+          if (cur.taskId === '6.3') {
+            const rubricScores = {
+              survey: Number(document.getElementById('prSurvey').value) || 0,
+              rules: Number(document.getElementById('prRules').value) || 0,
+              vocab: Number(document.getElementById('prVocab').value) || 0,
+              design: Number(document.getElementById('prDesign').value) || 0
+            };
+            await tPost('gradeProject', {
+              groupCode: cur.groupCode,
+              rubricScores: rubricScores,
+              totalScore: rubricScores.survey + rubricScores.rules + rubricScores.vocab + rubricScores.design,
+              comment: comment
+            });
+          } else {
+            await tPost('gradeTask', {
+              studentKeys: [cur.studentKey],
+              taskId: cur.taskId,
+              score: document.getElementById('revScore').value,
+              maxScore: cur.maxScore || 0,
+              comment: comment,
+              isBulk: false
+            });
+          }
+          cur.status = 'graded';
+          cur.comment = comment;
+          alert('Feedback sent ✓');
+          if (admin.reviewIdx < admin.reviewItems.length - 1) admin.reviewIdx++;
+          renderReviewQueue();
+        };
+
+        const btnBulk = document.getElementById('btnSendBulkComment');
+        if (btnBulk) btnBulk.onclick = async function () {
+          const comment = document.getElementById('inpBulkComment').value.trim();
+          if (!comment || !admin.selectedBulkKeys.size) { alert('Select students and enter a comment.'); return; }
+          const byTask = {};
+          admin.selectedBulkKeys.forEach(function (pair) {
+            const parts = pair.split('|');
+            if (!byTask[parts[1]]) byTask[parts[1]] = [];
+            byTask[parts[1]].push(parts[0]);
+          });
+          for (const tid of Object.keys(byTask)) {
+            await tPost('gradeTask', { studentKeys: byTask[tid], taskId: tid, score: '', maxScore: 0, comment: comment, isBulk: true });
+          }
+          alert('Bulk comment sent ✓');
+          admin.selectedBulkKeys.clear();
+          loadReviewQueue();
+        };
+      }
+
+      /* ====================================================================
+       * 5. LIVE SPEAKING (TASK 5B) & GROUPS/PAIRS
+       * ==================================================================== */
+      async function renderLiveSpeakingView() {
+        if (!admin.dashData) await loadDashboard(true);
+        const students = (admin.dashData && admin.dashData.students) || [];
+        let html = '<div class="card" style="max-width:640px;">' +
+          '<h3 style="margin-top:0;">Quick Live Speaking Rubric (Task 5B · Max 9 pts)</h3>' +
+          '<div class="form-group"><label>Select Student</label>' +
+            '<select id="liveStSel" class="form-control">' +
+              students.map(function (s) { return '<option value="' + esc(s.studentKey) + '">' + esc(s.name + ' · ' + s.className) + '</option>'; }).join('') +
+            '</select></div>' +
+          '<div class="grid-3">' +
+            '<div class="form-group"><label>Use of should / should not (0–3)</label><input id="lvShould" type="number" min="0" max="3" value="3" class="form-control"></div>' +
+            '<div class="form-group"><label>Relevance & ideas (0–3)</label><input id="lvRel" type="number" min="0" max="3" value="3" class="form-control"></div>' +
+            '<div class="form-group"><label>Fluency & pronunciation (0–3)</label><input id="lvFlu" type="number" min="0" max="3" value="2" class="form-control"></div>' +
+          '</div>' +
+          '<div class="form-group"><label>Quick Feedback</label><textarea id="lvComment" class="form-control" placeholder="Great use of should + base verb!"></textarea></div>' +
+          '<button type="button" class="btn btn-success" id="btnSaveLive">Save Live Score ✓</button>' +
+        '</div>';
+        document.getElementById('viewHost').innerHTML = html;
+
+        document.getElementById('btnSaveLive').onclick = async function () {
+          const sk = document.getElementById('liveStSel').value;
+          if (!sk) return;
+          const rubricScores = {
+            shouldUse: Number(document.getElementById('lvShould').value) || 0,
+            relevance: Number(document.getElementById('lvRel').value) || 0,
+            fluency: Number(document.getElementById('lvFlu').value) || 0
+          };
+          const res = await tPost('saveLiveScore', {
+            studentKey: sk, pairCode: '', rubricScores: rubricScores,
+            totalScore: rubricScores.shouldUse + rubricScores.relevance + rubricScores.fluency,
+            comment: document.getElementById('lvComment').value.trim()
+          });
+          alert('Saved live score: ' + res.totalScore + '/9 ✓');
+          document.getElementById('lvComment').value = '';
+        };
+      }
+
+      async function renderGroupsPairsView() {
+        const host = document.getElementById('viewHost');
+        host.innerHTML = '<div class="card">Loading groups & pairs…</div>';
+        const [gRes, pRes] = await Promise.all([
+          tPost('loadClassGroups', { className: admin.classFilter, groupCode: '' }),
+          tPost('managePair', { op: 'list', className: admin.classFilter })
+        ]);
+        const groups = gRes.groups || [];
+        const pairs = pRes.pairs || [];
+        const students = (admin.dashData && admin.dashData.students) || [];
+
+        let html = '<div class="card"><h3 style="margin-top:0;">Project Groups (Stage 6)</h3>' +
+          '<table class="data-table"><thead><tr><th>Group</th><th>Class</th><th>Members</th><th>Submission</th><th>Peer Feedback Received</th></tr></thead><tbody>' +
+          (groups.map(function (g) {
+            return '<tr><td><strong>' + esc(g.groupCode) + '</strong></td><td>' + esc(g.className) + '</td>' +
+              '<td>' + g.members.map(function (m) { return esc(m.name + ' (' + m.role + ')'); }).join(', ') + '</td>' +
+              '<td>' + (g.submissionUrl ? '<a href="' + esc(g.submissionUrl) + '" target="_blank" rel="noopener">View ↗</a>' : '—') + '</td>' +
+              '<td>' + (g.receivedFeedback.map(function (f) {
+                return '<div style="font-size:0.84rem;margin-bottom:4px;"><strong>' + esc(f.fromGroupCode + ' / ' + f.fromStudentName) + ':</strong> ⭐ ' + esc(f.star1) + ' | 🌟 ' + esc(f.wish) + ' (' + f.totalScore + '/20)</div>';
+              }).join('') || 'None') + '</td></tr>';
+          }).join('') || '<tr><td colspan="5">No groups created yet.</td></tr>') +
+          '</tbody></table></div>';
+
+        html += '<div class="card"><h3 style="margin-top:0;">Speaking Pairs (Task 5B)</h3>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
+            '<input id="npCode" class="form-control" style="max-width:120px;" placeholder="Pair P01">' +
+            '<select id="npA" class="form-control" style="max-width:200px;">' +
+              '<option value="">Student A</option>' + students.map(function (s) { return '<option value="' + esc(s.studentKey) + '">' + esc(s.name) + '</option>'; }).join('') +
+            '</select>' +
+            '<select id="npB" class="form-control" style="max-width:200px;">' +
+              '<option value="">Student B</option>' + students.map(function (s) { return '<option value="' + esc(s.studentKey) + '">' + esc(s.name) + '</option>'; }).join('') +
+            '</select>' +
+            '<button type="button" class="btn btn-primary btn-sm" id="btnAssignPair">Assign Pair</button>' +
+          '</div>' +
+          '<table class="data-table"><thead><tr><th>Pair</th><th>Class</th><th>Student A</th><th>Student B</th></tr></thead><tbody>' +
+          (pairs.map(function (p) {
+            return '<tr><td><strong>' + esc(p.pairCode) + '</strong></td><td>' + esc(p.className) + '</td><td>' + esc(p.studentAName) + '</td><td>' + esc(p.studentBName) + '</td></tr>';
+          }).join('') || '<tr><td colspan="4">No pairs yet.</td></tr>') +
+          '</tbody></table></div>';
+
+        host.innerHTML = html;
+        document.getElementById('btnAssignPair').onclick = async function () {
+          await tPost('managePair', {
+            op: 'assign',
+            pairCode: document.getElementById('npCode').value.trim(),
+            className: admin.classFilter,
+            studentAKey: document.getElementById('npA').value,
+            studentBKey: document.getElementById('npB').value
+          });
+          renderGroupsPairsView();
+        };
+      }
+      // === END TEACHER CHUNK 1 ===
+     /* ====================================================================
+       * 6. NO-CODE CONTENT EDITOR (GENERATED FROM shared.js SCHEMA — RULE 1.2)
+       * ==================================================================== */
+      function renderContentEditor() {
+        const draft = admin.contentDraft;
+        if (!draft) {
+          document.getElementById('viewHost').innerHTML = '<div class="card">No content loaded. Ensure content.json is available.</div>';
+          return;
+        }
+
+        const val = S.validateContent(draft);
+        let html = '<div class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">' +
+          '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+            ['tasks', 'glossary', 'media', 'meta'].map(function (tab) {
+              const labels = { tasks: 'Stages & Tasks', glossary: 'Glossary', media: 'Pictures & Audio', meta: 'Unit Info & Deadlines' };
+              return '<button type="button" class="btn btn-sm ' + (admin.editorTab === tab ? 'btn-primary' : '') + '" data-ed-tab="' + tab + '">' + labels[tab] + '</button>';
+            }).join('') +
+          '</div>' +
+          '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
+            '<button type="button" class="btn btn-soft btn-sm" id="btnPreviewStudent">👁 Preview as Student</button>' +
+            '<button type="button" class="btn btn-sm" id="btnSaveDraft">Save Draft</button>' +
+            '<button type="button" class="btn btn-success btn-sm" id="btnPublishContent">🚀 Publish Live</button>' +
+          '</div>' +
+        '</div>';
+
+        if (!val.valid || val.warnings.length) {
+          html += '<div class="status-msg ' + (val.valid ? 'warn' : 'err') + '">' +
+            (!val.valid ? '<strong>Validation Errors (fix before publishing):</strong> ' + esc(val.errors.join(' | ')) : '') +
+            (val.warnings.length ? '<div><strong>Warnings:</strong> ' + esc(val.warnings.join(' | ')) + '</div>' : '') +
+          '</div>';
+        }
+
+        if (admin.editorTab === 'tasks') html += renderTasksEditorTab(draft);
+        else if (admin.editorTab === 'glossary') html += renderGlossaryEditorTab(draft);
+        else if (admin.editorTab === 'media') html += renderMediaEditorTab(draft);
+        else if (admin.editorTab === 'meta') html += renderMetaEditorTab(draft);
+
+        document.getElementById('viewHost').innerHTML = html;
+        wireEditorControls();
+      }
+
+      function renderTasksEditorTab(draft) {
+        const stages = draft.stages || [];
+        const stage = stages[admin.selectedStageIdx] || stages[0];
+        const task = stage && stage.tasks ? (stage.tasks[admin.selectedTaskIdx] || stage.tasks[0]) : null;
+
+        let treeHtml = '<div class="card" style="padding:12px;"><strong>Stage / Task Tree</strong>';
+        stages.forEach(function (st, sIdx) {
+          treeHtml += '<div class="tree-stage">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+              '<strong>Stage ' + st.order + ': ' + esc(st.title) + '</strong>' +
+              '<button type="button" class="btn btn-sm" style="min-height:28px;padding:2px 6px;" data-add-task="' + sIdx + '">+ Task</button>' +
+            '</div>';
+          (st.tasks || []).forEach(function (t, tIdx) {
+            const act = sIdx === admin.selectedStageIdx && tIdx === admin.selectedTaskIdx;
+            treeHtml += '<div class="tree-task ' + (act ? 'active' : '') + '" data-pick-task="' + sIdx + ':' + tIdx + '">' +
+              '<span>' + esc(t.id + ' · ' + t.title) + '</span>' +
+              '<span style="display:inline-flex;gap:3px;">' +
+                '<button type="button" class="btn btn-sm" style="min-height:26px;padding:1px 5px;" title="Move up" data-move-task="' + sIdx + ':' + tIdx + ':-1">↑</button>' +
+                '<button type="button" class="btn btn-sm" style="min-height:26px;padding:1px 5px;" title="Duplicate" data-dup-task="' + sIdx + ':' + tIdx + '">⧉</button>' +
+                '<button type="button" class="btn btn-sm" style="min-height:26px;padding:1px 5px;" title="Delete" data-del-task="' + sIdx + ':' + tIdx + '">✕</button>' +
+              '</span>' +
+            '</div>';
+          });
+          treeHtml += '</div>';
+        });
+        treeHtml += '</div>';
+
+        let formHtml = '<div class="card">';
+        if (!task) {
+          formHtml += '<p>Select a task to edit.</p>';
+        } else {
+          const reg = S.TASK_REGISTRY[task.type] || { schema: [], allowedModes: ['UNGRADED'], label: task.type };
+          formHtml += '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
+            '<h3 style="margin:0;">Editing Task ' + esc(task.id) + ' <span class="chip">' + esc(reg.label) + '</span></h3>' +
+            (task.gradingMode === 'AUTO' ? '<button type="button" class="btn btn-accent btn-sm" id="btnRegradeAll">↻ Re-grade All Stored Answers</button>' : '') +
+          '</div>';
+
+          formHtml += '<div class="grid-2">' +
+            '<div class="form-group"><label>Task ID</label><input id="tf_id" class="form-control" value="' + esc(task.id) + '"></div>' +
+            '<div class="form-group"><label>Task Type</label><select id="tf_type" class="form-control">' +
+              Object.keys(S.TASK_REGISTRY).map(function (k) {
+                return '<option value="' + esc(k) + '"' + (k === task.type ? ' selected' : '') + '>' + esc(S.TASK_REGISTRY[k].label) + '</option>';
+              }).join('') +
+            '</select></div>' +
+            '<div class="form-group"><label>Title</label><input id="tf_title" class="form-control" value="' + esc(task.title) + '"></div>' +
+            '<div class="form-group"><label>Purpose ("In this task, you...")</label><input id="tf_purpose" class="form-control" value="' + esc(task.purpose) + '"></div>' +
+          '</div>';
+
+          formHtml += '<div class="grid-2">' +
+            '<div class="form-group"><label>Instructions (EN)</label><textarea id="tf_instEn" class="form-control">' + esc(task.instructionsEn) + '</textarea></div>' +
+            '<div class="form-group"><label>Instructions (VI)</label><textarea id="tf_instVi" class="form-control">' + esc(task.instructionsVi || '') + '</textarea></div>' +
+          '</div>';
+
+          formHtml += '<div class="grid-3">' +
+            '<div class="form-group"><label>Suggested Minutes</label><input id="tf_min" type="number" min="1" max="120" class="form-control" value="' + (task.suggestedMinutes || 5) + '"></div>' +
+            '<div class="form-group"><label>Grading Mode</label><select id="tf_mode" class="form-control">' +
+              reg.allowedModes.map(function (m) { return '<option value="' + m + '"' + (m === task.gradingMode ? ' selected' : '') + '>' + m + '</option>'; }).join('') +
+            '</select></div>' +
+            '<div class="form-group"><label>Points</label><input id="tf_pts" type="number" min="0" max="100" class="form-control" value="' + (task.points || 0) + '"></div>' +
+            '<div class="form-group"><label>Attempt Limit</label><select id="tf_att" class="form-control">' +
+              '<option value="0"' + (!task.attemptLimit ? ' selected' : '') + '>Unlimited</option>' +
+              '<option value="1"' + (task.attemptLimit === 1 ? ' selected' : '') + '>1</option>' +
+              '<option value="2"' + (task.attemptLimit === 2 ? ' selected' : '') + '>2</option>' +
+              '<option value="3"' + (task.attemptLimit === 3 ? ' selected' : '') + '>3</option>' +
+            '</select></div>' +
+            '<div class="form-group"><label>Reveal After Attempt</label><input id="tf_rev" type="number" min="1" max="5" class="form-control" value="' + (task.revealAfterAttempt || 2) + '"></div>' +
+            '<div class="form-group"><label>Required to unlock next stage</label><select id="tf_req" class="form-control">' +
+              '<option value="true"' + (task.required !== false ? ' selected' : '') + '>Yes (Required)</option>' +
+              '<option value="false"' + (task.required === false ? ' selected' : '') + '>No (Optional)</option>' +
+            '</select></div>' +
+          '</div>';
+
+          formHtml += '<div class="grid-2">' +
+            '<div class="form-group"><label>Instruction Video URL (optional)</label><input id="tf_vid" class="form-control" value="' + esc(task.instructionVideoUrl || '') + '"></div>' +
+            '<div class="form-group"><label>Sample Answer (EN, optional)</label><textarea id="tf_sampleEn" class="form-control">' + esc((task.sampleAnswer && task.sampleAnswer.en) || '') + '</textarea></div>' +
+          '</div>';
+
+          // Auto-generated schema fields from shared.js
+          formHtml += '<hr style="border:none;border-top:1px solid var(--border);margin:14px 0;"><h4>Task-Specific Configuration (Schema: ' + esc(task.type) + ')</h4>';
+          const cfg = task.config || {};
+          (reg.schema || []).forEach(function (field) {
+            const val = cfg[field.key];
+            const fid = 'cfg_' + field.key;
+            if (field.kind === 'boolean') {
+              formHtml += '<div class="form-group"><label><input type="checkbox" id="' + fid + '" style="min-height:18px;" ' + (val ? 'checked' : '') + '> ' + esc(field.label) + '</label></div>';
+            } else if (field.kind === 'number') {
+              formHtml += '<div class="form-group"><label>' + esc(field.label) + '</label><input type="number" id="' + fid + '" class="form-control" value="' + esc(val !== undefined ? val : 0) + '"></div>';
+            } else if (field.kind === 'textarea') {
+              formHtml += '<div class="form-group"><label>' + esc(field.label) + '</label><textarea id="' + fid + '" class="form-control">' + esc(val || '') + '</textarea></div>';
+            } else if (field.kind === 'json') {
+              formHtml += '<div class="form-group"><label>' + esc(field.label) + '</label><textarea id="' + fid + '" class="form-control code-area">' + esc(JSON.stringify(val !== undefined ? val : {}, null, 2)) + '</textarea></div>';
+            } else {
+              formHtml += '<div class="form-group"><label>' + esc(field.label) + '</label><input type="text" id="' + fid + '" class="form-control" value="' + esc(val || '') + '"></div>';
+            }
+          });
+
+          formHtml += '<button type="button" class="btn btn-primary" id="btnApplyTaskChanges">Apply Task Changes to Draft</button>';
+        }
+        formHtml += '</div>';
+
+        return '<div class="editor-layout">' + treeHtml + formHtml + '</div>';
+      }
+
+      function renderGlossaryEditorTab(draft) {
+        return '<div class="card"><h3 style="margin-top:0;">Glossary Entries (' + (draft.glossary || []).length + ')</h3>' +
+          '<p style="color:var(--muted);margin-top:0;">Toggle <code>isKeyWord</code> to control first-occurrence reading highlights, or edit <code>aliases</code> for inflections.</p>' +
+          '<textarea id="edGlossaryJson" class="form-control code-area" style="min-height:380px;">' + esc(JSON.stringify(draft.glossary || [], null, 2)) + '</textarea>' +
+          '<button type="button" class="btn btn-primary" style="margin-top:10px;" id="btnApplyGlossary">Apply Glossary to Draft</button>' +
+        '</div>';
+      }
+
+      function renderMediaEditorTab(draft) {
+        const imgs = (draft.media && draft.media.images) || {};
+        const auds = (draft.media && draft.media.audio) || {};
+        let h = '<div class="card"><h3 style="margin-top:0;">Upload Image or Audio to Google Drive</h3>' +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
+            '<input type="file" id="inpAdminMedia" class="form-control" style="max-width:320px;" accept="image/*,audio/mpeg,audio/ogg,audio/mp4,audio/webm">' +
+            '<button type="button" class="btn btn-primary btn-sm" id="btnUploadAdminMedia">Upload to Drive</button>' +
+            '<button type="button" class="btn btn-soft btn-sm" id="btnAudioTest">🔊 Audio / TTS Test</button>' +
+          '</div>' +
+          '<div id="mediaUploadResult" style="margin-top:8px;font-size:0.9rem;"></div>' +
+        '</div>';
+
+        h += '<div class="grid-2">' +
+          '<div class="card"><h3 style="margin-top:0;">Pictures (pic1 – pic4)</h3>' +
+            '<textarea id="edImagesJson" class="form-control code-area" style="min-height:300px;">' + esc(JSON.stringify(imgs, null, 2)) + '</textarea>' +
+            '<button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" id="btnApplyImages">Apply Pictures</button>' +
+          '</div>' +
+          '<div class="card"><h3 style="margin-top:0;">Audio Clips & TTS Scripts</h3>' +
+            '<textarea id="edAudioJson" class="form-control code-area" style="min-height:300px;">' + esc(JSON.stringify(auds, null, 2)) + '</textarea>' +
+            '<button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" id="btnApplyAudio">Apply Audio</button>' +
+          '</div>' +
+        '</div>';
+        return h;
+      }
+
+      function renderMetaEditorTab(draft) {
+        const m = draft.meta || {};
+        return '<div class="card"><h3 style="margin-top:0;">Unit Metadata, Deadlines & Settings</h3>' +
+          '<div class="form-group"><label>Unit Title</label><input id="em_title" class="form-control" value="' + esc(m.title || '') + '"></div>' +
+          '<div class="form-group"><label>Subtitle</label><input id="em_sub" class="form-control" value="' + esc(m.subtitle || '') + '"></div>' +
+          '<div class="form-group"><label>Project Deadline (DD/MM/YYYY)</label><input id="em_dead" class="form-control" value="' + esc((m.deadlines && m.deadlines.project) || '30/12/2026') + '"></div>' +
+          '<div class="form-group"><label>Project Submission Required</label><select id="em_subreq" class="form-control">' +
+            '<option value="true"' + ((m.settings && m.settings.submissionRequired !== false) ? ' selected' : '') + '>ON (Interactive + Upload)</option>' +
+            '<option value="false"' + ((m.settings && m.settings.submissionRequired === false) ? ' selected' : '') + '>OFF (Read-only sample frames)</option>' +
+          '</select></div>' +
+          '<button type="button" class="btn btn-primary" id="btnApplyMeta">Apply Unit Info to Draft</button>' +
+        '</div>';
+      }
+
+      function wireEditorControls() {
+        const draft = admin.contentDraft;
+        const btnPrev = document.getElementById('btnPreviewStudent');
+        if (btnPrev) btnPrev.onclick = function () {
+          openModal('Preview as Student (Draft)', '<iframe id="previewFrame" class="preview-frame" src="index.html?preview=1"></iframe>');
+          const onReady = function (ev) {
+            if (ev.data && ev.data.type === 'PREVIEW_READY') {
+              const f = document.getElementById('previewFrame');
+              if (f && f.contentWindow) f.contentWindow.postMessage({ type: 'PREVIEW_CONTENT', content: draft }, '*');
+              window.removeEventListener('message', onReady);
+            }
+          };
+          window.addEventListener('message', onReady);
+        };
+
+        const btnSave = document.getElementById('btnSaveDraft');
+        if (btnSave) btnSave.onclick = async function () {
+          const res = await tPost('saveContentDraft', { content: draft });
+          alert('Draft saved ✓ (' + S.formatDateDDMMYYYY(res.savedAt) + ')');
+        };
+
+        const btnPub = document.getElementById('btnPublishContent');
+        if (btnPub) btnPub.onclick = async function () {
+          const val = S.validateContent(draft);
+          if (!val.valid) { alert('Fix validation errors before publishing:\n' + val.errors.join('\n')); return; }
+          const note = prompt('Publish note (e.g. Updated Task 4.1 audio):', 'Content update') || 'Content update';
+          const res = await tPost('publishContent', { content: draft, note: note });
+          alert('Published live as Version ' + res.version + ' ✓');
+          await loadAdminContent();
+          renderContentEditor();
+        };
+
+        const btnApplyTask = document.getElementById('btnApplyTaskChanges');
+        if (btnApplyTask) btnApplyTask.onclick = function () {
+          const stage = draft.stages[admin.selectedStageIdx];
+          const task = stage.tasks[admin.selectedTaskIdx];
+          const newType = document.getElementById('tf_type').value;
+          task.id = document.getElementById('tf_id').value.trim();
+          task.title = document.getElementById('tf_title').value.trim();
+          task.purpose = document.getElementById('tf_purpose').value.trim();
+          task.instructionsEn = document.getElementById('tf_instEn').value.trim();
+          task.instructionsVi = document.getElementById('tf_instVi').value.trim();
+          task.suggestedMinutes = Number(document.getElementById('tf_min').value) || 5;
+          task.gradingMode = document.getElementById('tf_mode').value;
+          task.points = Number(document.getElementById('tf_pts').value) || 0;
+          task.attemptLimit = Number(document.getElementById('tf_att').value) || 0;
+          task.revealAfterAttempt = Number(document.getElementById('tf_rev').value) || 2;
+          task.required = document.getElementById('tf_req').value === 'true';
+          task.instructionVideoUrl = document.getElementById('tf_vid').value.trim();
+          task.sampleAnswer = { en: document.getElementById('tf_sampleEn').value.trim(), vi: '' };
+
+          if (newType !== task.type) {
+            task.type = newType;
+            task.config = S.deepClone(S.TASK_REGISTRY[newType].defaultConfig);
+          } else {
+            const reg = S.TASK_REGISTRY[task.type];
+            const newCfg = S.deepClone(task.config || {});
+            try {
+              (reg.schema || []).forEach(function (f) {
+                const el = document.getElementById('cfg_' + f.key);
+                if (!el) return;
+                if (f.kind === 'boolean') newCfg[f.key] = el.checked;
+                else if (f.kind === 'number') newCfg[f.key] = Number(el.value) || 0;
+                else if (f.kind === 'json') newCfg[f.key] = JSON.parse(el.value);
+                else newCfg[f.key] = el.value;
+              });
+              task.config = newCfg;
+            } catch (e) {
+              alert('Invalid JSON in configuration field: ' + e.message);
+              return;
+            }
+          }
+          renderContentEditor();
+          alert('Applied to draft ✓ (Click "Save Draft" or "Publish Live" to persist)');
+        };
+
+        const btnRegrade = document.getElementById('btnRegradeAll');
+        if (btnRegrade) btnRegrade.onclick = async function () {
+          const task = draft.stages[admin.selectedStageIdx].tasks[admin.selectedTaskIdx];
+          if (!confirm('Re-grade all stored student answers for Task ' + task.id + ' using the current answer key?')) return;
+          if (!admin.dashData) await loadDashboard(true);
+          const students = (admin.dashData && admin.dashData.students) || [];
+          const updates = [];
+          const reg = S.TASK_REGISTRY[task.type];
+          for (const st of students) {
+            const det = await tPost('getStudentDetail', { studentKey: st.studentKey });
+            (det.answers || []).filter(function (a) { return String(a.taskId) === task.id; }).forEach(function (a) {
+              let parsed = {};
+              try { parsed = JSON.parse(a.answerJson); } catch (e) {}
+              const res = reg.grade(task, parsed);
+              updates.push({ studentKey: st.studentKey, attempt: Number(a.attempt), score: res.score, maxScore: res.maxScore, detailsJson: res });
+            });
+          }
+          const out = await tPost('regradeTask', { taskId: task.id, updates: updates });
+          alert('Re-graded ' + out.updatedCount + ' attempt(s) ✓');
+        };
+
+        const btnGloss = document.getElementById('btnApplyGlossary');
+        if (btnGloss) btnGloss.onclick = function () {
+          try {
+            draft.glossary = JSON.parse(document.getElementById('edGlossaryJson').value);
+            alert('Glossary applied to draft ✓');
+          } catch (e) { alert('Invalid JSON: ' + e.message); }
+        };
+
+        const btnImg = document.getElementById('btnApplyImages');
+        if (btnImg) btnImg.onclick = function () {
+          try {
+            draft.media.images = JSON.parse(document.getElementById('edImagesJson').value);
+            alert('Pictures applied to draft ✓');
+          } catch (e) { alert('Invalid JSON: ' + e.message); }
+        };
+
+        const btnAud = document.getElementById('btnApplyAudio');
+        if (btnAud) btnAud.onclick = function () {
+          try {
+            draft.media.audio = JSON.parse(document.getElementById('edAudioJson').value);
+            alert('Audio applied to draft ✓');
+          } catch (e) { alert('Invalid JSON: ' + e.message); }
+        };
+
+        const btnUp = document.getElementById('btnUploadAdminMedia');
+        if (btnUp) btnUp.onclick = async function () {
+          const f = document.getElementById('inpAdminMedia').files[0];
+          if (!f) { alert('Choose a file first.'); return; }
+          const b64 = await new Promise(function (res) {
+            const r = new FileReader(); r.onloadend = function () { res(r.result); }; r.readAsDataURL(f);
+          });
+          const resEl = document.getElementById('mediaUploadResult');
+          resEl.textContent = 'Uploading to Drive…';
+          try {
+            const up = await tPost('uploadMedia', {
+              mediaType: f.type.indexOf('audio/') === 0 ? 'audio' : 'image',
+              mimeType: f.type, base64: b64, fileName: f.name
+            }, { timeoutMs: 40000 });
+            resEl.innerHTML = 'Uploaded ✓ URL: <input class="form-control" style="margin-top:4px;" value="' + esc(up.url) + '" readonly onclick="this.select()">';
+          } catch (e) { resEl.textContent = 'Upload failed: ' + e.message; }
+        };
+
+        const btnAudioTest = document.getElementById('btnAudioTest');
+        if (btnAudioTest) btnAudioTest.onclick = function () {
+          S.AudioManager.play({ text: 'Hello! Audio and text-to-speech are working properly.', rate: 1.0, lang: 'en-GB' });
+        };
+
+        const btnMeta = document.getElementById('btnApplyMeta');
+        if (btnMeta) btnMeta.onclick = function () {
+          draft.meta.title = document.getElementById('em_title').value.trim();
+          draft.meta.subtitle = document.getElementById('em_sub').value.trim();
+          if (!draft.meta.deadlines) draft.meta.deadlines = {};
+          draft.meta.deadlines.project = document.getElementById('em_dead').value.trim();
+          if (!draft.meta.settings) draft.meta.settings = {};
+          draft.meta.settings.submissionRequired = document.getElementById('em_subreq').value === 'true';
+          alert('Unit info applied to draft ✓');
+        };
+      }
+
+      /* ====================================================================
+       * 7. SETTINGS, BACKUP & SYSTEM CHECK
+       * ==================================================================== */
+      function renderSettingsView() {
+        const s = Object.assign({}, (admin.contentDraft && admin.contentDraft.meta && admin.contentDraft.meta.settings) || {}, admin.settings || {});
+        document.getElementById('viewHost').innerHTML = '<div class="card" style="max-width:640px;">' +
+          '<h3 style="margin-top:0;">Unit & App Settings</h3>' +
+          '<div class="form-group"><label>Class List (comma-separated)</label><input id="setClasses" class="form-control" value="' + esc((s.classList || ['9/1', '9/2', '9/3']).join(', ')) + '"></div>' +
+          '<div class="grid-2">' +
+            '<div class="form-group"><label>Default Audio Play Limit (0 = Unlimited)</label><input id="setPlayLim" type="number" min="0" class="form-control" value="' + (s.defaultAudioPlayLimit !== undefined ? s.defaultAudioPlayLimit : 3) + '"></div>' +
+            '<div class="form-group"><label>Min Survey Students (Stage 6.1)</label><input id="setMinSurv" type="number" min="5" class="form-control" value="' + (s.minSurveyStudents || 15) + '"></div>' +
+          '</div>' +
+          '<div class="form-group"><label>Quick Feedback Templates (one per line)</label><textarea id="setTpl" class="form-control">' + esc((s.quickFeedbackTemplates || []).join('\n')) + '</textarea></div>' +
+          '<hr style="border:none;border-top:1px solid var(--border);margin:14px 0;">' +
+          '<div class="form-group"><label>Change Teacher Passcode (leave blank to keep current)</label><input id="setNewPass" type="password" class="form-control" placeholder="Min 6 characters"></div>' +
+          '<button type="button" class="btn btn-primary" id="btnSaveSettings">Save Settings ✓</button>' +
+        '</div>';
+
+        document.getElementById('btnSaveSettings').onclick = async function () {
+          const classes = document.getElementById('setClasses').value.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+          const templates = document.getElementById('setTpl').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+          const newPasscode = document.getElementById('setNewPass').value.trim();
+          const res = await tPost('updateSettings', {
+            settings: {
+              classList: classes,
+              defaultAudioPlayLimit: Number(document.getElementById('setPlayLim').value) || 0,
+              minSurveyStudents: Number(document.getElementById('setMinSurv').value) || 15,
+              quickFeedbackTemplates: templates
+            },
+            newPasscode: newPasscode || undefined
+          });
+          admin.settings = res.settings;
+          alert('Settings saved ✓' + (res.passcodeChanged ? ' Passcode updated.' : ''));
+        };
+      }
+
+      function renderBackupView() {
+        const vers = admin.contentVersions || [];
+        document.getElementById('viewHost').innerHTML =
+          '<div class="card"><h3 style="margin-top:0;">One-Click Full Backup</h3>' +
+            '<p>Exports all Google Sheets tabs (except Sessions) and all content versions as a single JSON file.</p>' +
+            '<button type="button" class="btn btn-primary" id="btnExportBackup">⬇ Download Full Backup (JSON)</button>' +
+          '</div>' +
+          '<div class="card"><h3 style="margin-top:0;">Content Version History & Rollback</h3>' +
+            '<table class="data-table"><thead><tr><th>Version</th><th>Status</th><th>Note</th><th>Published</th><th>Action</th></tr></thead><tbody>' +
+            (vers.map(function (v) {
+              return '<tr><td><strong>v' + v.version + '</strong></td><td>' + esc(v.status) + '</td><td>' + esc(v.note) + '</td><td>' + S.formatDateDDMMYYYY(v.publishedAt || v.savedAt) + '</td>' +
+                '<td><button type="button" class="btn btn-soft btn-sm" data-rollback-ver="' + v.version + '">Restore v' + v.version + '</button></td></tr>';
+            }).join('') || '<tr><td colspan="5">No published versions in Sheet yet (using static content.json).</td></tr>') +
+            '</tbody></table></div>';
+
+        document.getElementById('btnExportBackup').onclick = async function () {
+          const data = await tPost('exportBackup', {}, { timeoutMs: 30000 });
+          const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'citizenship-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+          a.click();
+        };
+      }
+
+      function renderSystemCheck() {
+        document.getElementById('viewHost').innerHTML =
+          '<div class="card"><h3 style="margin-top:0;">System Self-Test</h3>' +
+            '<iframe src="index.html?selftest=1" class="preview-frame" style="height:520px;"></iframe>' +
+          '</div>';
+      }
+
+      /* ====================================================================
+       * 8. EVENT DELEGATION & BOOT
+       * ==================================================================== */
+      document.addEventListener('click', async function (ev) {
+        const el = ev.target.closest('[data-open-student],[data-rev-idx],[data-quick-tpl],[data-ed-tab],[data-pick-task],[data-add-task],[data-move-task],[data-dup-task],[data-del-task],[data-rollback-ver]');
+        if (!el) return;
+
+        if (el.hasAttribute('data-open-student')) {
+          openStudentDetail(el.getAttribute('data-open-student'));
+        } else if (el.hasAttribute('data-rev-idx')) {
+          if (ev.target.type === 'checkbox') return;
+          admin.reviewIdx = Number(el.getAttribute('data-rev-idx'));
+          renderReviewQueue();
+        } else if (el.hasAttribute('data-quick-tpl')) {
+          const ta = document.getElementById('revComment');
+          if (ta) ta.value = (ta.value ? ta.value + ' ' : '') + el.getAttribute('data-quick-tpl');
+        } else if (el.hasAttribute('data-ed-tab')) {
+          admin.editorTab = el.getAttribute('data-ed-tab');
+          renderContentEditor();
+        } else if (el.hasAttribute('data-pick-task')) {
+          if (ev.target.tagName === 'BUTTON') return;
+          const p = el.getAttribute('data-pick-task').split(':');
+          admin.selectedStageIdx = Number(p[0]);
+          admin.selectedTaskIdx = Number(p[1]);
+          renderContentEditor();
+        } else if (el.hasAttribute('data-add-task')) {
+          const sIdx = Number(el.getAttribute('data-add-task'));
+          const st = admin.contentDraft.stages[sIdx];
+          st.tasks.push({
+            id: st.order + '.' + (st.tasks.length + 1),
+            type: 'info_page', title: 'New Task', purpose: 'In this task, you practise key ideas.',
+            instructionsEn: 'Read the information below.', instructionsVi: '',
+            suggestedMinutes: 5, gradingMode: 'UNGRADED', points: 0, required: true,
+            attemptLimit: 0, revealAfterAttempt: 2, config: S.deepClone(S.TASK_REGISTRY.info_page.defaultConfig)
+          });
+          admin.selectedStageIdx = sIdx;
+          admin.selectedTaskIdx = st.tasks.length - 1;
+          renderContentEditor();
+        } else if (el.hasAttribute('data-move-task')) {
+          const p = el.getAttribute('data-move-task').split(':');
+          const arr = admin.contentDraft.stages[Number(p[0])].tasks;
+          const idx = Number(p[1]);
+          const dest = idx + Number(p[2]);
+          if (dest >= 0 && dest < arr.length) {
+            const tmp = arr[idx]; arr[idx] = arr[dest]; arr[dest] = tmp;
+            admin.selectedTaskIdx = dest;
+            renderContentEditor();
+          }
+        } else if (el.hasAttribute('data-dup-task')) {
+          const p = el.getAttribute('data-dup-task').split(':');
+          const arr = admin.contentDraft.stages[Number(p[0])].tasks;
+          const copy = S.deepClone(arr[Number(p[1])]);
+          copy.id = copy.id + '_copy';
+          arr.splice(Number(p[1]) + 1, 0, copy);
+          renderContentEditor();
+        } else if (el.hasAttribute('data-del-task')) {
+          const p = el.getAttribute('data-del-task').split(':');
+          const arr = admin.contentDraft.stages[Number(p[0])].tasks;
+          if (arr.length <= 1 || !confirm('Delete this task?')) return;
+          arr.splice(Number(p[1]), 1);
+          admin.selectedTaskIdx = 0;
+          renderContentEditor();
+        } else if (el.hasAttribute('data-rollback-ver')) {
+          const v = Number(el.getAttribute('data-rollback-ver'));
+          if (!confirm('Restore Version ' + v + ' as the live published version?')) return;
+          const res = await tPost('rollbackContent', { version: v });
+          alert('Rolled back! Live version is now v' + res.version);
+          await loadAdminContent();
+          renderBackupView();
+        }
+      });
+
+      document.addEventListener('change', function (ev) {
+        const t = ev.target;
+        if (t.hasAttribute('data-bulk-rev')) {
+          const k = t.getAttribute('data-bulk-rev');
+          if (t.checked) admin.selectedBulkKeys.add(k);
+          else admin.selectedBulkKeys.delete(k);
+          renderReviewQueue();
+        }
+      });
+
+      // Boot: restore token if valid
+      (function bootAdmin() {
+        try {
+          const tok = sessionStorage.getItem(TOKEN_KEY);
+          if (tok) {
+            admin.token = tok;
+            enterAdmin();
+          }
+        } catch (e) {}
+      })();
+    })();
+  </script>
+</body>
+</html>
