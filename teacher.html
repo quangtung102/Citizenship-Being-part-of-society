@@ -173,8 +173,8 @@
       <button type="button" class="nav-item" data-nav="editor">✏️ Content Editor</button>
       <button type="button" class="nav-item" data-nav="students">👩‍🎓 Students</button>
       <button type="button" class="nav-item" data-nav="review">📝 Review & Feedback</button>
-      <button type="button" class="nav-item" data-nav="live">🎤 Live Speaking</button>
-      <button type="button" class="nav-item" data-nav="groups">👥 Groups & Pairs</button>
+      <button type="button" class="nav-item" data-nav="speaking">🎤 Speaking (5B)</button>
+      <button type="button" class="nav-item" data-nav="groups">👥 Project Groups</button>
       <button type="button" class="nav-item" data-nav="settings">⚙️ Settings</button>
       <button type="button" class="nav-item" data-nav="backup">💾 Backup</button>
       <button type="button" class="nav-item" data-nav="syscheck">🩺 System Check</button>
@@ -196,7 +196,7 @@
     </main>
   </div>
 
-  <!-- Generic Modal (Student Detail / Preview / Merge) -->
+  <!-- Generic Modal -->
   <div id="adminModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -229,7 +229,7 @@
         contentPublished: null,
         contentVersions: [],
         settings: {},
-        editorTab: 'tasks', // tasks | glossary | media | reading | meta
+        editorTab: 'tasks', // tasks | remember | glossary | media | meta
         selectedStageIdx: 0,
         selectedTaskIdx: 0,
         pollId: null
@@ -345,8 +345,8 @@
           editor: 'Content Editor (No-Code)',
           students: 'Students Management',
           review: 'Review & Feedback Queue',
-          live: 'Live Speaking Grader (Task 5B)',
-          groups: 'Groups & Pairs',
+          speaking: 'Speaking Rubric Grader (Task 5B)',
+          groups: 'Project Groups (Stage 6)',
           settings: 'Unit Settings',
           backup: 'Backup & Restore',
           syscheck: 'System Check'
@@ -356,8 +356,8 @@
         if (name === 'dashboard') loadDashboard(false);
         else if (name === 'students') loadStudentsView();
         else if (name === 'review') loadReviewQueue();
-        else if (name === 'live') renderLiveSpeakingView();
-        else if (name === 'groups') renderGroupsPairsView();
+        else if (name === 'speaking') renderSpeakingGraderView();
+        else if (name === 'groups') renderGroupsView();
         else if (name === 'editor') renderContentEditor();
         else if (name === 'settings') renderSettingsView();
         else if (name === 'backup') renderBackupView();
@@ -365,7 +365,7 @@
       }
 
       /* ====================================================================
-       * 2. DASHBOARD & ANALYTICS
+       * 2. DASHBOARD & ANALYTICS (H2: Hide removed 1.1 / 5A pExtra; keep legacy readable)
        * ==================================================================== */
       async function loadDashboard(silent) {
         const host = document.getElementById('viewHost');
@@ -390,6 +390,10 @@
         const inactCount = d.students.filter(function (s) { return s.inactive; }).length;
         const avgProg = d.students.length
           ? Math.round(d.students.reduce(function (a, s) { return a + s.progressPct; }, 0) / d.students.length) : 0;
+
+        const filteredMissed = (d.analytics.mostMissed || []).filter(function (m) {
+          return m.itemKey.indexOf('pExtra') === -1 && m.itemKey.indexOf('p2v') === -1 && m.itemKey.indexOf('1.1:') !== 0;
+        });
 
         let html = '<div class="card" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">' +
           '<select id="dashClassFilter" class="form-control" style="max-width:170px;">' +
@@ -436,19 +440,23 @@
           }).join('') || '<tr><td colspan="11">No students yet.</td></tr>') +
           '</tbody></table></div></div>';
 
-        // Analytics: Most-missed items + Task averages
+        const taskAvgKeys = Object.keys(d.analytics.taskAverages || {}).filter(function (tid) {
+          return tid !== '1.1';
+        }).sort();
+
         html += '<div class="grid-2">' +
           '<div class="card"><h3 style="margin-top:0;">Most-Missed Items</h3>' +
             '<table class="data-table"><thead><tr><th>Task : Item</th><th>Misses</th><th>Common Wrong Answers</th></tr></thead><tbody>' +
-            ((d.analytics.mostMissed || []).map(function (m) {
+            (filteredMissed.map(function (m) {
               return '<tr><td><strong>' + esc(m.itemKey) + '</strong></td><td>' + m.misses + '</td><td>' + esc((m.topWrong || []).join(', ') || '—') + '</td></tr>';
             }).join('') || '<tr><td colspan="3">No data yet.</td></tr>') +
             '</tbody></table></div>' +
           '<div class="card"><h3 style="margin-top:0;">Average Score per Task</h3>' +
             '<table class="data-table"><thead><tr><th>Task</th><th>Avg Score</th><th>Submissions</th></tr></thead><tbody>' +
-            (Object.keys(d.analytics.taskAverages || {}).sort().map(function (tid) {
+            (taskAvgKeys.map(function (tid) {
               const t = d.analytics.taskAverages[tid];
-              return '<tr><td><strong>' + esc(tid) + '</strong></td><td>' + t.avg + ' / ' + t.max + '</td><td>' + t.count + '</td></tr>';
+              const label = (tid === '3C_1' || tid === '3C_2') ? (tid + ' (Legacy 3C)') : tid;
+              return '<tr><td><strong>' + esc(label) + '</strong></td><td>' + t.avg + ' / ' + t.max + '</td><td>' + t.count + '</td></tr>';
             }).join('') || '<tr><td colspan="3">No data yet.</td></tr>') +
             '</tbody></table></div>' +
         '</div>';
@@ -571,7 +579,8 @@
           html += '<h4>Attempts & Answers (' + d.answers.length + ')</h4>' +
             '<table class="data-table"><thead><tr><th>Task</th><th>Attempt</th><th>Answer JSON</th><th>Details</th><th>Date</th></tr></thead><tbody>' +
             (d.answers.map(function (a) {
-              return '<tr><td><strong>' + esc(a.taskId) + '</strong></td><td>#' + a.attempt + '</td>' +
+              const tLabel = (a.taskId === '3C_1' || a.taskId === '3C_2') ? (a.taskId + ' (Legacy 3C)') : a.taskId;
+              return '<tr><td><strong>' + esc(tLabel) + '</strong></td><td>#' + a.attempt + '</td>' +
                 '<td style="max-width:260px;word-break:break-word;font-size:0.82rem;"><code>' + esc(String(a.answerJson).slice(0, 300)) + '</code></td>' +
                 '<td style="max-width:220px;word-break:break-word;font-size:0.82rem;"><code>' + esc(String(a.detailsJson).slice(0, 220)) + '</code></td>' +
                 '<td>' + S.formatDateDDMMYYYY(a.timestamp) + '</td></tr>';
@@ -626,7 +635,7 @@
       }
 
       /* ====================================================================
-       * 4. REVIEW & FEEDBACK QUEUE
+       * 4. REVIEW & FEEDBACK QUEUE (Supports merged 3C + legacy 3C_2)
        * ==================================================================== */
       async function loadReviewQueue() {
         const host = document.getElementById('viewHost');
@@ -648,16 +657,16 @@
         const cur = items[admin.reviewIdx] || null;
         let html = '<div class="grid-2">';
 
-        // Left: Queue list with bulk select
         html += '<div class="card"><h3 style="margin-top:0;">Queue (' + items.length + ')</h3>' +
           '<div style="max-height:460px;overflow-y:auto;">' +
           (items.map(function (it, idx) {
             const sel = idx === admin.reviewIdx;
             const chk = it.studentKey && admin.selectedBulkKeys.has(it.studentKey + '|' + it.taskId);
+            const tLabel = it.taskId === '3C_2' ? '3C (Legacy)' : it.taskId;
             return '<div class="tree-task ' + (sel ? 'active' : '') + '" data-rev-idx="' + idx + '">' +
               '<span>' +
                 (it.studentKey ? '<input type="checkbox" style="min-height:18px;" data-bulk-rev="' + esc(it.studentKey + '|' + it.taskId) + '" ' + (chk ? 'checked' : '') + '> ' : '') +
-                '<strong>' + esc(it.taskId) + '</strong> · ' + esc(it.name) + ' (' + esc(it.className) + ')' +
+                '<strong>' + esc(tLabel) + '</strong> · ' + esc(it.name) + ' (' + esc(it.className) + ')' +
               '</span>' +
               '<span class="chip ' + (it.status === 'graded' ? 'chip-ok' : 'chip-warn') + '">' + esc(it.status) + '</span>' +
             '</div>';
@@ -669,11 +678,11 @@
             '<button type="button" class="btn btn-soft btn-sm" id="btnSendBulkComment">Send Bulk Comment</button>' +
           '</div></div>';
 
-        // Right: Active grading pane
         html += '<div class="card">';
         if (!cur) {
           html += '<p style="color:var(--muted);">Select an item from the queue to grade.</p>';
         } else {
+          const maxPts = cur.taskId === '3C' ? 10 : (cur.maxScore || 2);
           html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">' +
             '<h3 style="margin:0;">Task ' + esc(cur.taskId) + ' · ' + esc(cur.name) + '</h3>' +
             '<button type="button" class="btn btn-sm" id="btnNextReview">Next student →</button>' +
@@ -697,8 +706,8 @@
               '<div class="form-group"><label>Design & presentation (0–5)</label><input id="prDesign" type="number" min="0" max="5" class="form-control" value="' + (rb.design || 4) + '"></div>' +
             '</div>';
           } else {
-            html += '<div class="form-group"><label>Score (0–' + (cur.maxScore || 2) + ')</label>' +
-              '<input id="revScore" type="number" min="0" max="' + (cur.maxScore || 10) + '" class="form-control" value="' + (cur.score !== null ? cur.score : '') + '"></div>';
+            html += '<div class="form-group"><label>Score (0–' + maxPts + ')</label>' +
+              '<input id="revScore" type="number" min="0" max="' + maxPts + '" class="form-control" value="' + (cur.score !== null ? cur.score : '') + '"></div>';
           }
 
           html += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;">' +
@@ -739,7 +748,7 @@
               studentKeys: [cur.studentKey],
               taskId: cur.taskId,
               score: document.getElementById('revScore').value,
-              maxScore: cur.maxScore || 0,
+              maxScore: cur.taskId === '3C' ? 10 : (cur.maxScore || 0),
               comment: comment,
               isBulk: false
             });
@@ -771,13 +780,13 @@
       }
 
       /* ====================================================================
-       * 5. LIVE SPEAKING (TASK 5B) & GROUPS/PAIRS
+       * 5. SPEAKING RUBRIC GRADER (TASK 5B — no live/pair wording) & PROJECT GROUPS
        * ==================================================================== */
-      async function renderLiveSpeakingView() {
+      async function renderSpeakingGraderView() {
         if (!admin.dashData) await loadDashboard(true);
         const students = (admin.dashData && admin.dashData.students) || [];
         let html = '<div class="card" style="max-width:640px;">' +
-          '<h3 style="margin-top:0;">Quick Live Speaking Rubric (Task 5B · Max 9 pts)</h3>' +
+          '<h3 style="margin-top:0;">Speaking Rubric Grader (Task 5B · Max 9 pts)</h3>' +
           '<div class="form-group"><label>Select Student</label>' +
             '<select id="liveStSel" class="form-control">' +
               students.map(function (s) { return '<option value="' + esc(s.studentKey) + '">' + esc(s.name + ' · ' + s.className) + '</option>'; }).join('') +
@@ -788,7 +797,7 @@
             '<div class="form-group"><label>Fluency & pronunciation (0–3)</label><input id="lvFlu" type="number" min="0" max="3" value="2" class="form-control"></div>' +
           '</div>' +
           '<div class="form-group"><label>Quick Feedback</label><textarea id="lvComment" class="form-control" placeholder="Great use of should + base verb!"></textarea></div>' +
-          '<button type="button" class="btn btn-success" id="btnSaveLive">Save Live Score ✓</button>' +
+          '<button type="button" class="btn btn-success" id="btnSaveLive">Save Speaking Score ✓</button>' +
         '</div>';
         document.getElementById('viewHost').innerHTML = html;
 
@@ -805,21 +814,16 @@
             totalScore: rubricScores.shouldUse + rubricScores.relevance + rubricScores.fluency,
             comment: document.getElementById('lvComment').value.trim()
           });
-          alert('Saved live score: ' + res.totalScore + '/9 ✓');
+          alert('Saved speaking score: ' + res.totalScore + '/9 ✓');
           document.getElementById('lvComment').value = '';
         };
       }
 
-      async function renderGroupsPairsView() {
+      async function renderGroupsView() {
         const host = document.getElementById('viewHost');
-        host.innerHTML = '<div class="card">Loading groups & pairs…</div>';
-        const [gRes, pRes] = await Promise.all([
-          tPost('loadClassGroups', { className: admin.classFilter, groupCode: '' }),
-          tPost('managePair', { op: 'list', className: admin.classFilter })
-        ]);
+        host.innerHTML = '<div class="card">Loading project groups…</div>';
+        const gRes = await tPost('loadClassGroups', { className: admin.classFilter, groupCode: '' });
         const groups = gRes.groups || [];
-        const pairs = pRes.pairs || [];
-        const students = (admin.dashData && admin.dashData.students) || [];
 
         let html = '<div class="card"><h3 style="margin-top:0;">Project Groups (Stage 6)</h3>' +
           '<table class="data-table"><thead><tr><th>Group</th><th>Class</th><th>Members</th><th>Submission</th><th>Peer Feedback Received</th></tr></thead><tbody>' +
@@ -833,38 +837,11 @@
           }).join('') || '<tr><td colspan="5">No groups created yet.</td></tr>') +
           '</tbody></table></div>';
 
-        html += '<div class="card"><h3 style="margin-top:0;">Speaking Pairs (Task 5B)</h3>' +
-          '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
-            '<input id="npCode" class="form-control" style="max-width:120px;" placeholder="Pair P01">' +
-            '<select id="npA" class="form-control" style="max-width:200px;">' +
-              '<option value="">Student A</option>' + students.map(function (s) { return '<option value="' + esc(s.studentKey) + '">' + esc(s.name) + '</option>'; }).join('') +
-            '</select>' +
-            '<select id="npB" class="form-control" style="max-width:200px;">' +
-              '<option value="">Student B</option>' + students.map(function (s) { return '<option value="' + esc(s.studentKey) + '">' + esc(s.name) + '</option>'; }).join('') +
-            '</select>' +
-            '<button type="button" class="btn btn-primary btn-sm" id="btnAssignPair">Assign Pair</button>' +
-          '</div>' +
-          '<table class="data-table"><thead><tr><th>Pair</th><th>Class</th><th>Student A</th><th>Student B</th></tr></thead><tbody>' +
-          (pairs.map(function (p) {
-            return '<tr><td><strong>' + esc(p.pairCode) + '</strong></td><td>' + esc(p.className) + '</td><td>' + esc(p.studentAName) + '</td><td>' + esc(p.studentBName) + '</td></tr>';
-          }).join('') || '<tr><td colspan="4">No pairs yet.</td></tr>') +
-          '</tbody></table></div>';
-
         host.innerHTML = html;
-        document.getElementById('btnAssignPair').onclick = async function () {
-          await tPost('managePair', {
-            op: 'assign',
-            pairCode: document.getElementById('npCode').value.trim(),
-            className: admin.classFilter,
-            studentAKey: document.getElementById('npA').value,
-            studentBKey: document.getElementById('npB').value
-          });
-          renderGroupsPairsView();
-        };
       }
-      // === END TEACHER CHUNK 1 ===
-     /* ====================================================================
-       * 6. NO-CODE CONTENT EDITOR (GENERATED FROM shared.js SCHEMA — RULE 1.2)
+
+      /* ====================================================================
+       * 6. NO-CODE CONTENT EDITOR (H1: 0.1, 3C, 4.1 autoplay, 5A, 5B, Remember, Picture Credit)
        * ==================================================================== */
       function renderContentEditor() {
         const draft = admin.contentDraft;
@@ -876,8 +853,14 @@
         const val = S.validateContent(draft);
         let html = '<div class="card" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-            ['tasks', 'glossary', 'media', 'meta'].map(function (tab) {
-              const labels = { tasks: 'Stages & Tasks', glossary: 'Glossary', media: 'Pictures & Audio', meta: 'Unit Info & Deadlines' };
+            ['tasks', 'remember', 'glossary', 'media', 'meta'].map(function (tab) {
+              const labels = {
+                tasks: 'Stages & Tasks',
+                remember: 'Stage 4 Remember Box',
+                glossary: 'Glossary',
+                media: 'Pictures & Audio',
+                meta: 'Unit Info & Deadlines'
+              };
               return '<button type="button" class="btn btn-sm ' + (admin.editorTab === tab ? 'btn-primary' : '') + '" data-ed-tab="' + tab + '">' + labels[tab] + '</button>';
             }).join('') +
           '</div>' +
@@ -896,6 +879,7 @@
         }
 
         if (admin.editorTab === 'tasks') html += renderTasksEditorTab(draft);
+        else if (admin.editorTab === 'remember') html += renderRememberEditorTab(draft);
         else if (admin.editorTab === 'glossary') html += renderGlossaryEditorTab(draft);
         else if (admin.editorTab === 'media') html += renderMediaEditorTab(draft);
         else if (admin.editorTab === 'meta') html += renderMetaEditorTab(draft);
@@ -919,7 +903,7 @@
           (st.tasks || []).forEach(function (t, tIdx) {
             const act = sIdx === admin.selectedStageIdx && tIdx === admin.selectedTaskIdx;
             treeHtml += '<div class="tree-task ' + (act ? 'active' : '') + '" data-pick-task="' + sIdx + ':' + tIdx + '">' +
-              '<span>' + esc(t.id + ' · ' + t.title) + '</span>' +
+              '<span>' + esc((t.displayNumber || t.id) + ' · ' + t.title) + '</span>' +
               '<span style="display:inline-flex;gap:3px;">' +
                 '<button type="button" class="btn btn-sm" style="min-height:26px;padding:1px 5px;" title="Move up" data-move-task="' + sIdx + ':' + tIdx + ':-1">↑</button>' +
                 '<button type="button" class="btn btn-sm" style="min-height:26px;padding:1px 5px;" title="Duplicate" data-dup-task="' + sIdx + ':' + tIdx + '">⧉</button>' +
@@ -937,17 +921,21 @@
         } else {
           const reg = S.TASK_REGISTRY[task.type] || { schema: [], allowedModes: ['UNGRADED'], label: task.type };
           formHtml += '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">' +
-            '<h3 style="margin:0;">Editing Task ' + esc(task.id) + ' <span class="chip">' + esc(reg.label) + '</span></h3>' +
+            '<h3 style="margin:0;">Editing Task ' + esc(task.displayNumber || task.id) + ' <span class="chip">' + esc(reg.label) + '</span></h3>' +
             (task.gradingMode === 'AUTO' ? '<button type="button" class="btn btn-accent btn-sm" id="btnRegradeAll">↻ Re-grade All Stored Answers</button>' : '') +
           '</div>';
 
-          formHtml += '<div class="grid-2">' +
-            '<div class="form-group"><label>Task ID</label><input id="tf_id" class="form-control" value="' + esc(task.id) + '"></div>' +
+          formHtml += '<div class="grid-3">' +
+            '<div class="form-group"><label>Internal Task ID</label><input id="tf_id" class="form-control" value="' + esc(task.id) + '"></div>' +
+            '<div class="form-group"><label>Display Number</label><input id="tf_disp" class="form-control" value="' + esc(task.displayNumber || task.id) + '"></div>' +
             '<div class="form-group"><label>Task Type</label><select id="tf_type" class="form-control">' +
               Object.keys(S.TASK_REGISTRY).map(function (k) {
                 return '<option value="' + esc(k) + '"' + (k === task.type ? ' selected' : '') + '>' + esc(S.TASK_REGISTRY[k].label) + '</option>';
               }).join('') +
             '</select></div>' +
+          '</div>';
+
+          formHtml += '<div class="grid-2">' +
             '<div class="form-group"><label>Title</label><input id="tf_title" class="form-control" value="' + esc(task.title) + '"></div>' +
             '<div class="form-group"><label>Purpose ("In this task, you...")</label><input id="tf_purpose" class="form-control" value="' + esc(task.purpose) + '"></div>' +
           '</div>';
@@ -981,7 +969,6 @@
             '<div class="form-group"><label>Sample Answer (EN, optional)</label><textarea id="tf_sampleEn" class="form-control">' + esc((task.sampleAnswer && task.sampleAnswer.en) || '') + '</textarea></div>' +
           '</div>';
 
-          // Auto-generated schema fields from shared.js
           formHtml += '<hr style="border:none;border-top:1px solid var(--border);margin:14px 0;"><h4>Task-Specific Configuration (Schema: ' + esc(task.type) + ')</h4>';
           const cfg = task.config || {};
           (reg.schema || []).forEach(function (field) {
@@ -1007,6 +994,24 @@
         return '<div class="editor-layout">' + treeHtml + formHtml + '</div>';
       }
 
+      /* E1 & H1: Dedicated visual editor for Stage 4 Remember Box (supports **bold** per line) */
+      function renderRememberEditorTab(draft) {
+        const st4 = (draft.stages || []).find(function (s) { return s.id === 'stage4'; });
+        const rem = (st4 && (st4.rememberBox || st4.stickyHelper)) || { title: 'Remember', introEn: '', introVi: '', lines: [] };
+        const lines = rem.lines || rem.boxLines || [];
+        return '<div class="card">' +
+          '<h3 style="margin-top:0;">Stage 4 Remember Box</h3>' +
+          '<p style="color:var(--muted);margin-top:0;">Use <code>**word**</code> to bold labels and key words. Put each point or ✅ / ❌ example on its own line.</p>' +
+          '<div class="form-group"><label>Box Title</label><input id="remTitle" class="form-control" value="' + esc(rem.title || rem.boxTitle || 'Remember') + '"></div>' +
+          '<div class="form-group"><label>Intro Line (EN)</label><textarea id="remIntroEn" class="form-control">' + esc(rem.introEn || '') + '</textarea></div>' +
+          '<div class="form-group"><label>Intro Line (VI)</label><textarea id="remIntroVi" class="form-control">' + esc(rem.introVi || '') + '</textarea></div>' +
+          '<div class="form-group"><label>Structured Lines (one point / example per line)</label>' +
+            '<textarea id="remLines" class="form-control" style="min-height:220px;">' + esc(lines.join('\n')) + '</textarea>' +
+          '</div>' +
+          '<button type="button" class="btn btn-primary" id="btnApplyRemember">Apply Remember Box to Draft</button>' +
+        '</div>';
+      }
+
       function renderGlossaryEditorTab(draft) {
         return '<div class="card"><h3 style="margin-top:0;">Glossary Entries (' + (draft.glossary || []).length + ')</h3>' +
           '<p style="color:var(--muted);margin-top:0;">Toggle <code>isKeyWord</code> to control first-occurrence reading highlights, or edit <code>aliases</code> for inflections.</p>' +
@@ -1015,27 +1020,52 @@
         '</div>';
       }
 
+      /* H1 & E3: Pictures (url, alt, caption, credit) + Audio with Google Drive URL normalizer & Test button */
       function renderMediaEditorTab(draft) {
         const imgs = (draft.media && draft.media.images) || {};
         const auds = (draft.media && draft.media.audio) || {};
+        const picKeys = Object.keys(imgs);
+        const audKeys = Object.keys(auds);
+
         let h = '<div class="card"><h3 style="margin-top:0;">Upload Image or Audio to Google Drive</h3>' +
           '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">' +
             '<input type="file" id="inpAdminMedia" class="form-control" style="max-width:320px;" accept="image/*,audio/mpeg,audio/ogg,audio/mp4,audio/webm">' +
             '<button type="button" class="btn btn-primary btn-sm" id="btnUploadAdminMedia">Upload to Drive</button>' +
-            '<button type="button" class="btn btn-soft btn-sm" id="btnAudioTest">🔊 Audio / TTS Test</button>' +
           '</div>' +
           '<div id="mediaUploadResult" style="margin-top:8px;font-size:0.9rem;"></div>' +
         '</div>';
 
-        h += '<div class="grid-2">' +
-          '<div class="card"><h3 style="margin-top:0;">Pictures (pic1 – pic4)</h3>' +
-            '<textarea id="edImagesJson" class="form-control code-area" style="min-height:300px;">' + esc(JSON.stringify(imgs, null, 2)) + '</textarea>' +
-            '<button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" id="btnApplyImages">Apply Pictures</button>' +
+        h += '<div class="card"><h3 style="margin-top:0;">Pictures (URL, Alt, Caption & Source/Credit)</h3>' +
+          '<div class="grid-2">' +
+          picKeys.map(function (k) {
+            const p = imgs[k];
+            return '<div style="border:1px solid var(--border);border-radius:10px;padding:12px;background:var(--surface-alt);">' +
+              '<strong>' + esc(p.label || k) + ' (<code>' + esc(k) + '</code>)</strong>' +
+              '<div class="form-group" style="margin-top:8px;"><label>Image URL</label><input class="form-control" id="pic_url_' + esc(k) + '" value="' + esc(p.url || '') + '"></div>' +
+              '<div class="form-group"><label>Alt text</label><input class="form-control" id="pic_alt_' + esc(k) + '" value="' + esc(p.alt || '') + '"></div>' +
+              '<div class="form-group"><label>Caption</label><input class="form-control" id="pic_cap_' + esc(k) + '" value="' + esc(p.caption || '') + '"></div>' +
+              '<div class="form-group"><label>Source / Credit (shown under picture)</label><input class="form-control" id="pic_cred_' + esc(k) + '" value="' + esc(p.credit || '') + '" placeholder="e.g. Unsplash / VnExpress"></div>' +
+            '</div>';
+          }).join('') +
           '</div>' +
-          '<div class="card"><h3 style="margin-top:0;">Audio Clips & TTS Scripts</h3>' +
-            '<textarea id="edAudioJson" class="form-control code-area" style="min-height:300px;">' + esc(JSON.stringify(auds, null, 2)) + '</textarea>' +
-            '<button type="button" class="btn btn-primary btn-sm" style="margin-top:8px;" id="btnApplyAudio">Apply Audio</button>' +
-          '</div>' +
+          '<button type="button" class="btn btn-primary" style="margin-top:12px;" id="btnApplyPicturesForm">Apply Pictures to Draft</button>' +
+        '</div>';
+
+        h += '<div class="card"><h3 style="margin-top:0;">Audio Clips (Paste any Google Drive share link or direct MP3 URL)</h3>' +
+          audKeys.map(function (k) {
+            const a = auds[k];
+            return '<div style="border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px;background:var(--surface-alt);">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">' +
+                '<strong><code>' + esc(k) + '</code></strong>' +
+                '<button type="button" class="btn btn-soft btn-sm" data-test-audio-key="' + esc(k) + '">🔊 Test audio</button>' +
+              '</div>' +
+              '<div class="form-group" style="margin-top:8px;"><label>Audio URL (Drive share link auto-converted)</label>' +
+                '<input class="form-control" id="aud_url_' + esc(k) + '" value="' + esc(a.url || '') + '"></div>' +
+              '<div class="form-group"><label>Transcript</label>' +
+                '<textarea class="form-control" id="aud_tr_' + esc(k) + '">' + esc(a.transcript || '') + '</textarea></div>' +
+            '</div>';
+          }).join('') +
+          '<button type="button" class="btn btn-primary" id="btnApplyAudioForm">Apply Audio to Draft</button>' +
         '</div>';
         return h;
       }
@@ -1079,7 +1109,7 @@
         if (btnPub) btnPub.onclick = async function () {
           const val = S.validateContent(draft);
           if (!val.valid) { alert('Fix validation errors before publishing:\n' + val.errors.join('\n')); return; }
-          const note = prompt('Publish note (e.g. Updated Task 4.1 audio):', 'Content update') || 'Content update';
+          const note = prompt('Publish note (e.g. Updated Stage 0–6):', 'Content update') || 'Content update';
           const res = await tPost('publishContent', { content: draft, note: note });
           alert('Published live as Version ' + res.version + ' ✓');
           await loadAdminContent();
@@ -1092,6 +1122,7 @@
           const task = stage.tasks[admin.selectedTaskIdx];
           const newType = document.getElementById('tf_type').value;
           task.id = document.getElementById('tf_id').value.trim();
+          task.displayNumber = document.getElementById('tf_disp').value.trim() || task.id;
           task.title = document.getElementById('tf_title').value.trim();
           task.purpose = document.getElementById('tf_purpose').value.trim();
           task.instructionsEn = document.getElementById('tf_instEn').value.trim();
@@ -1130,6 +1161,20 @@
           alert('Applied to draft ✓ (Click "Save Draft" or "Publish Live" to persist)');
         };
 
+        const btnRem = document.getElementById('btnApplyRemember');
+        if (btnRem) btnRem.onclick = function () {
+          const st4 = (draft.stages || []).find(function (s) { return s.id === 'stage4'; });
+          if (!st4) return;
+          delete st4.stickyHelper;
+          st4.rememberBox = {
+            title: document.getElementById('remTitle').value.trim() || 'Remember',
+            introEn: document.getElementById('remIntroEn').value.trim(),
+            introVi: document.getElementById('remIntroVi').value.trim(),
+            lines: document.getElementById('remLines').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean)
+          };
+          alert('Remember box applied to draft ✓');
+        };
+
         const btnRegrade = document.getElementById('btnRegradeAll');
         if (btnRegrade) btnRegrade.onclick = async function () {
           const task = draft.stages[admin.selectedStageIdx].tasks[admin.selectedTaskIdx];
@@ -1159,20 +1204,28 @@
           } catch (e) { alert('Invalid JSON: ' + e.message); }
         };
 
-        const btnImg = document.getElementById('btnApplyImages');
-        if (btnImg) btnImg.onclick = function () {
-          try {
-            draft.media.images = JSON.parse(document.getElementById('edImagesJson').value);
-            alert('Pictures applied to draft ✓');
-          } catch (e) { alert('Invalid JSON: ' + e.message); }
+        const btnPics = document.getElementById('btnApplyPicturesForm');
+        if (btnPics) btnPics.onclick = function () {
+          const imgs = (draft.media && draft.media.images) || {};
+          Object.keys(imgs).forEach(function (k) {
+            imgs[k].url = document.getElementById('pic_url_' + k).value.trim();
+            imgs[k].alt = document.getElementById('pic_alt_' + k).value.trim();
+            imgs[k].caption = document.getElementById('pic_cap_' + k).value.trim();
+            imgs[k].credit = document.getElementById('pic_cred_' + k).value.trim();
+          });
+          alert('Pictures applied to draft ✓');
         };
 
-        const btnAud = document.getElementById('btnApplyAudio');
-        if (btnAud) btnAud.onclick = function () {
-          try {
-            draft.media.audio = JSON.parse(document.getElementById('edAudioJson').value);
-            alert('Audio applied to draft ✓');
-          } catch (e) { alert('Invalid JSON: ' + e.message); }
+        const btnAuds = document.getElementById('btnApplyAudioForm');
+        if (btnAuds) btnAuds.onclick = function () {
+          const auds = (draft.media && draft.media.audio) || {};
+          Object.keys(auds).forEach(function (k) {
+            const rawUrl = document.getElementById('aud_url_' + k).value.trim();
+            auds[k].url = S.normalizeAudioUrl(rawUrl);
+            auds[k].transcript = document.getElementById('aud_tr_' + k).value.trim();
+          });
+          renderContentEditor();
+          alert('Audio applied to draft (Drive links normalized) ✓');
         };
 
         const btnUp = document.getElementById('btnUploadAdminMedia');
@@ -1191,11 +1244,6 @@
             }, { timeoutMs: 40000 });
             resEl.innerHTML = 'Uploaded ✓ URL: <input class="form-control" style="margin-top:4px;" value="' + esc(up.url) + '" readonly onclick="this.select()">';
           } catch (e) { resEl.textContent = 'Upload failed: ' + e.message; }
-        };
-
-        const btnAudioTest = document.getElementById('btnAudioTest');
-        if (btnAudioTest) btnAudioTest.onclick = function () {
-          S.AudioManager.play({ text: 'Hello! Audio and text-to-speech are working properly.', rate: 1.0, lang: 'en-GB' });
         };
 
         const btnMeta = document.getElementById('btnApplyMeta');
@@ -1282,7 +1330,7 @@
        * 8. EVENT DELEGATION & BOOT
        * ==================================================================== */
       document.addEventListener('click', async function (ev) {
-        const el = ev.target.closest('[data-open-student],[data-rev-idx],[data-quick-tpl],[data-ed-tab],[data-pick-task],[data-add-task],[data-move-task],[data-dup-task],[data-del-task],[data-rollback-ver]');
+        const el = ev.target.closest('[data-open-student],[data-rev-idx],[data-quick-tpl],[data-ed-tab],[data-pick-task],[data-add-task],[data-move-task],[data-dup-task],[data-del-task],[data-rollback-ver],[data-test-audio-key]');
         if (!el) return;
 
         if (el.hasAttribute('data-open-student')) {
@@ -1308,6 +1356,7 @@
           const st = admin.contentDraft.stages[sIdx];
           st.tasks.push({
             id: st.order + '.' + (st.tasks.length + 1),
+            displayNumber: st.order + '.' + (st.tasks.length + 1),
             type: 'info_page', title: 'New Task', purpose: 'In this task, you practise key ideas.',
             instructionsEn: 'Read the information below.', instructionsVi: '',
             suggestedMinutes: 5, gradingMode: 'UNGRADED', points: 0, required: true,
@@ -1347,6 +1396,19 @@
           alert('Rolled back! Live version is now v' + res.version);
           await loadAdminContent();
           renderBackupView();
+        } else if (el.hasAttribute('data-test-audio-key')) {
+          const k = el.getAttribute('data-test-audio-key');
+          const inp = document.getElementById('aud_url_' + k);
+          const url = S.normalizeAudioUrl(inp ? inp.value : '');
+          const aud = admin.contentDraft && admin.contentDraft.media && admin.contentDraft.media.audio && admin.contentDraft.media.audio[k];
+          S.AudioManager.play({
+            url: url,
+            text: (aud && (aud.ttsText || aud.transcript)) || 'Audio test.',
+            rate: 1.0,
+            lang: 'en-GB',
+            noTtsFallback: k === 'aud_4_1',
+            onError: function (msg) { alert(msg); }
+          });
         }
       });
 
@@ -1360,7 +1422,6 @@
         }
       });
 
-      // Boot: restore token if valid
       (function bootAdmin() {
         try {
           const tok = sessionStorage.getItem(TOKEN_KEY);
