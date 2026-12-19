@@ -22,7 +22,7 @@
   };
 
   /* ========================================================================
-   * 2. GENERAL UTILITIES, ESCAPING, HASHING & DATES
+   * 2. GENERAL UTILITIES, ESCAPING, RICH TEXT, AUDIO URL, HASHING & DATES
    * ======================================================================== */
   function escapeHtml(str) {
     return String(str === undefined || str === null ? '' : str)
@@ -31,6 +31,31 @@
       .replace(/>/g, '&gt;')
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
+  }
+
+  /**
+   * Safely renders **bold** markup after HTML-escaping (used in Stage 4 Remember box).
+   */
+  function renderRichText(str) {
+    return escapeHtml(str).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+  }
+
+  /**
+   * Converts any Google Drive share link (/file/d/ID/view or open?id=ID)
+   * into a direct-play URL: https://drive.google.com/uc?export=download&id=ID
+   */
+  function normalizeAudioUrl(url) {
+    const raw = String(url === undefined || url === null ? '' : url).trim();
+    if (!raw) return '';
+    let match = raw.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+    if (match && match[1]) {
+      return 'https://drive.google.com/uc?export=download&id=' + match[1];
+    }
+    match = raw.match(/drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([a-zA-Z0-9_-]+)/i);
+    if (match && match[1]) {
+      return 'https://drive.google.com/uc?export=download&id=' + match[1];
+    }
+    return raw;
   }
 
   function normalizeUnicode(str) {
@@ -181,7 +206,7 @@
   };
 
   /* ========================================================================
-   * 4. AUDIO & SPEECH SYNTHESIS MANAGER (RULE 4.6)
+   * 4. AUDIO & SPEECH SYNTHESIS MANAGER (E3: normalizeAudioUrl, autoplay, noTtsFallback)
    * ======================================================================== */
   const AudioManager = (function () {
     let currentAudioEl = null;
@@ -274,47 +299,84 @@
     }
 
     async function play(opts) {
-      // opts: { url, text, rate, lang, onStart, onEnd, onError }
+      // opts: { url, text, rate, lang, preload, noTtsFallback, onStart, onEnd, onError, onBlocked }
       stop();
       const rate = Number(opts.rate) || 1.0;
-      const playId = 'play_' + Date.now();
+      const playId = 'play_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
       activeSpeakingId = playId;
+      const resolvedUrl = normalizeAudioUrl(opts.url || '');
 
-      // 1. Uploaded MP3/OGG URL preferred
-      if (opts.url && String(opts.url).trim()) {
+      if (resolvedUrl) {
         return new Promise(function (resolve) {
+          let settled = false;
+          const finish = function (res) {
+            if (settled) return;
+            settled = true;
+            resolve(res);
+          };
+
           const audio = new Audio();
-          audio.preload = 'none';
+          audio.preload = opts.preload || 'none';
           audio.playbackRate = rate;
-          audio.src = opts.url;
+          audio.src = resolvedUrl;
           currentAudioEl = audio;
-          audio.onplay = function () { if (opts.onStart) opts.onStart(); };
+
+          audio.onplay = function () {
+            if (activeSpeakingId !== playId) return;
+            if (opts.onStart) opts.onStart();
+          };
           audio.onended = function () {
             if (activeSpeakingId === playId) activeSpeakingId = null;
             if (opts.onEnd) opts.onEnd();
-            resolve({ ok: true, mode: 'file' });
+            finish({ ok: true, mode: 'file' });
           };
           audio.onerror = function () {
-            // Fall back to TTS if audio file fails
-            if (opts.text) {
-              speakTTS(opts, playId).then(resolve);
+            if (activeSpeakingId !== playId) { finish({ ok: false, mode: 'cancelled' }); return; }
+            activeSpeakingId = null;
+            if (!opts.noTtsFallback && opts.text) {
+              activeSpeakingId = playId;
+              speakTTS(opts, playId).then(finish);
             } else {
-              if (opts.onError) opts.onError('Audio is not available on this device.');
-              resolve({ ok: false, mode: 'none' });
+              const msg = opts.noTtsFallback
+                ? 'Audio could not be loaded. Please check your connection or tell your teacher.'
+                : 'Audio is not available on this device.';
+              if (opts.onError) opts.onError(msg);
+              finish({ ok: false, mode: 'load_error' });
             }
           };
-          audio.play().catch(function () {
-            if (opts.text) {
-              speakTTS(opts, playId).then(resolve);
-            } else {
-              if (opts.onError) opts.onError('Audio is not available on this device.');
-              resolve({ ok: false, mode: 'none' });
-            }
-          });
+
+          const playPromise = audio.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(function (err) {
+              if (activeSpeakingId !== playId) { finish({ ok: false, mode: 'cancelled' }); return; }
+              const isBlocked = err && (err.name === 'NotAllowedError' || String(err).indexOf('NotAllowedError') !== -1);
+              if (isBlocked) {
+                activeSpeakingId = null;
+                if (opts.onBlocked) opts.onBlocked();
+                finish({ ok: false, mode: 'blocked' });
+                return;
+              }
+              activeSpeakingId = null;
+              if (!opts.noTtsFallback && opts.text) {
+                activeSpeakingId = playId;
+                speakTTS(opts, playId).then(finish);
+              } else {
+                const msg = opts.noTtsFallback
+                  ? 'Audio could not be loaded. Please check your connection or tell your teacher.'
+                  : 'Audio is not available on this device.';
+                if (opts.onError) opts.onError(msg);
+                finish({ ok: false, mode: 'error' });
+              }
+            });
+          }
         });
       }
 
-      // 2. SpeechSynthesis fallback
+      if (opts.noTtsFallback) {
+        if (opts.onError) opts.onError('Audio could not be loaded. Please check your connection or tell your teacher.');
+        return { ok: false, mode: 'none' };
+      }
+
       return speakTTS(opts, playId);
     }
 
@@ -386,7 +448,7 @@
   })();
 
   /* ========================================================================
-   * 5. NORMALISATION, SPELLING CHECK & GRADING ENGINE (RULE 4.5)
+   * 5. NORMALISATION, SPELLING CHECK & GRADING ENGINE
    * ======================================================================== */
   function normalizeAnswer(str, opts) {
     const o = opts || {};
@@ -401,9 +463,7 @@
       .replace(/[.!?,;:]+$/g, '')
       .trim();
 
-    // Treat well-being / well being / wellbeing as equal
     s = s.replace(/\bwell[\s-]+being\b/g, 'wellbeing');
-    // Treat multi-cultural / multicultural as equal
     s = s.replace(/\bmulti[\s-]+cultural\b/g, 'multicultural');
 
     if (!o.keepArticles) {
@@ -456,7 +516,8 @@
     if (!givenRaw) {
       return { correct: false, almost: false, given: '', message: 'No answer entered.', grammarTag: '' };
     }
-    if (spec.maxWords && wc > spec.maxWords) {
+    // Keep per-gap maxWords rule ONLY for short 1–2 word gaps (listening/vocab/verb gaps)
+    if (spec.maxWords && spec.maxWords > 0 && spec.maxWords <= 2 && wc > spec.maxWords) {
       return {
         correct: false,
         almost: false,
@@ -491,7 +552,6 @@
       };
     }
 
-    // exact or set
     const acceptedList = (spec.accepted || []).map(function (a) { return normalizeAnswer(a); });
     let matchedTarget = null;
 
@@ -521,7 +581,6 @@
       return { correct: true, almost: false, given: givenRaw, message: 'Correct!', grammarTag: gTag };
     }
 
-    // Check edit distance 1 (words >= 6 letters)
     for (let i = 0; i < acceptedList.length; i++) {
       if (isNearSpelling(givenNorm, acceptedList[i])) {
         return {
@@ -566,7 +625,7 @@
   }
 
   /* ========================================================================
-   * 6. READING FIRST-OCCURRENCE HIGHLIGHTER (RULE 4.8)
+   * 6. READING FIRST-OCCURRENCE HIGHLIGHTER
    * ======================================================================== */
   function highlightFirstOccurrences(paragraphs, glossary, enabled) {
     if (!enabled || !Array.isArray(glossary)) {
@@ -575,7 +634,6 @@
     const keyEntries = glossary.filter(function (g) { return g.isKeyWord; });
     const seenIds = {};
 
-    // Build list of { id, word, pattern }
     const matchers = keyEntries.map(function (g) {
       const forms = [g.word].concat(g.aliases || []).filter(Boolean)
         .sort(function (a, b) { return b.length - a.length; })
@@ -588,9 +646,8 @@
 
     return paragraphs.map(function (para) {
       const tokens = [];
-      let working = String(para || '');
+      const working = String(para || '');
 
-      // Find earliest occurrence per unseen word in this paragraph
       const hits = [];
       matchers.forEach(function (m) {
         if (seenIds[m.id]) return;
@@ -629,7 +686,7 @@
   }
 
   /* ========================================================================
-   * 7. TASK-TYPE REGISTRY (SINGLE SOURCE OF TRUTH — RULE 1.2)
+   * 7. TASK-TYPE REGISTRY (SINGLE SOURCE OF TRUTH)
    * ======================================================================== */
   const TASK_REGISTRY = {
     info_page: {
@@ -643,42 +700,39 @@
         { key: 'audioId', label: 'Audio ID (optional)', kind: 'text' },
         { key: 'confirmLabel', label: 'Confirm button label', kind: 'text' }
       ],
-      validate: function (task) { return []; },
+      validate: function () { return []; },
       grade: function (task, ans) { return { score: 0, maxScore: 0, items: {}, completed: Boolean(ans && ans.confirmed) }; },
       formatShortKey: function () { return ''; }
     },
 
     warmup_tick: {
       type: 'warmup_tick',
-      label: 'Warm-up: Listen, Preview & Tick',
+      label: 'Warm-up: Look & Tick',
       allowedModes: ['UNGRADED'],
       defaultConfig: {
-        introAudioId: '', pictureIds: ['pic1', 'pic2'],
-        step1En: '', step1Vi: '', step2En: '', step2Vi: '', step3En: '', step3Vi: '',
-        vocab: [], minTicks: 3, suggestions: { pic1: [], pic2: [] }
+        pictureIds: ['pic1', 'pic2'],
+        minTicks: 3,
+        words: [],
+        suggestions: { pic1: [], pic2: [], both: [] }
       },
       schema: [
-        { key: 'introAudioId', label: 'Step 1 Audio ID', kind: 'text' },
-        { key: 'step1En', label: 'Step 1 Instructions (EN)', kind: 'textarea' },
-        { key: 'step1Vi', label: 'Step 1 Instructions (VI)', kind: 'textarea' },
-        { key: 'step2En', label: 'Step 2 Instructions (EN)', kind: 'textarea' },
-        { key: 'step2Vi', label: 'Step 2 Instructions (VI)', kind: 'textarea' },
-        { key: 'step3En', label: 'Step 3 Instructions (EN)', kind: 'textarea' },
-        { key: 'step3Vi', label: 'Step 3 Instructions (VI)', kind: 'textarea' },
+        { key: 'pictureIds', label: 'Picture IDs (JSON)', kind: 'json' },
         { key: 'minTicks', label: 'Minimum ticked words', kind: 'number' },
-        { key: 'vocab', label: 'Preview words (JSON)', kind: 'json' },
-        { key: 'suggestions', label: 'Teacher suggestions per picture (JSON)', kind: 'json' }
+        { key: 'words', label: 'Tick-list words (JSON array of strings)', kind: 'json' },
+        { key: 'suggestions', label: 'Teacher suggestions {pic1, pic2, both} (JSON)', kind: 'json' }
       ],
       validate: function (task) {
-        const errs = [];
-        if (!task.config || !Array.isArray(task.config.vocab) || !task.config.vocab.length) {
-          errs.push('Warm-up task needs at least 1 preview word.');
-        }
-        return errs;
+        const cfg = task.config || {};
+        const list = Array.isArray(cfg.words) && cfg.words.length ? cfg.words : (cfg.vocab || []);
+        if (!list.length) return ['Warm-up task needs at least 1 word.'];
+        return [];
       },
       grade: function (task, ans) {
         const ticks = (ans && ans.ticks) ? ans.ticks : {};
-        const validCount = Object.keys(ticks).filter(function (w) { return ticks[w] && ticks[w].checked && ticks[w].where; }).length;
+        const validCount = Object.keys(ticks).filter(function (w) {
+          const v = ticks[w];
+          return v === true || (v && v.checked);
+        }).length;
         const minT = (task.config && task.config.minTicks) || 3;
         return { score: 0, maxScore: 0, items: {}, completed: validCount >= minT, validCount: validCount };
       },
@@ -689,11 +743,10 @@
       type: 'writing_audio',
       label: 'Writing + Optional Voice Recording',
       allowedModes: ['REVIEW', 'UNGRADED'],
-      defaultConfig: { questions: [], softHintEn: '', softHintVi: '', minWords: 4, allowAudio: true, maxAudioSec: 60 },
+      defaultConfig: { questions: [], softHintEn: '', softHintVi: '', allowAudio: true, maxAudioSec: 60 },
       schema: [
         { key: 'softHintEn', label: 'Soft hint (EN)', kind: 'text' },
         { key: 'softHintVi', label: 'Soft hint (VI)', kind: 'text' },
-        { key: 'minWords', label: 'Minimum words per answer', kind: 'number' },
         { key: 'allowAudio', label: 'Allow voice recording', kind: 'boolean' },
         { key: 'questions', label: 'Questions (JSON)', kind: 'json' }
       ],
@@ -705,11 +758,10 @@
       },
       grade: function (task, ans) {
         const qs = (task.config && task.config.questions) || [];
-        const minW = (task.config && task.config.minWords) || 4;
         const texts = (ans && ans.texts) || {};
         const audioUrls = (ans && ans.audioUrls) || {};
         const allOk = qs.every(function (q) {
-          return countWords(texts[q.id] || '') >= minW || Boolean(audioUrls[q.id]);
+          return normalizeUnicode(texts[q.id] || '').length > 0 || Boolean(audioUrls[q.id]);
         });
         return { score: 0, maxScore: task.points || 0, items: {}, completed: allOk };
       },
@@ -718,7 +770,7 @@
 
     video_flashcards: {
       type: 'video_flashcards',
-      label: 'Video + Glossary Flashcards',
+      label: 'Video + Glossary Flashcards (Legacy)',
       allowedModes: ['UNGRADED'],
       defaultConfig: { videoUrl: '', placeholderNote: '', minFlashcards: 5 },
       schema: [
@@ -740,8 +792,9 @@
       type: 'matching',
       label: 'Matching (Words to Meanings)',
       allowedModes: ['AUTO'],
-      defaultConfig: { words: [], meanings: [], key: {} },
+      defaultConfig: { showFlashcardButton: true, words: [], meanings: [], key: {} },
       schema: [
+        { key: 'showFlashcardButton', label: 'Show optional "Practise with flashcards" button', kind: 'boolean' },
         { key: 'words', label: 'Words list (JSON)', kind: 'json' },
         { key: 'meanings', label: 'Meanings list (JSON)', kind: 'json' },
         { key: 'key', label: 'Answer key map {id: code} (JSON)', kind: 'json' }
@@ -855,9 +908,83 @@
       }
     },
 
+    classify_and_explain: {
+      type: 'classify_and_explain',
+      label: 'Classify (G / B) + Free-Text Explain (Merged 3C)',
+      allowedModes: ['REVIEW', 'AUTO'],
+      defaultConfig: {
+        introEn: '',
+        introVi: '',
+        labels: { A: 'G', B: 'B' },
+        items: [],
+        explainPromptEn: 'Choose TWO actions and write one sentence for each to explain your choice.',
+        explainPromptVi: 'Chọn HAI hành động và viết một câu cho mỗi hành động để giải thích lựa chọn của em.',
+        count: 2,
+        exampleSentence: '',
+        starter: '',
+        sampleAnswers: []
+      },
+      schema: [
+        { key: 'introEn', label: 'Intro line (EN)', kind: 'text' },
+        { key: 'introVi', label: 'Intro line (VI)', kind: 'text' },
+        { key: 'labels', label: 'Button labels {A, B} (JSON)', kind: 'json' },
+        { key: 'items', label: 'Action items with keys (JSON)', kind: 'json' },
+        { key: 'explainPromptEn', label: 'Explanation prompt (EN)', kind: 'text' },
+        { key: 'explainPromptVi', label: 'Explanation prompt (VI)', kind: 'text' },
+        { key: 'count', label: 'Number of explanation boxes', kind: 'number' },
+        { key: 'exampleSentence', label: 'Example sentence', kind: 'text' },
+        { key: 'starter', label: 'Sentence starter (shown above box)', kind: 'text' },
+        { key: 'sampleAnswers', label: 'Sample answers (JSON array)', kind: 'json' }
+      ],
+      validate: function (task) {
+        const its = (task.config && task.config.items) || [];
+        if (!its.length) return ['Classify & Explain task needs items.'];
+        if (its.some(function (it) { return !it.key; })) return ['Every action item must have a G/B key.'];
+        return [];
+      },
+      grade: function (task, ans) {
+        const cfg = task.config || {};
+        const its = cfg.items || [];
+        const a = ans || {};
+        const choices = a.choices || a;
+        const items = {};
+        let sec1Score = 0;
+        let answeredCount = 0;
+        its.forEach(function (it) {
+          const given = String(choices[it.id] || '').trim().toUpperCase();
+          if (given) answeredCount++;
+          const ok = given === String(it.key).toUpperCase();
+          if (ok) sec1Score++;
+          items[it.id] = { correct: ok, given: given, expected: it.key };
+        });
+        const cnt = Number(cfg.count) || 2;
+        const explanations = Array.isArray(a.explanations) ? a.explanations : [];
+        let textsOk = true;
+        for (let i = 0; i < cnt; i++) {
+          if (!normalizeUnicode(explanations[i] || '')) { textsOk = false; break; }
+        }
+        return {
+          score: sec1Score,
+          maxScore: task.points || (its.length + 2),
+          section1Score: sec1Score,
+          section1Max: its.length,
+          section2Max: (task.points || (its.length + 2)) - its.length,
+          allClassified: answeredCount === its.length,
+          textsOk: textsOk,
+          items: items,
+          completed: answeredCount === its.length && textsOk
+        };
+      },
+      formatShortKey: function (task) {
+        return ((task.config && task.config.items) || []).map(function (it, i) {
+          return (i + 1) + ' ' + it.key;
+        }).join(' · ');
+      }
+    },
+
     binary_classify: {
       type: 'binary_classify',
-      label: 'Classify (G / B Toggles)',
+      label: 'Classify (G / B Toggles — Legacy)',
       allowedModes: ['AUTO'],
       defaultConfig: { introEn: '', introVi: '', labels: { A: 'G', B: 'B' }, items: [] },
       schema: [
@@ -894,15 +1021,13 @@
 
     select_and_explain: {
       type: 'select_and_explain',
-      label: 'Select Options & Explain (Teacher Review)',
+      label: 'Select Options & Explain (Legacy)',
       allowedModes: ['REVIEW'],
-      defaultConfig: { count: 2, options: [], exampleSentence: '', starter: '', mustContain: 'because', minWords: 6, sampleAnswers: [] },
+      defaultConfig: { count: 2, options: [], exampleSentence: '', starter: '', sampleAnswers: [] },
       schema: [
         { key: 'count', label: 'Number of choices', kind: 'number' },
         { key: 'exampleSentence', label: 'Example sentence', kind: 'text' },
         { key: 'starter', label: 'Sentence starter', kind: 'text' },
-        { key: 'mustContain', label: 'Soft check keyword', kind: 'text' },
-        { key: 'minWords', label: 'Minimum words', kind: 'number' },
         { key: 'options', label: 'Selectable actions (JSON)', kind: 'json' },
         { key: 'sampleAnswers', label: 'Sample answers (JSON)', kind: 'json' }
       ],
@@ -910,11 +1035,8 @@
       grade: function (task, ans) {
         const entries = (ans && Array.isArray(ans.entries)) ? ans.entries : [];
         const cnt = (task.config && task.config.count) || 2;
-        const minW = (task.config && task.config.minWords) || 6;
-        const chosen = entries.map(function (e) { return e.optionId; }).filter(Boolean);
-        const unique = new Set(chosen).size === cnt;
-        const textsOk = entries.length >= cnt && entries.every(function (e) { return countWords(e.text) >= minW; });
-        return { score: 0, maxScore: task.points || 2, items: {}, completed: unique && textsOk };
+        const textsOk = entries.length >= cnt && entries.every(function (e) { return normalizeUnicode(e.text).length > 0; });
+        return { score: 0, maxScore: task.points || 2, items: {}, completed: textsOk };
       },
       formatShortKey: function () { return ''; }
     },
@@ -923,11 +1045,13 @@
       type: 'listening_gaps',
       label: 'Listening Gap-fill',
       allowedModes: ['AUTO'],
-      defaultConfig: { audioId: '', playLimit: 3, summaryTemplate: '', gaps: [] },
+      defaultConfig: { audioId: '', playLimit: 3, autoPlay: false, noTtsFallback: false, summaryTemplate: '', gaps: [] },
       schema: [
         { key: 'audioId', label: 'Audio ID', kind: 'text' },
         { key: 'playLimit', label: 'Play limit (0 = Unlimited)', kind: 'number' },
-        { key: 'summaryTemplate', label: 'Summary template (use {{g1}}...)', kind: 'textarea' },
+        { key: 'autoPlay', label: 'Autoplay audio when task opens', kind: 'boolean' },
+        { key: 'noTtsFallback', label: 'Disable robot TTS fallback (official recording only)', kind: 'boolean' },
+        { key: 'summaryTemplate', label: 'Summary template (use {{l1}}...)', kind: 'textarea' },
         { key: 'gaps', label: 'Gap answer specs (JSON)', kind: 'json' }
       ],
       validate: function (task) {
@@ -974,8 +1098,8 @@
         let score = 0;
         let firstTryCount = 0;
         qs.forEach(function (q) {
-          const fin = String(choices[q.id] || '').toUpperCase();
-          const fir = String(firsts[q.id] || '').toUpperCase();
+          const fin = String(choices[q.id] || '').trim().toUpperCase();
+          const fir = String(firsts[q.id] || '').trim().toUpperCase();
           const ok = fin === String(q.key).toUpperCase();
           const firOk = fir === String(q.key).toUpperCase();
           if (ok) score++;
@@ -987,7 +1111,7 @@
           maxScore: qs.length,
           firstTryCount: firstTryCount,
           items: items,
-          completed: qs.every(function (q) { return Boolean(choices[q.id]); })
+          completed: qs.length > 0 && qs.every(function (q) { return Boolean(choices[q.id]); })
         };
       },
       formatShortKey: function (task) {
@@ -1001,11 +1125,10 @@
       type: 'wordbank_verbs',
       label: 'Verb Form + Word Bank Chips',
       allowedModes: ['AUTO'],
-      defaultConfig: { wordBank: [], sentences: [], extraWordPrompt: '', gaps: [] },
+      defaultConfig: { wordBank: [], sentences: [], gaps: [] },
       schema: [
         { key: 'wordBank', label: 'Word bank chips (JSON)', kind: 'json' },
         { key: 'sentences', label: 'Sentences with {{gapId}} (JSON)', kind: 'json' },
-        { key: 'extraWordPrompt', label: 'Extra word prompt', kind: 'text' },
         { key: 'gaps', label: 'Gap answer specs (JSON)', kind: 'json' }
       ],
       validate: function (task) {
@@ -1015,7 +1138,19 @@
         return [];
       },
       grade: function (task, ans) {
-        return gradeGapList((task.config && task.config.gaps) || [], ans);
+        const raw = gradeGapList((task.config && task.config.gaps) || [], ans);
+        const targetMax = Number(task.points) || raw.maxScore;
+        if (raw.maxScore > 0 && targetMax !== raw.maxScore) {
+          const scaled = Math.round((raw.score / raw.maxScore) * targetMax * 10) / 10;
+          return {
+            score: scaled,
+            maxScore: targetMax,
+            rawCorrect: raw.score,
+            rawTotal: raw.maxScore,
+            items: raw.items
+          };
+        }
+        return raw;
       },
       formatShortKey: function (task) {
         return ((task.config && task.config.gaps) || []).map(function (g) {
@@ -1026,21 +1161,22 @@
 
     live_speaking: {
       type: 'live_speaking',
-      label: 'Live Speaking (Pairs + Rubric)',
+      label: 'Speaking Interview + Rubric',
       allowedModes: ['REVIEW'],
-      defaultConfig: { questions: [], maxPrepWords: 12, allowPracticeAudio: true, selfCheckItems: [], rubric: [] },
+      defaultConfig: { questions: [], allowPracticeAudio: true, rubric: [] },
       schema: [
-        { key: 'maxPrepWords', label: 'Max words per prep note', kind: 'number' },
-        { key: 'allowPracticeAudio', label: 'Allow practice recording', kind: 'boolean' },
+        { key: 'allowPracticeAudio', label: 'Allow voice recording', kind: 'boolean' },
         { key: 'questions', label: 'Interview questions (JSON)', kind: 'json' },
-        { key: 'selfCheckItems', label: 'Self-check items (JSON)', kind: 'json' },
         { key: 'rubric', label: 'Rubric criteria (JSON)', kind: 'json' }
       ],
       validate: function () { return []; },
       grade: function (task, ans) {
-        const sc = (ans && ans.selfCheck) || {};
-        const checkedAny = Object.keys(sc).some(function (k) { return Boolean(sc[k]); });
-        return { score: 0, maxScore: task.points || 9, items: {}, completed: Boolean(ans && (ans.submitted || checkedAny)) };
+        const a = ans || {};
+        const prep = a.prep || {};
+        const audioUrls = a.audioUrls || {};
+        const hasAnyText = Object.keys(prep).some(function (k) { return normalizeUnicode(prep[k]).length > 0; });
+        const hasAudio = Boolean(audioUrls.practice);
+        return { score: 0, maxScore: task.points || 9, items: {}, completed: Boolean(hasAnyText || hasAudio || a.submitted) };
       },
       formatShortKey: function () { return ''; }
     },
@@ -1105,7 +1241,7 @@
   };
 
   /* ========================================================================
-   * 8. CONTENT VALIDATOR & STAGE UNLOCKING LOGIC (RULE 4.11)
+   * 8. CONTENT VALIDATOR & STAGE UNLOCKING LOGIC (A2 BUG FIXED)
    * ======================================================================== */
   function validateContent(content) {
     const errors = [];
@@ -1146,7 +1282,6 @@
         const tErrs = reg.validate(task);
         tErrs.forEach(function (e) { errors.push('Task ' + task.id + ': ' + e); });
 
-        // Check picture references in split-screen stages
         if (stage.splitReading) {
           const picMention = (task.instructionsEn || '').match(/Picture\s+(\d+)/gi) || [];
           picMention.forEach(function (m) {
@@ -1162,19 +1297,36 @@
     return { valid: errors.length === 0, errors: errors, warnings: warnings };
   }
 
+  /**
+   * Stage completion check (A2):
+   * - mcq_instant is ONLY complete when status === 'done' (all questions answered).
+   * - AUTO tasks with unlockThreshold === 0 do NOT auto-complete while 'in_progress'.
+   */
   function isTaskCompleted(task, progRec, stageThreshold) {
     if (!progRec) return false;
     const st = progRec.status;
+    if (task.type === 'mcq_instant') {
+      return st === 'done';
+    }
     if (st === 'done' || st === 'waiting_review' || st === 'feedback_ready') return true;
     if (task.gradingMode === 'AUTO') {
       const limit = Number(task.attemptLimit) || 0;
       if (limit > 0 && (Number(progRec.attemptsCount) || 0) >= limit) return true;
-      if ((Number(progRec.attemptsCount) || 0) > 0 && progRec.maxScore > 0) {
+      const thresh = Number(stageThreshold) || 0;
+      if (thresh > 0 && (Number(progRec.attemptsCount) || 0) > 0 && progRec.maxScore > 0) {
         const pct = (Number(progRec.bestScore) / Number(progRec.maxScore)) * 100;
-        if (pct >= (Number(stageThreshold) || 0)) return true;
+        if (pct >= thresh) return true;
       }
     }
     return false;
+  }
+
+  function getMissingStageTasks(stage, progressMap) {
+    if (!stage) return [];
+    const reqTasks = (stage.tasks || []).filter(function (t) { return t.required !== false; });
+    return reqTasks.filter(function (t) {
+      return !isTaskCompleted(t, progressMap[t.id], stage.unlockThreshold || 0);
+    });
   }
 
   function isStageUnlocked(content, stageIndex, progressMap, stageOverrides) {
@@ -1189,12 +1341,7 @@
 
     const prevStage = stages[stageIndex - 1];
     if (!prevStage) return true;
-    const reqTasks = (prevStage.tasks || []).filter(function (t) { return t.required !== false; });
-    if (!reqTasks.length) return true;
-
-    return reqTasks.every(function (t) {
-      return isTaskCompleted(t, progressMap[t.id], prevStage.unlockThreshold || 0);
-    });
+    return getMissingStageTasks(prevStage, progressMap).length === 0;
   }
 
   /* ========================================================================
@@ -1203,6 +1350,8 @@
   global.SharedApp = {
     APP_CONFIG: APP_CONFIG,
     escapeHtml: escapeHtml,
+    renderRichText: renderRichText,
+    normalizeAudioUrl: normalizeAudioUrl,
     normalizeUnicode: normalizeUnicode,
     titleCaseName: titleCaseName,
     computeStudentKey: computeStudentKey,
@@ -1222,6 +1371,7 @@
     TASK_REGISTRY: TASK_REGISTRY,
     validateContent: validateContent,
     isTaskCompleted: isTaskCompleted,
+    getMissingStageTasks: getMissingStageTasks,
     isStageUnlocked: isStageUnlocked
   };
 })(window);
