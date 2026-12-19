@@ -35,12 +35,8 @@
       line-height: 1.55; font-size: 16px;
       -webkit-text-size-adjust: 100%;
     }
-    button, input, select, textarea {
-      font: inherit; color: inherit;
-    }
-    button, .btn, input[type="checkbox"], input[type="radio"] {
-      min-height: 44px;
-    }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    button, .btn, input[type="checkbox"], input[type="radio"] { min-height: 44px; }
     :focus-visible { outline: none; box-shadow: var(--focus); }
     .sr-only {
       position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
@@ -162,6 +158,14 @@
       background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
     }
 
+    /* Stage Footer Navigation */
+    .stage-footer-nav {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-top: 20px; padding: 16px 20px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
     /* Task Cards */
     .task-card {
       background: var(--surface); border: 1px solid var(--border);
@@ -195,26 +199,72 @@
     }
     .timer-row input[type="checkbox"] { min-height: 20px; width: 18px; height: 18px; }
 
-    /* Split-screen Stage 3 */
+    /* Sample Answer Auto-Display Box */
+    .sample-answer-box {
+      background: var(--accent-soft); border: 1px solid #99f6e4; border-left: 4px solid var(--accent);
+      border-radius: 10px; padding: 12px 14px; margin-top: 14px;
+    }
+    .task-next-row {
+      display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center;
+      gap: 10px; margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--border);
+    }
+
+    /* Split-screen Stage 3 (Two-column on desktop, toggleable non-sticky on mobile) */
     .split-layout { display: grid; grid-template-columns: 1fr; gap: 18px; }
     @media (min-width: 960px) {
       .split-layout { grid-template-columns: minmax(340px, 42%) 1fr; align-items: start; }
       .split-reading-pane { position: sticky; top: 82px; max-height: calc(100vh - 100px); overflow-y: auto; }
     }
     .mobile-reading-toggle { width: 100%; margin-bottom: 10px; }
-    @media (min-width: 960px) { .mobile-reading-toggle { display: none; } }
-
-    /* Sticky Helper Stage 4 */
-    .sticky-helper {
-      position: sticky; top: 76px; z-index: 20;
-      background: #fefce8; border: 1px solid #fde047; border-radius: 12px;
-      padding: 12px 16px; margin-bottom: 16px; box-shadow: var(--shadow);
+    @media (min-width: 960px) {
+      .mobile-reading-toggle { display: none; }
+      .split-reading-pane.mobile-collapsed { display: block !important; }
+    }
+    @media (max-width: 959px) {
+      .split-reading-pane.mobile-collapsed { display: none; }
     }
 
-    /* Reading & Highlights */
+    /* Stage 4 Non-Sticky Remember Box (E1 & E2) */
+    .remember-wrap { margin-bottom: 16px; }
+    .remember-box {
+      background: #fefce8; border: 1px solid #fde047; border-left: 4px solid #ca8a04;
+      border-radius: 12px; padding: 16px 18px; margin-top: 8px; box-shadow: var(--shadow);
+    }
+    .remember-box h3 { margin: 0 0 8px; font-size: 1.05rem; color: #854d0e; }
+    .remember-intro { margin: 0 0 10px; padding-bottom: 10px; border-bottom: 1px solid #fef08a; }
+    .remember-lines { list-style: none; margin: 0; padding: 0; }
+    .remember-lines li { margin-bottom: 6px; line-height: 1.55; }
+
+    /* Reading Flow & Justification (D0) */
     .reading-part { margin-bottom: 18px; }
-    .reading-part h3 { margin: 0 0 8px; color: var(--primary-dark); }
-    .reading-para { margin: 0 0 10px; }
+    .reading-part::after { content: ""; display: table; clear: both; }
+    .reading-part h4 { margin: 0 0 10px; color: var(--primary-dark); font-size: 1.08rem; }
+    .reading-para {
+      margin: 0 0 12px;
+      text-align: justify;
+      hyphens: auto;
+      -webkit-hyphens: auto;
+      line-height: 1.65;
+    }
+    @media (max-width: 480px) {
+      .reading-para { text-align: left; }
+    }
+    .reading-inline-fig {
+      width: 100%;
+      margin: 12px 0;
+    }
+    @media (min-width: 720px) {
+      .reading-inline-fig {
+        float: right;
+        width: 42%;
+        max-width: 340px;
+        margin: 4px 0 12px 20px;
+      }
+      .reading-inline-fig.float-left {
+        float: left;
+        margin: 4px 20px 12px 0;
+      }
+    }
     .hl-word {
       display: inline; min-height: auto; padding: 1px 4px; margin: 0;
       background: #fef08a; border: none; border-bottom: 2px dashed #ca8a04;
@@ -226,35 +276,56 @@
     }
     .callout-box {
       background: var(--accent-soft); border-left: 4px solid var(--accent);
-      padding: 12px 14px; border-radius: 8px; margin: 12px 0;
+      padding: 12px 14px; border-radius: 8px; margin: 12px 0; clear: both;
     }
 
     /* Figures & Lightbox */
-    .pic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 12px 0; }
+    .pic-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 12px 0; }
+    .pic-grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; margin: 12px 0; }
+    @media (min-width: 640px) {
+      .pic-grid-2 { grid-template-columns: 1fr 1fr; }
+    }
     .pic-card {
       border: 1px solid var(--border); border-radius: 10px; overflow: hidden;
       background: var(--surface-alt); text-align: center; cursor: zoom-in;
     }
-    .pic-card img { width: 100%; height: 200px; object-fit: cover; display: block; }
+    .pic-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
     .pic-placeholder {
-      height: 170px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 14px; background: #e2e8f0; color: var(--muted); font-size: 0.9rem;
     }
-    .pic-caption { padding: 8px 10px; font-size: 0.88rem; color: var(--muted); }
+    .pic-caption { padding: 8px 10px; font-size: 0.9rem; color: var(--text); }
+    .pic-source { padding: 0 10px 10px; font-size: 0.82rem; color: var(--muted); }
 
-    /* Audio Widget */
+    /* Audio Widget & Autoplay Banner */
     .audio-bar {
       display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
       background: var(--surface-alt); border: 1px solid var(--border);
       padding: 10px 12px; border-radius: 10px; margin: 10px 0;
     }
+    .autoplay-banner {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; padding: 16px 20px; margin: 12px 0;
+      border-radius: 12px; border: 2px solid var(--primary);
+      background: linear-gradient(135deg, #1d4ed8, #0f766e); color: #fff;
+      font-size: 1.08rem; font-weight: 800; cursor: pointer; text-align: center;
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.25);
+    }
+
+    /* Group Rep Note (A4) */
+    .group-rep-note {
+      background: #fef3c7; border: 2px solid #f59e0b; color: #78350f;
+      padding: 10px 14px; border-radius: 10px; margin: 10px 0;
+      font-weight: 800; font-size: 0.95rem;
+    }
 
     /* Vocab & Chips */
-    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; margin: 12px 0; }
+    .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; }
     .vocab-item {
-      border: 1px solid var(--border); border-radius: 10px; padding: 10px;
-      background: var(--surface-alt); display: flex; flex-direction: column; gap: 6px;
+      border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px;
+      background: var(--surface-alt); display: flex; align-items: center; gap: 8px; cursor: pointer;
     }
+    .vocab-item.checked { border-color: var(--primary); background: var(--primary-soft); }
     .word-bank { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 14px; }
     .wb-chip {
       padding: 8px 14px; border-radius: 999px; border: 2px solid var(--primary);
@@ -336,7 +407,7 @@
       text-align: center; background: var(--primary-soft); cursor: pointer; margin: 14px 0;
     }
 
-    /* Celebration Banner (CSS only) */
+    /* Celebration Banner */
     @keyframes popIn {
       0% { transform: translateY(-16px) scale(0.95); opacity: 0; }
       100% { transform: translateY(0) scale(1); opacity: 1; }
@@ -363,7 +434,7 @@
     .status-msg { padding: 10px 14px; border-radius: 10px; margin: 10px 0; font-weight: 600; }
     .status-msg.ok { background: var(--success-soft); color: var(--success); border: 1px solid #bbf7d0; }
     .status-msg.err { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
-    .status-msg.warn { background: var(--warn-soft); color: var(--warn); border: 1px solid #fde68a; }
+    .status-msg.warn { background: var(--warn-soft); color: var(--warn); border-color: #fde68a; border: 1px solid #fde68a; }
     .preview-banner {
       background: #7c3aed; color: #fff; text-align: center; padding: 8px 12px; font-weight: 700; font-size: 0.9rem;
     }
@@ -442,6 +513,7 @@
           <div id="unitProgressBar" class="progress-bar-fill" style="width:0%;"></div>
         </div>
         <div id="stageNav" class="stage-nav" role="tablist" aria-label="Unit stages"></div>
+        <div id="stageLockMsg" class="status-msg warn hidden" role="alert" style="margin-top:10px;"></div>
       </div>
 
       <!-- Active Stage Toolbar (Glossary button from Stage 1 onward) -->
@@ -534,21 +606,23 @@
         showVi: false,
         activeStageIndex: 0,
         activeTaskId: '',
-        progress: {},      // { [taskId]: { stageId, taskId, status, bestScore, maxScore, attemptsCount, timeSpentSec, firstTryCorrect, lastAnswer } }
-        draftAnswers: {},  // { [taskId]: any }
+        progress: {},
+        draftAnswers: {},
         feedback: [],
-        flashcards: {},    // { [glossaryId]: 'know' | 'practice' }
+        flashcards: {},
         stageOverrides: {},
         groupCode: '',
-        groupState: null,  // { group, members, fields }
+        groupState: null,
         classGroups: [],
-        pairCode: '',
-        audioPlays: {},    // { [taskId]: count }
-        taskTimers: {},    // { [taskId]: { startMs, countdownSec, running, intervalId } }
+        audioPlays: {},
+        autoPlayed: {},          // Guard: autoplay once per task per session
+        autoplayBlocked: {},     // { [taskId]: true } if NotAllowedError occurred
+        rememberVisible: true,   // Stage 4 non-sticky Remember toggle
+        taskTimers: {},
         glossaryOpensByTask: {},
-        selectedChip: {},  // { [taskId]: word }
-        selectedMatchWord: {}, // { [taskId]: wordId }
-        lastGradeDetails: {},  // { [taskId]: gradeResult }
+        selectedChip: {},
+        selectedMatchWord: {},
+        lastGradeDetails: {},
         flashcardIndex: 0,
         flashcardFlipped: false,
         groupPollId: null,
@@ -557,13 +631,13 @@
 
       const LS_KEYS = {
         STUDENT: 'cit_student_v1',
-        CONTENT: 'cit_content_v1',
+        CONTENT: 'cit_content_v2',
         QUEUE: 'cit_sync_queue_v1',
         STATE_PREFIX: 'cit_state_'
       };
 
       /* ====================================================================
-       * 2. SYNC QUEUE & LOCAL PERSISTENCE (RULE 1.4)
+       * 2. SYNC QUEUE & LOCAL PERSISTENCE
        * ==================================================================== */
       let syncTimer = null;
       let syncRetryMs = 1500;
@@ -587,7 +661,6 @@
             flashcards: state.flashcards,
             activeStageIndex: state.activeStageIndex,
             groupCode: state.groupCode,
-            pairCode: state.pairCode,
             audioPlays: state.audioPlays
           }));
         } catch (e) {}
@@ -674,28 +747,37 @@
       window.addEventListener('online', function () { flushSyncQueue(); });
       window.addEventListener('offline', function () { setSyncChip('offline'); });
       document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState === 'hidden') flushSyncQueue(true);
+        if (document.visibilityState === 'hidden') {
+          S.AudioManager.stop();
+          flushSyncQueue(true);
+        }
       });
-      window.addEventListener('pagehide', function () { flushSyncQueue(true); });
+      window.addEventListener('pagehide', function () {
+        S.AudioManager.stop();
+        flushSyncQueue(true);
+      });
 
       /* ====================================================================
-       * 3. CONTENT LOADING (STATIC + VERSION CHECK + CACHE)
+       * 3. CONTENT LOADING
        * ==================================================================== */
       async function loadUnitContent() {
         let localContent = null;
         try {
-          const cached = localStorage.getItem(LS_KEYS.CONTENT);
-          if (cached) localContent = JSON.parse(cached);
+          const res = await fetch('./content.json', { cache: 'no-cache' });
+          if (res.ok) {
+            localContent = await res.json();
+            try { localStorage.setItem(LS_KEYS.CONTENT, JSON.stringify(localContent)); } catch (e) {}
+          }
         } catch (e) {}
 
         if (!localContent) {
-          const res = await fetch('./content.json', { cache: 'no-cache' });
-          if (!res.ok) throw new Error('Could not load content.json.');
-          localContent = await res.json();
-          try { localStorage.setItem(LS_KEYS.CONTENT, JSON.stringify(localContent)); } catch (e) {}
+          try {
+            const cached = localStorage.getItem(LS_KEYS.CONTENT);
+            if (cached) localContent = JSON.parse(cached);
+          } catch (e) {}
         }
+        if (!localContent) throw new Error('Could not load content.json.');
 
-        // Non-blocking live version check
         try {
           const verData = await S.API.get('getContentVersion');
           if (verData && Number(verData.version) > Number(localContent.version || 0)) {
@@ -705,14 +787,12 @@
               try { localStorage.setItem(LS_KEYS.CONTENT, JSON.stringify(localContent)); } catch (e) {}
             }
           }
-        } catch (e) {
-          // Offline or unconfigured backend — use bundled/cached content.json
-        }
+        } catch (e) {}
         return localContent;
       }
 
       /* ====================================================================
-       * 4. SELF-TEST PAGE (?selftest=1 — RULE 1.6)
+       * 4. SELF-TEST PAGE (?selftest=1)
        * ==================================================================== */
       async function runSelfTest() {
         const el = document.getElementById('selfTestView');
@@ -726,54 +806,20 @@
             '<td>' + esc(detail) + '</td></tr>');
         }
 
-        // 1. localStorage
         let lsOk = false;
         try { localStorage.setItem('cit_test', '1'); lsOk = localStorage.getItem('cit_test') === '1'; localStorage.removeItem('cit_test'); } catch (e) {}
         addRow('localStorage', lsOk, lsOk ? 'Read/write OK' : 'Blocked or unavailable');
 
-        // 2. content.json schema + AUTO keys
         let content = null;
         try {
           const r = await fetch('./content.json', { cache: 'no-cache' });
           content = await r.json();
           const val = S.validateContent(content);
           addRow('content.json Schema', val.valid, val.valid ? ('v' + content.version + ', ' + content.stages.length + ' stages') : val.errors.join(' | '));
-
-          let autoOk = true;
-          let autoCount = 0;
-          (content.stages || []).forEach(function (st) {
-            (st.tasks || []).forEach(function (t) {
-              if (t.gradingMode === 'AUTO') {
-                autoCount++;
-                const errs = S.TASK_REGISTRY[t.type].validate(t);
-                if (errs.length) autoOk = false;
-              }
-            });
-          });
-          addRow('AUTO Task Answer Keys', autoOk, autoCount + ' AUTO tasks checked');
         } catch (e) {
           addRow('content.json Load', false, e.message);
         }
 
-        // 3. Media URLs check
-        if (content && content.media && content.media.images) {
-          const imgs = Object.values(content.media.images);
-          let imgPass = 0;
-          let imgEmpty = 0;
-          await Promise.all(imgs.map(function (im) {
-            return new Promise(function (resolve) {
-              if (!im.url) { imgEmpty++; resolve(); return; }
-              const i = new Image();
-              i.onload = function () { imgPass++; resolve(); };
-              i.onerror = function () { resolve(); };
-              i.src = im.url;
-            });
-          }));
-          addRow('Image URLs', imgEmpty === 0 && imgPass === imgs.length,
-            imgPass + '/' + imgs.length + ' loaded (' + imgEmpty + ' empty placeholders)');
-        }
-
-        // 4. Apps Script ping
         try {
           const ping = await S.API.get('ping');
           addRow('Apps Script Ping', true, 'Connected · Server time: ' + ping.serverTime + ' · Live v' + ping.version);
@@ -781,7 +827,6 @@
           addRow('Apps Script Ping', false, e.message);
         }
 
-        // 5. SpeechSynthesis & MediaRecorder
         const ttsOk = S.AudioManager.isAvailable();
         const voices = ttsOk ? await S.AudioManager.loadVoicesAsync(1500) : [];
         addRow('speechSynthesis (TTS)', ttsOk, ttsOk ? (voices.length + ' voices detected') : 'Not supported');
@@ -796,7 +841,7 @@
       }
 
       /* ====================================================================
-       * 5. STUDENT LOGIN & HEADER
+       * 5. STUDENT LOGIN & SESSION HYDRATION (WITH LEGACY 3C MAPPING)
        * ==================================================================== */
       function renderStartScreen() {
         const m = state.content.meta;
@@ -867,7 +912,6 @@
             email: rawEmail
           }, { studentKey: studentKey });
         } catch (e) {
-          // Offline fallback: proceed locally
           setSyncChip('offline');
         }
 
@@ -895,6 +939,29 @@
         enterWorkspace();
       }
 
+      function migrateLegacyProgress() {
+        // Map legacy 3C_1 + 3C_2 into merged 3C if 3C does not exist yet
+        if (!state.progress['3C'] && (state.progress['3C_1'] || state.progress['3C_2'])) {
+          const p1 = state.progress['3C_1'];
+          const p2 = state.progress['3C_2'];
+          const a1 = (p1 && p1.lastAnswer) || state.draftAnswers['3C_1'] || {};
+          const a2 = (p2 && p2.lastAnswer) || state.draftAnswers['3C_2'] || {};
+          const explanations = Array.isArray(a2.entries) ? a2.entries.map(function (e) { return e.text || ''; }) : ['', ''];
+          state.draftAnswers['3C'] = { choices: a1, explanations: explanations, checkedSec1: Boolean(p1) };
+          state.progress['3C'] = {
+            stageId: 'stage3',
+            taskId: '3C',
+            status: (p2 && (p2.status === 'waiting_review' || p2.status === 'feedback_ready' || p2.status === 'done')) ? p2.status : 'in_progress',
+            bestScore: (Number(p1 && p1.bestScore) || 0) + (Number(p2 && p2.bestScore) || 0),
+            maxScore: 10,
+            attemptsCount: Math.max(Number(p1 && p1.attemptsCount) || 0, Number(p2 && p2.attemptsCount) || 0),
+            timeSpentSec: (Number(p1 && p1.timeSpentSec) || 0) + (Number(p2 && p2.timeSpentSec) || 0),
+            lastAnswer: state.draftAnswers['3C'],
+            updatedAt: (p2 && p2.updatedAt) || (p1 && p1.updatedAt) || new Date().toISOString()
+          };
+        }
+      }
+
       function hydrateSession(serverData) {
         const local = loadLocalState(state.student.studentKey);
         if (local) {
@@ -903,7 +970,6 @@
           state.flashcards = local.flashcards || {};
           state.activeStageIndex = Number(local.activeStageIndex) || 0;
           state.groupCode = local.groupCode || '';
-          state.pairCode = local.pairCode || '';
           state.audioPlays = local.audioPlays || {};
         }
         if (serverData) {
@@ -920,8 +986,8 @@
           if (serverData.flashcards) Object.assign(state.flashcards, serverData.flashcards);
           state.stageOverrides = serverData.stageOverrides || {};
           if (serverData.groupCode) state.groupCode = serverData.groupCode;
-          if (serverData.pairCode) state.pairCode = serverData.pairCode;
         }
+        migrateLegacyProgress();
       }
 
       function enterWorkspace() {
@@ -946,12 +1012,8 @@
       function updateFeedbackBadge(count) {
         const b = document.getElementById('fbBadge');
         if (!b) return;
-        if (count > 0) {
-          b.textContent = String(count);
-          b.classList.remove('hidden');
-        } else {
-          b.classList.add('hidden');
-        }
+        if (count > 0) { b.textContent = String(count); b.classList.remove('hidden'); }
+        else { b.classList.add('hidden'); }
       }
 
       /* ====================================================================
@@ -978,6 +1040,20 @@
         return { totalTasks: totalTasks, doneTasks: doneTasks, pct: pct, earnedPts: earnedPts, maxPts: maxPts, scorePct: scorePct };
       }
 
+      function showStageLockMessage(missingTasks, stageOrder) {
+        const box = document.getElementById('stageLockMsg');
+        if (!box) return;
+        const names = missingTasks.map(function (t) { return (t.displayNumber || t.id) + ' ' + t.title; }).join(', ');
+        box.innerHTML = '🔒 Please complete the required task(s) in Stage ' + stageOrder + ' first: <strong>' + esc(names) + '</strong>.';
+        box.classList.remove('hidden');
+        box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+
+      function hideStageLockMessage() {
+        const box = document.getElementById('stageLockMsg');
+        if (box) box.classList.add('hidden');
+      }
+
       function renderStageNav() {
         const stats = computeOverallStats();
         document.getElementById('unitProgressBar').style.width = stats.pct + '%';
@@ -988,17 +1064,13 @@
         const nav = document.getElementById('stageNav');
         nav.innerHTML = (state.content.stages || []).map(function (st, idx) {
           const unlocked = IS_PREVIEW || S.isStageUnlocked(state.content, idx, state.progress, state.stageOverrides);
-          const reqTasks = (st.tasks || []).filter(function (t) { return t.required !== false; });
-          const allDone = reqTasks.length > 0 && reqTasks.every(function (t) {
-            return S.isTaskCompleted(t, state.progress[t.id], st.unlockThreshold || 0);
-          });
+          const allDone = S.getMissingStageTasks(st, state.progress).length === 0 && (st.tasks || []).length > 0;
           const cls = ['stage-tab'];
           if (idx === state.activeStageIndex) cls.push('active');
           if (allDone) cls.push('done');
           if (!unlocked) cls.push('locked');
           const icon = !unlocked ? '🔒' : (allDone ? '✓' : '○');
-          return '<button type="button" class="' + cls.join(' ') + '" data-stage-idx="' + idx + '" ' +
-            (unlocked ? '' : 'disabled aria-disabled="true"') + '>' +
+          return '<button type="button" class="' + cls.join(' ') + '" data-stage-idx="' + idx + '" aria-disabled="' + (!unlocked) + '">' +
             '<span class="stage-tab-num">' + icon + ' Stage ' + st.order + '</span>' +
             '<span class="stage-tab-name">' + esc(st.title) + '</span>' +
           '</button>';
@@ -1022,11 +1094,11 @@
           return '<span class="chip chip-fb">💬 Feedback ready</span>';
         }
         if (p && p.status === 'waiting_review') {
-          return '<span class="chip chip-wait">⏳ Waiting for teacher</span>';
+          return '<span class="chip chip-done">Submitted ✓</span> <span class="chip chip-wait">⏳ Waiting for teacher</span>';
         }
         if (S.isTaskCompleted(task, p, stage.unlockThreshold || 0)) {
           const sc = task.points > 0 ? (' · ' + (p.bestScore || 0) + '/' + task.points) : '';
-          return '<span class="chip chip-done">✓ Done' + sc + '</span>';
+          return '<span class="chip chip-done">Submitted ✓' + sc + '</span>';
         }
         if (p && p.status === 'in_progress') {
           return '<span class="chip">✎ In progress</span>';
@@ -1035,7 +1107,7 @@
       }
 
       /* ====================================================================
-       * 7. GLOSSARY DRAWER & FLASHCARDS (RULE 4.7)
+       * 7. GLOSSARY DRAWER & FLASHCARDS
        * ==================================================================== */
       function openGlossary(mode) {
         document.getElementById('glossaryDrawer').classList.remove('hidden');
@@ -1127,47 +1199,117 @@
 
       function syncFlashcardsState() {
         enqueueSync({ recordType: 'flashcard', stageId: 'stage1', taskId: '__FLASHCARDS__', answer: state.flashcards });
-        // Update Task 1.1 card if currently visible
-        const t11 = document.getElementById('task-card-1.1');
-        if (t11) reRenderTaskById('1.1');
       }
 
       /* ====================================================================
-       * 8. MEDIA HELPERS (PICTURES, AUDIO BAR, VOICE RECORDER)
+       * 8. MEDIA HELPERS (PICTURES WITH SOURCE, AUDIO BAR, VOICE RECORDER)
        * ==================================================================== */
-      function renderPictureCard(picId) {
+      function renderPictureCard(picId, extraClass) {
         const pic = (state.content.media && state.content.media.images && state.content.media.images[picId]) ||
           { id: picId, label: picId, url: '', alt: 'Picture', caption: '', credit: '' };
-        const hasUrl = Boolean(pic.url && String(pic.url).trim());
-        return '<figure class="pic-card" style="margin:0;" data-lightbox-pic="' + esc(picId) + '">' +
+        const rawUrl = String(pic.url || '').trim();
+        const hasUrl = Boolean(rawUrl && rawUrl !== 'PUT PICTURE URL HERE');
+        const credit = String(pic.credit || '').trim();
+        let sourceHtml = '';
+        if (credit) {
+          sourceHtml = '<div class="pic-source">Source: ' + esc(credit) + '</div>';
+        } else if (IS_PREVIEW) {
+          sourceHtml = '<div class="pic-source">Source: (teacher to add)</div>';
+        }
+
+        return '<figure class="pic-card ' + (extraClass || '') + '" style="margin:0;" data-lightbox-pic="' + esc(picId) + '">' +
           (hasUrl
-            ? '<img src="' + esc(pic.url) + '" alt="' + esc(pic.alt) + '" width="600" height="400" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.classList.remove(\'hidden\');">' +
+            ? '<img src="' + esc(rawUrl) + '" alt="' + esc(pic.alt) + '" width="600" height="400" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.classList.remove(\'hidden\');">' +
               '<div class="pic-placeholder hidden"><strong>' + esc(pic.label) + '</strong><span>' + esc(pic.alt) + '</span></div>'
             : '<div class="pic-placeholder"><strong>' + esc(pic.label) + '</strong><span>' + esc(pic.alt) + '</span></div>') +
           '<figcaption class="pic-caption"><strong>' + esc(pic.label) + ':</strong> ' + esc(pic.caption || pic.alt) + '</figcaption>' +
+          sourceHtml +
         '</figure>';
       }
 
       function renderAudioBar(audioId, opts) {
         const o = opts || {};
         const aud = (state.content.media && state.content.media.audio && state.content.media.audio[audioId]) || {};
-        const playCount = state.audioPlays[o.limitKey || audioId] || 0;
+        const limitKey = o.limitKey || audioId;
+        const playCount = state.audioPlays[limitKey] || 0;
         const limit = Number(o.playLimit) || 0;
         const maxed = limit > 0 && playCount >= limit;
-        return '<div class="audio-bar" data-audio-wrap="' + esc(audioId) + '">' +
+        const noTts = Boolean(o.noTtsFallback);
+        const preload = o.autoPlay ? 'auto' : 'none';
+
+        return '<div class="audio-bar" data-audio-wrap="' + esc(audioId) + '" data-limit-key="' + esc(limitKey) + '">' +
           '<button type="button" class="btn btn-primary btn-sm" data-play-audio="' + esc(audioId) + '" ' +
-            'data-limit-key="' + esc(o.limitKey || audioId) + '" data-play-limit="' + limit + '" ' + (maxed ? 'disabled' : '') + '>' +
+            'data-limit-key="' + esc(limitKey) + '" data-play-limit="' + limit + '" data-no-tts="' + (noTts ? '1' : '0') + '" data-preload="' + preload + '" ' + (maxed ? 'disabled' : '') + '>' +
             '🔊 Listen</button>' +
           '<button type="button" class="btn btn-sm" data-stop-audio="1">⏹ Stop</button>' +
           '<select class="form-control" style="width:auto;min-height:36px;padding:4px 8px;" data-audio-rate="' + esc(audioId) + '" aria-label="Playback speed">' +
             '<option value="1">1× Normal</option><option value="0.8">0.8× Slower</option>' +
           '</select>' +
-          (limit > 0 ? '<span class="chip">Plays: ' + playCount + '/' + limit + '</span>' : '') +
-          '<span class="audio-status" style="font-size:0.85rem;color:var(--muted);" aria-live="polite"></span>' +
+          (limit > 0 ? '<span class="chip" id="plays-chip-' + esc(limitKey) + '">Plays: ' + playCount + '/' + limit + '</span>' : '') +
+          '<span class="audio-status" id="audio-status-' + esc(limitKey) + '" style="font-size:0.85rem;color:var(--muted);" aria-live="polite"></span>' +
         '</div>' +
         (o.showTranscriptAccordion && aud.transcript
           ? '<details class="accordion"><summary>Show transcript</summary><p style="margin:8px 0 0;">' + esc(aud.transcript) + '</p></details>'
           : '');
+      }
+
+      function updatePlayCounterUI(limitKey, limit) {
+        const count = state.audioPlays[limitKey] || 0;
+        const chip = document.getElementById('plays-chip-' + limitKey);
+        if (chip && limit > 0) chip.textContent = 'Plays: ' + count + '/' + limit;
+        const btn = document.querySelector('[data-play-audio][data-limit-key="' + limitKey + '"]');
+        if (btn && limit > 0 && count >= limit) btn.disabled = true;
+      }
+
+      function triggerTaskAutoplayIfNeeded(stage) {
+        if (!stage || !Array.isArray(stage.tasks)) return;
+        stage.tasks.forEach(function (task) {
+          if (task.type !== 'listening_gaps' || !task.config || !task.config.autoPlay) return;
+          if (state.autoPlayed[task.id]) return;
+          const prog = state.progress[task.id];
+          if (S.isTaskCompleted(task, prog, stage.unlockThreshold || 0)) return;
+          const limit = Number(task.config.playLimit) || 0;
+          const curPlays = state.audioPlays[task.id] || 0;
+          if (limit > 0 && curPlays >= limit) return;
+
+          state.autoPlayed[task.id] = true;
+          const aud = (state.content.media && state.content.media.audio && state.content.media.audio[task.config.audioId]) || {};
+          const statusEl = document.getElementById('audio-status-' + task.id);
+          let counted = false;
+
+          S.AudioManager.play({
+            url: aud.url || '',
+            text: aud.ttsText || aud.transcript || '',
+            rate: 1.0,
+            lang: aud.lang || 'en-GB',
+            preload: 'auto',
+            noTtsFallback: Boolean(task.config.noTtsFallback),
+            onStart: function () {
+              if (!counted) {
+                counted = true;
+                state.audioPlays[task.id] = (state.audioPlays[task.id] || 0) + 1;
+                saveLocalState();
+                updatePlayCounterUI(task.id, limit);
+              }
+              state.autoplayBlocked[task.id] = false;
+              const banner = document.getElementById('autoplay-banner-' + task.id);
+              if (banner) banner.classList.add('hidden');
+              if (statusEl) statusEl.textContent = 'Playing…';
+            },
+            onEnd: function () {
+              if (statusEl) statusEl.textContent = '';
+            },
+            onBlocked: function () {
+              state.autoplayBlocked[task.id] = true;
+              const banner = document.getElementById('autoplay-banner-' + task.id);
+              if (banner) banner.classList.remove('hidden');
+              if (statusEl) statusEl.textContent = '';
+            },
+            onError: function (msg) {
+              if (statusEl) statusEl.textContent = msg;
+            }
+          });
+        });
       }
 
       function renderRecorderControl(taskId, slotId, existingUrl) {
@@ -1251,8 +1393,8 @@
           if (statusEl) statusEl.textContent = 'Microphone permission denied or unavailable. You can type your answer instead.';
         }
       }
-      // === END CHUNK 1 ===
-     /* ====================================================================
+
+      /* ====================================================================
        * 9. STAGE RENDERING, SPLIT-SCREEN READING & TASK SHELL
        * ==================================================================== */
       function findTaskById(taskId) {
@@ -1260,13 +1402,36 @@
         for (let i = 0; i < stages.length; i++) {
           const tasks = stages[i].tasks || [];
           for (let j = 0; j < tasks.length; j++) {
-            if (tasks[j].id === taskId) return { stage: stages[i], stageIndex: i, task: tasks[j] };
+            if (tasks[j].id === taskId) return { stage: stages[i], stageIndex: i, task: tasks[j], taskIndex: j };
           }
         }
         return null;
       }
 
+      function renderRememberBox(stage) {
+        const r = stage.rememberBox || stage.stickyHelper;
+        if (!r) return '';
+        const title = r.title || r.boxTitle || 'Remember';
+        const lines = r.lines || r.boxLines || [];
+        return '<div class="remember-wrap">' +
+          '<button type="button" class="btn btn-soft btn-sm" id="btnToggleRemember">' +
+            (state.rememberVisible ? '📌 Hide Remember' : '📌 Show Remember') +
+          '</button>' +
+          '<div class="remember-box ' + (state.rememberVisible ? '' : 'hidden') + '" id="rememberBoxPanel">' +
+            '<h3>📌 ' + esc(title) + '</h3>' +
+            (r.introEn ? '<div class="remember-intro">' + S.renderRichText(r.introEn) +
+              (state.showVi && r.introVi ? '<div style="font-style:italic;color:#1e3a8a;margin-top:4px;">' + S.renderRichText(r.introVi) + '</div>' : '') +
+            '</div>' : '') +
+            '<ul class="remember-lines">' +
+              lines.map(function (ln) { return '<li>' + S.renderRichText(ln) + '</li>'; }).join('') +
+            '</ul>' +
+          '</div>' +
+        '</div>';
+      }
+
       function renderActiveStage() {
+        S.AudioManager.stop();
+        hideStageLockMessage();
         const stage = state.content.stages[state.activeStageIndex];
         if (!stage) return;
 
@@ -1277,7 +1442,6 @@
         if (stage.hasGlossaryButton) glossBtn.classList.remove('hidden');
         else glossBtn.classList.add('hidden');
 
-        // Manage Stage 6 group polling
         if (state.groupPollId) { clearInterval(state.groupPollId); state.groupPollId = null; }
         if (stage.id === 'stage6' && state.groupCode && !IS_PREVIEW) {
           refreshGroupState();
@@ -1289,69 +1453,62 @@
         const host = document.getElementById('stageHost');
         let html = '';
 
-        // Stage 4 Sticky Remember Helper
-        if (stage.stickyHelper) {
-          const h = stage.stickyHelper;
-          html += '<div class="sticky-helper">' +
-            '<div>' + esc(h.introEn) + '</div>' +
-            (state.showVi && h.introVi ? '<div style="font-style:italic;color:#1e3a8a;margin-top:4px;">' + esc(h.introVi) + '</div>' : '') +
-            '<details class="accordion" open style="margin-top:8px;background:#fff;">' +
-              '<summary>📌 ' + esc(h.boxTitle || 'Remember') + '</summary>' +
-              '<div style="margin-top:8px;font-size:0.93rem;">' +
-                (h.boxLines || []).map(function (ln) { return '<div style="margin-bottom:4px;">' + esc(ln) + '</div>'; }).join('') +
-              '</div>' +
-            '</details>' +
-          '</div>';
+        // Stage 4 Non-Sticky Remember Box (E1 & E2)
+        if (stage.rememberBox || stage.stickyHelper) {
+          html += renderRememberBox(stage);
         }
 
-        const tasksHtml = (stage.tasks || []).map(function (t) {
+        const tasksHtml = (stage.tasks || []).map(function (t, tIdx) {
           return '<article class="task-card" id="task-card-' + esc(t.id) + '" data-task-id="' + esc(t.id) + '">' +
-            renderTaskCardInner(t, stage) +
+            renderTaskCardInner(t, stage, tIdx) +
           '</article>';
         }).join('');
 
-        // Stage 3 Split-Screen Reading (Rule 4.10)
+        // Stage 3 Split-Screen Reading (TEXT ONLY — D0b)
         if (stage.splitReading && stage.readingRef) {
-          html += '<button type="button" class="btn btn-soft mobile-reading-toggle" id="btnToggleSplitReading">📖 Show / Hide Reading Text</button>' +
+          html += '<button type="button" class="btn btn-soft mobile-reading-toggle" id="btnToggleSplitReading">📖 Show / hide reading text</button>' +
             '<div class="split-layout">' +
-              '<aside class="card split-reading-pane" id="splitReadingPane">' + renderSplitReadingHtml(stage.readingRef) + '</aside>' +
+              '<aside class="card split-reading-pane mobile-collapsed" id="splitReadingPane">' + renderSplitReadingHtml(stage.readingRef) + '</aside>' +
               '<div>' + tasksHtml + '</div>' +
             '</div>';
         } else {
           html += tasksHtml;
         }
 
+        // Bottom "Next stage →" navigation bar (A1 & A2)
+        const hasNextStage = state.activeStageIndex < (state.content.stages.length - 1);
+        const hasPrevStage = state.activeStageIndex > 0;
+        const nextStage = hasNextStage ? state.content.stages[state.activeStageIndex + 1] : null;
+        html += '<div class="stage-footer-nav">' +
+          '<div>' + (hasPrevStage ? '<button type="button" class="btn btn-sm" data-goto-prev-stage="1">← Previous stage</button>' : '') + '</div>' +
+          '<div id="stageFooterMsg" style="font-size:0.9rem;color:var(--warn);font-weight:600;"></div>' +
+          '<div>' + (hasNextStage ? '<button type="button" class="btn btn-primary" data-goto-next-stage="1">Next stage: ' + esc(nextStage.title) + ' →</button>' : '<span class="chip chip-done">🎉 End of Unit</span>') + '</div>' +
+        '</div>';
+
         host.innerHTML = html;
 
-        // Draw canvas chart if Stage 6.1 is present
         if (stage.id === 'stage6') {
           drawSurveyChart();
         }
+        // Trigger autoplay for 4.1 (once per session)
+        triggerTaskAutoplayIfNeeded(stage);
       }
 
+      // Stage 3 Split Reading Pane: TEXT ONLY (no images, no bold/highlighted keywords)
       function renderSplitReadingHtml(ref) {
         const readStage = (state.content.stages || []).find(function (st) { return st.id === ref.stageId; });
         const readTask = readStage && (readStage.tasks || []).find(function (t) { return t.type === 'reading_study'; });
         if (!readTask || !readTask.config) return '<p>Reading text not found.</p>';
 
         const cfg = readTask.config;
-        const allParas = [];
-        (cfg.parts || []).forEach(function (p) { (p.paragraphs || []).forEach(function (t) { allParas.push(t); }); });
-        const highlighted = S.highlightFirstOccurrences(allParas, state.content.glossary, cfg.highlightEnabled !== false);
-        let cursor = 0;
-
         let out = '<h3 style="margin-top:0;">📖 Reading: Being a good citizen</h3>';
         (cfg.parts || []).forEach(function (p) {
           out += '<div class="reading-part"><h4>' + esc(p.title) + '</h4>';
           (p.paragraphs || []).forEach(function (rawPara) {
-            const hlHtml = highlighted[cursor++];
-            out += '<p class="reading-para" data-raw-para="' + esc(rawPara.toLowerCase()) + '">' + hlHtml + '</p>';
+            out += '<p class="reading-para" data-raw-para="' + esc(rawPara.toLowerCase()) + '">' + esc(rawPara) + '</p>';
           });
           if (p.callout) {
-            out += '<div class="callout-box"><strong>' + esc(p.callout.title) + '</strong> ' + esc(p.callout.text) + '</div>';
-          }
-          if (p.pictureId) {
-            out += '<div style="margin:10px 0;">' + renderPictureCard(p.pictureId) + '</div>';
+            out += '<div class="callout-box">' + esc(p.callout.title) + ' ' + esc(p.callout.text) + '</div>';
           }
           out += '</div>';
         });
@@ -1363,20 +1520,37 @@
         if (!found) return;
         const card = document.getElementById('task-card-' + taskId);
         if (!card) return;
-        card.innerHTML = renderTaskCardInner(found.task, found.stage);
+        card.innerHTML = renderTaskCardInner(found.task, found.stage, found.taskIndex);
         if (taskId === '6.1') drawSurveyChart();
         renderStageNav();
       }
 
-      function renderTaskCardInner(task, stage) {
+      function renderTaskNextButton(task, stage, taskIndex) {
+        const prog = state.progress[task.id];
+        if (!S.isTaskCompleted(task, prog, stage.unlockThreshold || 0)) return '';
+        const tasks = stage.tasks || [];
+        const hasNextTask = taskIndex < tasks.length - 1;
+        const hasNextStage = state.activeStageIndex < (state.content.stages.length - 1);
+        if (hasNextTask) {
+          const nt = tasks[taskIndex + 1];
+          return '<div class="task-next-row"><button type="button" class="btn btn-success" data-next-task="' + esc(nt.id) + '">Next → (' + esc(nt.displayNumber || nt.id) + ' ' + esc(nt.title) + ')</button></div>';
+        }
+        if (hasNextStage) {
+          return '<div class="task-next-row"><button type="button" class="btn btn-success" data-goto-next-stage="1">Next stage →</button></div>';
+        }
+        return '';
+      }
+
+      function renderTaskCardInner(task, stage, taskIndex) {
         const prog = state.progress[task.id] || {};
         const timerObj = state.taskTimers[task.id] || {};
         const showTimer = Boolean(timerObj.running);
         const remSec = timerObj.countdownSec !== undefined ? timerObj.countdownSec : (Number(task.suggestedMinutes || 5) * 60);
+        const dispNum = task.displayNumber || task.id;
 
         let html = '<div class="task-header">' +
           '<div>' +
-            '<h3 class="task-title">' + esc(task.id) + ' · ' + esc(task.title) + '</h3>' +
+            '<h3 class="task-title">' + esc(dispNum) + ' · ' + esc(task.title) + '</h3>' +
             '<p class="task-purpose">' + esc(task.purpose) + '</p>' +
           '</div>' +
           '<div class="task-meta">' +
@@ -1391,7 +1565,6 @@
           '</div>' +
         '</div>';
 
-        // Instructions box (EN + VI toggle)
         html += '<div class="instructions-box">' +
           '<strong>Instructions:</strong> ' + esc(task.instructionsEn) +
           (state.showVi && task.instructionsVi ? '<div class="vi-text">🇻🇳 ' + esc(task.instructionsVi) + '</div>' : '') +
@@ -1401,7 +1574,6 @@
           html += '<div style="margin-bottom:12px;"><a href="' + esc(task.instructionVideoUrl) + '" target="_blank" rel="noopener" class="btn btn-sm btn-soft">🎬 Watch instruction video</a></div>';
         }
 
-        // Teacher feedback inline banner if present
         const fbList = state.feedback.filter(function (f) { return f.taskId === task.id; });
         if (fbList.length) {
           const latest = fbList[fbList.length - 1];
@@ -1411,25 +1583,24 @@
           '</div>';
         }
 
-        // Timer gentle warning
         if (timerObj.expired) {
           html += '<div class="status-msg warn">⏱ Suggested time is up! Take your time to finish — nothing is auto-submitted.</div>';
         }
 
-        // Task body by type
         html += renderTaskBody(task, stage, prog);
+        html += renderTaskNextButton(task, stage, taskIndex);
         return html;
       }
 
       /* ====================================================================
-       * 10. ALL 18 TASK TYPE RENDERERS
+       * 10. TASK TYPE RENDERERS
        * ==================================================================== */
       function renderTaskBody(task, stage, prog) {
         const cfg = task.config || {};
         const ans = state.draftAnswers[task.id] || {};
         const grade = state.lastGradeDetails[task.id] || null;
         const attempts = Number(prog.attemptsCount) || 0;
-        const limit = Number(task.attemptLimit) || 0; // 0 = Unlimited
+        const limit = Number(task.attemptLimit) || 0;
         const revealAt = Number(task.revealAfterAttempt) || 2;
         const canReveal = (limit === 1 && attempts >= 1) || (attempts >= revealAt);
         const canRetry = (limit === 0) || (attempts < limit);
@@ -1442,75 +1613,41 @@
               '<button type="button" class="btn btn-primary" data-submit-task="' + esc(task.id) + '">' + esc(cfg.confirmLabel || 'Mark as read') + '</button></div>';
           }
 
+          /* B1: Simplified Warm-up 0.1 — side-by-side pictures + Source, tick-only 16 words */
           case 'warmup_tick': {
             const ticks = ans.ticks || {};
-            const showViVocab = Boolean(ans.showViVocab);
-            const checkedOnce = Boolean(ans.checkedOnce);
-            let h = '<div class="card" style="padding:14px;background:var(--surface-alt);">' +
-              '<strong>Step 1 – Look and listen</strong>' +
-              '<p style="margin:6px 0;">' + esc(cfg.step1En) + '</p>' +
-              (state.showVi && cfg.step1Vi ? '<p style="margin:0 0 8px;font-style:italic;color:var(--primary-dark);">' + esc(cfg.step1Vi) + '</p>' : '') +
-              '<div class="pic-grid">' + (cfg.pictureIds || []).map(renderPictureCard).join('') + '</div>' +
-              renderAudioBar(cfg.introAudioId, { showTranscriptAccordion: true }) +
+            const submitted = Boolean(ans.checkedOnce || prog.status === 'done');
+            const wordList = Array.isArray(cfg.words) && cfg.words.length
+              ? cfg.words
+              : (cfg.vocab || []).map(function (v) { return typeof v === 'string' ? v : v.word; });
+
+            let h = '<div class="pic-grid-2">' + (cfg.pictureIds || ['pic1', 'pic2']).map(function (pid) { return renderPictureCard(pid); }).join('') + '</div>';
+
+            h += '<div class="vocab-grid">' +
+              wordList.map(function (w) {
+                const raw = ticks[w];
+                const isChecked = raw === true || (raw && raw.checked);
+                return '<label class="vocab-item ' + (isChecked ? 'checked' : '') + '">' +
+                  '<input type="checkbox" style="min-height:22px;width:20px;height:20px;" data-wt-check="' + esc(w) + '" data-task-id="' + esc(task.id) + '" ' + (isChecked ? 'checked' : '') + '>' +
+                  '<strong>' + esc(w) + '</strong>' +
+                '</label>';
+              }).join('') +
             '</div>';
 
-            h += '<div class="card" style="padding:14px;background:var(--surface-alt);">' +
-              '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">' +
-                '<strong>Step 2 – Vocabulary preview</strong>' +
-                '<button type="button" class="btn btn-sm btn-soft" data-toggle-vocab-vi="' + esc(task.id) + '">' +
-                  (showViVocab ? '🇻🇳 Hide Vietnamese Meanings' : '🇻🇳 Show Vietnamese Meanings') +
-                '</button>' +
-              '</div>' +
-              '<p style="margin:6px 0;">' + esc(cfg.step2En) + '</p>' +
-              (state.showVi && cfg.step2Vi ? '<p style="margin:0 0 8px;font-style:italic;color:var(--primary-dark);">' + esc(cfg.step2Vi) + '</p>' : '') +
-              '<div class="vocab-grid">' +
-                (cfg.vocab || []).map(function (v) {
-                  return '<div class="vocab-item">' +
-                    '<div style="display:flex;justify-content:space-between;align-items:center;">' +
-                      '<strong>' + esc(v.word) + '</strong>' +
-                      '<button type="button" class="btn btn-sm btn-soft" style="min-height:34px;padding:4px 8px;" data-speak-word="' + esc(v.word) + '">🔊</button>' +
-                    '</div>' +
-                    (showViVocab ? '<div style="font-size:0.88rem;color:var(--primary-dark);">' + esc(v.vi) + '</div>' : '') +
-                  '</div>';
-                }).join('') +
-              '</div>' +
-            '</div>';
+            h += '<button type="button" class="btn btn-primary" data-submit-task="' + esc(task.id) + '">' + (submitted ? 'Update my ticks' : 'Submit') + '</button>';
 
-            h += '<div class="card" style="padding:14px;background:var(--surface-alt);">' +
-              '<strong>Step 3 – Tick</strong>' +
-              '<p style="margin:6px 0;">' + esc(cfg.step3En) + '</p>' +
-              (state.showVi && cfg.step3Vi ? '<p style="margin:0 0 8px;font-style:italic;color:var(--primary-dark);">' + esc(cfg.step3Vi) + '</p>' : '') +
-              '<div class="vocab-grid">' +
-                (cfg.vocab || []).map(function (v) {
-                  const t = ticks[v.word] || { checked: false, where: '' };
-                  return '<div class="vocab-item">' +
-                    '<label style="display:flex;align-items:center;gap:8px;cursor:pointer;">' +
-                      '<input type="checkbox" style="min-height:22px;width:20px;height:20px;" data-wt-check="' + esc(v.word) + '" data-task-id="' + esc(task.id) + '" ' + (t.checked ? 'checked' : '') + '>' +
-                      '<strong>' + esc(v.word) + '</strong>' +
-                    '</label>' +
-                    (t.checked ? (
-                      '<select class="form-control" style="min-height:36px;padding:4px 8px;" data-wt-where="' + esc(v.word) + '" data-task-id="' + esc(task.id) + '">' +
-                        '<option value="">Where?</option>' +
-                        '<option value="pic1"' + (t.where === 'pic1' ? ' selected' : '') + '>Picture 1</option>' +
-                        '<option value="pic2"' + (t.where === 'pic2' ? ' selected' : '') + '>Picture 2</option>' +
-                        '<option value="both"' + (t.where === 'both' ? ' selected' : '') + '>Both</option>' +
-                      '</select>'
-                    ) : '') +
-                  '</div>';
-                }).join('') +
-              '</div>' +
-              '<button type="button" class="btn btn-primary" data-submit-task="' + esc(task.id) + '">Check</button>' +
-              (checkedOnce ? (
-                '<div class="status-msg ok" style="margin-top:12px;">' +
-                  '<strong>Teacher\'s suggestions — Did you find these too?</strong><br>' +
-                  '• Picture 1: ' + esc((cfg.suggestions && cfg.suggestions.pic1 || []).join(', ')) + '<br>' +
-                  '• Picture 2: ' + esc((cfg.suggestions && cfg.suggestions.pic2 || []).join(', ')) +
-                '</div>'
-              ) : '') +
-            '</div>';
+            if (submitted && cfg.suggestions) {
+              h += '<div class="status-msg ok" style="margin-top:12px;">' +
+                '<strong>Submitted ✓ — Did you find these too?</strong><br>' +
+                (cfg.suggestions.pic1 && cfg.suggestions.pic1.length ? '• Picture 1: ' + esc(cfg.suggestions.pic1.join(', ')) + '<br>' : '') +
+                (cfg.suggestions.pic2 && cfg.suggestions.pic2.length ? '• Picture 2: ' + esc(cfg.suggestions.pic2.join(', ')) + '<br>' : '') +
+                (cfg.suggestions.both && cfg.suggestions.both.length ? '• Both pictures: ' + esc(cfg.suggestions.both.join(', ')) : '') +
+              '</div>';
+            }
             return h;
           }
 
+          /* B2, A3, A5: Writing + audio, no starter inside textarea, no word limit, auto sample answer */
           case 'writing_audio': {
             const texts = ans.texts || {};
             const audioUrls = ans.audioUrls || {};
@@ -1522,46 +1659,30 @@
             }
             (cfg.questions || []).forEach(function (q, idx) {
               const val = texts[q.id] || '';
-              const wc = S.countWords(val);
               h += '<div class="form-group" style="padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-alt);">' +
                 '<label for="wa-' + esc(task.id + '-' + q.id) + '">' + (idx + 1) + '. ' + esc(q.promptEn) + '</label>' +
                 (q.starter ? '<div style="font-size:0.88rem;color:var(--muted);margin-bottom:6px;">Starter: <em>' + esc(q.starter) + '</em></div>' : '') +
-                '<textarea id="wa-' + esc(task.id + '-' + q.id) + '" class="form-control" data-wa-text="' + esc(q.id) + '" data-task-id="' + esc(task.id) + '" placeholder="' + esc(q.starter || 'Write your answer...') + '">' + esc(val) + '</textarea>' +
-                '<div style="font-size:0.84rem;color:' + (wc >= (cfg.minWords || 4) ? 'var(--success)' : 'var(--muted)') + ';margin-top:4px;">Words: ' + wc + ' (min ' + (cfg.minWords || 4) + ')</div>' +
+                '<textarea id="wa-' + esc(task.id + '-' + q.id) + '" class="form-control" data-wa-text="' + esc(q.id) + '" data-task-id="' + esc(task.id) + '" placeholder="Write your answer here...">' + esc(val) + '</textarea>' +
                 (cfg.allowAudio ? renderRecorderControl(task.id, q.id, audioUrls[q.id] || '') : '') +
               '</div>';
             });
-            h += '<button type="button" class="btn btn-primary" data-submit-task="' + esc(task.id) + '">Submit to teacher</button>';
+            h += '<button type="button" class="btn btn-primary" data-submit-task="' + esc(task.id) + '">' + (submitted ? 'Update submission' : 'Submit to teacher') + '</button>';
             if (submitted && task.sampleAnswer && task.sampleAnswer.en) {
-              h += '<details class="accordion"><summary>Show a sample answer</summary><div style="margin-top:8px;white-space:pre-line;">' + esc(task.sampleAnswer.en) + '</div></details>';
+              h += '<div class="sample-answer-box"><strong>Sample answer:</strong><div style="margin-top:6px;white-space:pre-line;">' + esc(task.sampleAnswer.en) + '</div></div>';
             }
             return h;
           }
 
-          case 'video_flashcards': {
-            const watched = Boolean(ans.watchedVideo);
-            const flippedCount = Object.keys(state.flashcards).length;
-            const minF = cfg.minFlashcards || 5;
-            let h = '';
-            if (cfg.videoUrl) {
-              h += '<div style="margin-bottom:12px;"><a href="' + esc(cfg.videoUrl) + '" target="_blank" rel="noopener" class="btn btn-primary">▶ Open Teacher Video</a></div>';
-            } else {
-              h += '<div class="callout-box">🎬 ' + esc(cfg.placeholderNote || 'Teacher video will appear here once added in the admin panel.') + '</div>';
-            }
-            h += '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;">' +
-              '<button type="button" class="btn ' + (watched ? 'btn-success' : 'btn-soft') + '" data-mark-watched="' + esc(task.id) + '">' +
-                (watched ? '✓ I watched the video' : 'Mark: I watched the video') +
-              '</button>' +
-              '<button type="button" class="btn btn-primary" data-open-flashcards="1">🃏 Practise Flashcards (' + flippedCount + '/' + minF + ')</button>' +
-            '</div>';
-            return h;
-          }
-
+          /* C2, C3: Matching with optional flashcard button */
           case 'matching': {
             const pairs = ans.pairs || {};
             const selWord = state.selectedMatchWord[task.id] || '';
             const usedCodes = new Set(Object.values(pairs).filter(Boolean));
-            let h = '<div class="match-grid"><div><strong>Words</strong>';
+            let h = '';
+            if (cfg.showFlashcardButton) {
+              h += '<div style="margin-bottom:12px;"><button type="button" class="btn btn-soft btn-sm" data-open-flashcards="1">🃏 Practise with flashcards (optional)</button></div>';
+            }
+            h += '<div class="match-grid"><div><strong>Words</strong>';
             (cfg.words || []).forEach(function (w) {
               const code = pairs[w.id] || '';
               const itemRes = grade && grade.items && grade.items[w.id];
@@ -1587,6 +1708,7 @@
             return h;
           }
 
+          /* D0: Reading with justified text & pictures integrated into the reading flow */
           case 'reading_study': {
             const opened = ans.openedParts || {};
             const allParas = [];
@@ -1595,20 +1717,26 @@
             let cursor = 0;
 
             let h = '';
-            (cfg.parts || []).forEach(function (p) {
-              const isOpen = opened[p.id] !== false; // default open on first visit, mark opened
+            (cfg.parts || []).forEach(function (p, pIdx) {
               opened[p.id] = true;
-              h += '<div class="card" style="padding:16px;background:var(--surface-alt);">' +
-                '<h4 style="margin:0 0 8px;color:var(--primary-dark);">' + esc(p.title) + '</h4>' +
-                (p.audioId ? renderAudioBar(p.audioId, { showTranscriptAccordion: false }) : '') +
-                '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;align-items:start;margin-top:8px;">' +
-                  '<div>' +
-                    (p.paragraphs || []).map(function () { return '<p class="reading-para">' + hlParas[cursor++] + '</p>'; }).join('') +
-                    (p.callout ? '<div class="callout-box"><strong>' + esc(p.callout.title) + '</strong> ' + esc(p.callout.text) + '</div>' : '') +
-                  '</div>' +
-                  (p.pictureId ? '<div>' + renderPictureCard(p.pictureId) + '</div>' : '') +
-                '</div>' +
-              '</div>';
+              const paras = p.paragraphs || [];
+              h += '<div class="card reading-part" style="padding:18px;background:var(--surface-alt);">' +
+                '<h4>' + esc(p.title) + '</h4>' +
+                (p.audioId ? renderAudioBar(p.audioId, { showTranscriptAccordion: false }) : '');
+
+              paras.forEach(function (_, idx) {
+                const pHtml = hlParas[cursor++];
+                // Insert floated picture before the 2nd paragraph (or 1st if only 1 paragraph) so text wraps around it
+                if (p.pictureId && ((paras.length > 1 && idx === 1) || (paras.length === 1 && idx === 0))) {
+                  h += renderPictureCard(p.pictureId, 'reading-inline-fig' + (pIdx % 2 === 1 ? ' float-left' : ''));
+                }
+                h += '<p class="reading-para">' + pHtml + '</p>';
+              });
+
+              if (p.callout) {
+                h += '<div class="callout-box"><strong>' + esc(p.callout.title) + '</strong> ' + esc(p.callout.text) + '</div>';
+              }
+              h += '</div>';
             });
 
             if (cfg.checkpoint) {
@@ -1657,7 +1785,13 @@
             return h;
           }
 
-          case 'binary_classify': {
+          /* D2: Merged 3C (classify_and_explain) — no Part 1/2 labels, no "Where is it?", no word limit, auto sample answers */
+          case 'classify_and_explain': {
+            const choices = ans.choices || {};
+            const explanations = Array.isArray(ans.explanations) ? ans.explanations : ['', ''];
+            const submitted = Boolean(prog.status === 'waiting_review' || prog.status === 'feedback_ready' || prog.status === 'done');
+            const sec1Grade = grade || (ans.checkedSec1 ? S.TASK_REGISTRY.classify_and_explain.grade(task, ans) : null);
+
             let h = '';
             if (cfg.introEn) {
               h += '<p style="margin-top:0;">' + esc(cfg.introEn) +
@@ -1665,62 +1799,73 @@
             }
             h += '<table class="data-table"><thead><tr><th>Action</th><th style="width:140px;">' + esc(cfg.labels.A) + ' or ' + esc(cfg.labels.B) + '?</th></tr></thead><tbody>';
             (cfg.items || []).forEach(function (it, idx) {
-              const chosen = ans[it.id] || '';
-              const res = grade && grade.items && grade.items[it.id];
+              const chosen = choices[it.id] || '';
+              const res = sec1Grade && sec1Grade.items && sec1Grade.items[it.id];
               h += '<tr style="' + (res ? (res.correct ? 'background:#ecfdf5;' : 'background:#fef2f2;') : '') + '">' +
                 '<td><strong>' + (idx + 1) + '.</strong> ' + esc(it.text) +
-                  (res && !res.correct && it.sourceSentence ? ' <button type="button" class="btn btn-sm btn-soft" data-where-is="' + esc(it.sourceSentence) + '">Where is it?</button>' : '') +
+                  (res ? (' <span class="chip ' + (res.correct ? 'chip-done' : '') + '" style="' + (res.correct ? '' : 'background:var(--danger-soft);color:var(--danger);border-color:#fecaca;') + '">' +
+                    (res.correct ? '✓ Correct' : ('✕ Incorrect' + (canReveal ? (' (Answer: ' + esc(it.key) + ')') : ''))) + '</span>') : '') +
                 '</td>' +
                 '<td><div class="gb-btns">' +
-                  '<button type="button" class="btn gb-btn ' + (chosen === cfg.labels.A ? 'selected' : '') + '" data-gb-pick="' + esc(it.id) + '" data-gb-val="' + esc(cfg.labels.A) + '" data-task-id="' + esc(task.id) + '">' + esc(cfg.labels.A) + '</button>' +
-                  '<button type="button" class="btn gb-btn ' + (chosen === cfg.labels.B ? 'selected' : '') + '" data-gb-pick="' + esc(it.id) + '" data-gb-val="' + esc(cfg.labels.B) + '" data-task-id="' + esc(task.id) + '">' + esc(cfg.labels.B) + '</button>' +
+                  '<button type="button" class="btn gb-btn ' + (chosen === cfg.labels.A ? 'selected' : '') + '" data-ce-pick="' + esc(it.id) + '" data-ce-val="' + esc(cfg.labels.A) + '" data-task-id="' + esc(task.id) + '">' + esc(cfg.labels.A) + '</button>' +
+                  '<button type="button" class="btn gb-btn ' + (chosen === cfg.labels.B ? 'selected' : '') + '" data-ce-pick="' + esc(it.id) + '" data-ce-val="' + esc(cfg.labels.B) + '" data-task-id="' + esc(task.id) + '">' + esc(cfg.labels.B) + '</button>' +
                 '</div></td>' +
               '</tr>';
             });
             h += '</tbody></table>';
-            h += renderAutoFooter(task, grade, attempts, limit, canReveal, canRetry);
-            return h;
-          }
 
-          case 'select_and_explain': {
-            const entries = Array.isArray(ans.entries) ? ans.entries : [{ optionId: '', text: '' }, { optionId: '', text: '' }];
-            const submitted = Boolean(prog.status === 'waiting_review' || prog.status === 'feedback_ready' || prog.status === 'done');
-            let h = '<div class="callout-box" style="margin-top:0;"><strong>Example:</strong> ' + esc(cfg.exampleSentence) + '</div>';
-            for (let i = 0; i < (cfg.count || 2); i++) {
-              const e = entries[i] || { optionId: '', text: '' };
-              const wc = S.countWords(e.text);
-              const hasKw = !cfg.mustContain || String(e.text || '').toLowerCase().indexOf(cfg.mustContain.toLowerCase()) !== -1;
-              h += '<div class="form-group" style="padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-alt);">' +
-                '<label>Choice ' + (i + 1) + '</label>' +
-                '<select class="form-control" style="margin-bottom:8px;" data-se-opt="' + i + '" data-task-id="' + esc(task.id) + '">' +
-                  '<option value="">-- Choose an action --</option>' +
-                  (cfg.options || []).map(function (o) {
-                    return '<option value="' + esc(o.id) + '"' + (e.optionId === o.id ? ' selected' : '') + '>' + esc(o.id + '. ' + o.text) + '</option>';
-                  }).join('') +
-                '</select>' +
-                '<textarea class="form-control" data-se-txt="' + i + '" data-task-id="' + esc(task.id) + '" placeholder="' + esc(cfg.starter) + '">' + esc(e.text) + '</textarea>' +
-                '<div style="font-size:0.84rem;color:var(--muted);margin-top:4px;">Words: ' + wc + ' (min ' + (cfg.minWords || 6) + ')' +
-                  (!hasKw && wc > 0 ? ' · <span style="color:var(--warn);">Tip: include "' + esc(cfg.mustContain) + '"</span>' : '') +
-                '</div>' +
+            h += '<div style="margin:10px 0 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;">' +
+              '<button type="button" class="btn btn-soft btn-sm" data-ce-check-sec1="' + esc(task.id) + '">Check G / B answers</button>' +
+              (sec1Grade ? '<span class="chip chip-done">G / B Score: ' + sec1Grade.section1Score + ' / ' + sec1Grade.section1Max + '</span>' : '') +
+            '</div>';
+
+            // Section 2: Two free-text explanation boxes (no dropdown, no word limit, no "because" requirement)
+            h += '<div style="padding-top:14px;border-top:1px solid var(--border);">' +
+              '<p style="margin:0 0 8px;font-weight:700;">' + esc(cfg.explainPromptEn || 'Choose TWO actions and write one sentence for each to explain your choice.') + '</p>' +
+              (state.showVi && cfg.explainPromptVi ? '<p style="margin:0 0 10px;font-style:italic;color:var(--primary-dark);">🇻🇳 ' + esc(cfg.explainPromptVi) + '</p>' : '') +
+              (cfg.exampleSentence ? '<div class="callout-box" style="margin-top:0;"><strong>Example:</strong> ' + esc(cfg.exampleSentence) + '</div>' : '') +
+              (cfg.starter ? '<div style="font-size:0.9rem;color:var(--muted);margin-bottom:10px;">Starter: <em>' + esc(cfg.starter) + '</em></div>' : '');
+
+            const cnt = Number(cfg.count) || 2;
+            for (let i = 0; i < cnt; i++) {
+              h += '<div class="form-group">' +
+                '<label for="ce-exp-' + i + '">Sentence ' + (i + 1) + '</label>' +
+                '<textarea id="ce-exp-' + i + '" class="form-control" data-ce-exp="' + i + '" data-task-id="' + esc(task.id) + '" placeholder="Write your explanation here...">' + esc(explanations[i] || '') + '</textarea>' +
               '</div>';
             }
-            h += '<button type="button" class="btn btn-primary" data-submit-task="' + esc(task.id) + '">Submit to teacher</button>';
+
+            h += '<button type="button" class="btn btn-primary" data-submit-task="' + esc(task.id) + '">' + (submitted ? 'Update submission' : 'Submit to teacher') + '</button>';
+
             if (submitted && Array.isArray(cfg.sampleAnswers) && cfg.sampleAnswers.length) {
-              h += '<details class="accordion"><summary>Show a sample answer</summary><ul style="margin:8px 0 0;">' +
+              h += '<div class="sample-answer-box"><strong>Sample answers:</strong><ul style="margin:6px 0 0;padding-left:20px;">' +
                 cfg.sampleAnswers.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') +
-              '</ul></details>';
+              '</ul></div>';
             }
+            h += '</div>';
             return h;
           }
 
+          /* E3: Listening Gaps with Autoplay & Tap-to-Start Banner */
           case 'listening_gaps': {
             const gapsMap = {};
             (cfg.gaps || []).forEach(function (g) { gapsMap[g.id] = g; });
             const finished = S.isTaskCompleted(task, prog, stage.unlockThreshold || 0);
             const aud = (state.content.media && state.content.media.audio && state.content.media.audio[cfg.audioId]) || {};
-            let h = renderAudioBar(cfg.audioId, {
+            const isBlocked = Boolean(state.autoplayBlocked[task.id]);
+
+            let h = '';
+            if (cfg.autoPlay) {
+              h += '<button type="button" id="autoplay-banner-' + esc(task.id) + '" class="autoplay-banner ' + (isBlocked ? '' : 'hidden') + '" ' +
+                'data-play-audio="' + esc(cfg.audioId) + '" data-limit-key="' + esc(task.id) + '" data-play-limit="' + (cfg.playLimit !== undefined ? cfg.playLimit : 3) + '" ' +
+                'data-no-tts="' + (cfg.noTtsFallback ? '1' : '0') + '" data-preload="auto">' +
+                '🔊 Tap here to start the audio / Nhấn để bắt đầu nghe</button>';
+            }
+
+            h += renderAudioBar(cfg.audioId, {
               limitKey: task.id,
               playLimit: cfg.playLimit !== undefined ? cfg.playLimit : 3,
+              autoPlay: Boolean(cfg.autoPlay),
+              noTtsFallback: Boolean(cfg.noTtsFallback),
               showTranscriptAccordion: false
             });
             h += '<div class="card" style="padding:14px;background:var(--surface-alt);line-height:2.1;">' +
@@ -1734,7 +1879,6 @@
           }
 
           case 'mcq_instant': {
-            // Rule 4.4: instant feedback, changeable, no Submit button, no final score screen, no answer key
             const finalChoices = ans.finalChoices || {};
             const firstChoices = ans.firstChoices || {};
             const qs = cfg.questions || [];
@@ -1768,13 +1912,17 @@
             return h;
           }
 
+          /* F1: Wordbank + Verbs (no extra word prompt, chips fill word gaps only) */
           case 'wordbank_verbs': {
             const gapsMap = {};
             (cfg.gaps || []).forEach(function (g) { gapsMap[g.id] = g; });
-            const usedWords = new Set(Object.values(ans).map(function (v) { return S.normalizeAnswer(v); }));
+            const usedWords = new Set(
+              (cfg.gaps || []).filter(function (g) { return g.kind !== 'verb'; })
+                .map(function (g) { return S.normalizeAnswer(ans[g.id]); }).filter(Boolean)
+            );
             const selChip = state.selectedChip[task.id] || '';
 
-            let h = '<div><strong>Word box</strong> <span style="font-size:0.86rem;color:var(--muted);">(tap a word, then tap a box — or type directly)</span></div>' +
+            let h = '<div><strong>Word box</strong> <span style="font-size:0.86rem;color:var(--muted);">(tap a word, then tap a word gap — or type directly)</span></div>' +
               '<div class="word-bank">' +
                 (cfg.wordBank || []).map(function (w) {
                   const isUsed = usedWords.has(S.normalizeAnswer(w));
@@ -1789,36 +1937,23 @@
               }).join('') +
             '</ol>';
 
-            if (cfg.extraWordPrompt) {
-              h += '<div style="margin-top:10px;padding:10px;background:var(--surface-alt);border-radius:10px;">' +
-                renderTemplateWithGaps(cfg.extraWordPrompt, gapsMap, task.id, ans, grade, false) +
-              '</div>';
-            }
             h += renderAutoFooter(task, grade, attempts, limit, canReveal, canRetry);
             return h;
           }
 
+          /* F2: Interview a good citizen (no live session, no pair code, no self-check, no word limit) */
           case 'live_speaking': {
             const prep = ans.prep || {};
-            const sc = ans.selfCheck || {};
-            const conf = Number(ans.confidence) || 3;
             const audioUrls = ans.audioUrls || {};
-            let h = '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;">' +
-              '<input type="text" class="form-control" style="max-width:180px;" id="inpPairCode" value="' + esc(state.pairCode) + '" placeholder="Pair code (e.g. P01)">' +
-              '<button type="button" class="btn btn-soft btn-sm" data-join-pair="1">Join / Save Pair</button>' +
-            '</div>';
+            const submitted = Boolean(prog.status === 'waiting_review' || prog.status === 'feedback_ready' || prog.status === 'done');
 
-            h += '<div class="pic-grid">' +
-              '<div class="card" style="padding:14px;background:var(--primary-soft);"><strong>Role A · Reporter</strong><p style="margin:6px 0 0;font-size:0.92rem;">Ask the 4 full questions below clearly. Listen to your partner, then swap roles.</p></div>' +
-              '<div class="card" style="padding:14px;background:var(--accent-soft);"><strong>Role B · Student</strong><p style="margin:6px 0 0;font-size:0.92rem;">Answer each question using <em>should / should not</em> + base verb (max ' + esc(cfg.maxPrepWords || 12) + ' words).</p></div>' +
-            '</div>';
-
+            let h = '';
             (cfg.questions || []).forEach(function (q, idx) {
               const pVal = prep[q.id] || '';
-              h += '<div class="form-group" style="padding:10px;border:1px solid var(--border);border-radius:10px;background:var(--surface-alt);">' +
+              h += '<div class="form-group" style="padding:12px;border:1px solid var(--border);border-radius:10px;background:var(--surface-alt);">' +
                 '<div style="font-weight:700;">' + (idx + 1) + '. ' + esc(q.question) + '</div>' +
                 (q.modelAnswer ? '<div style="font-size:0.86rem;color:var(--accent);margin:3px 0;">Model: ' + esc(q.modelAnswer) + '</div>' : '') +
-                '<input type="text" class="form-control" style="margin-top:6px;" data-ls-prep="' + esc(q.id) + '" data-task-id="' + esc(task.id) + '" value="' + esc(pVal) + '" placeholder="Optional prep note (max 12 words)...">' +
+                '<textarea class="form-control" style="margin-top:6px;min-height:68px;" data-ls-prep="' + esc(q.id) + '" data-task-id="' + esc(task.id) + '" placeholder="Write your answer using should / should not...">' + esc(pVal) + '</textarea>' +
               '</div>';
             });
 
@@ -1826,21 +1961,7 @@
               h += renderRecorderControl(task.id, 'practice', audioUrls.practice || '');
             }
 
-            h += '<div class="card" style="padding:14px;margin-top:12px;background:var(--surface-alt);">' +
-              '<strong>After the live session — Self-check</strong>' +
-              (cfg.selfCheckItems || []).map(function (label, idx) {
-                const k = 'c' + idx;
-                return '<label style="display:flex;align-items:center;gap:8px;margin-top:6px;">' +
-                  '<input type="checkbox" style="min-height:20px;width:18px;height:18px;" data-ls-sc="' + k + '" data-task-id="' + esc(task.id) + '" ' + (sc[k] ? 'checked' : '') + '>' +
-                  '<span>' + esc(label) + '</span>' +
-                '</label>';
-              }).join('') +
-              '<div style="margin-top:10px;"><label><strong>Confidence (1–5):</strong> <span id="confVal">' + conf + '</span>/5</label>' +
-                '<input type="range" min="1" max="5" value="' + conf + '" data-ls-conf="' + esc(task.id) + '" style="width:100%;max-width:260px;display:block;">' +
-              '</div>' +
-            '</div>';
-
-            h += '<button type="button" class="btn btn-primary" data-submit-task="' + esc(task.id) + '">Save Self-Check</button>';
+            h += '<div style="margin-top:12px;"><button type="button" class="btn btn-primary" data-submit-task="' + esc(task.id) + '">' + (submitted ? 'Update submission' : 'Submit to teacher') + '</button></div>';
             return h;
           }
 
@@ -1865,9 +1986,10 @@
           const res = grade && grade.items && grade.items[gid];
           let cls = 'gap-input';
           if (res) cls += res.correct ? ' correct' : (res.almost ? ' almost' : ' wrong');
+          const gapKind = spec.kind || 'word';
           return '<span style="display:inline-block;vertical-align:top;">' +
-            '<input type="text" class="' + cls + '" data-gap-id="' + esc(gid) + '" data-task-id="' + esc(taskId) + '" value="' + esc(val) + '" ' +
-              'aria-label="Gap ' + esc(gid) + '" placeholder="Type here...">' +
+            '<input type="text" class="' + cls + '" data-gap-id="' + esc(gid) + '" data-gap-kind="' + esc(gapKind) + '" data-task-id="' + esc(taskId) + '" value="' + esc(val) + '" ' +
+              'aria-label="Gap ' + esc(gid) + '" placeholder="' + (gapKind === 'verb' ? 'Verb form...' : 'Type here...') + '">' +
             (res && !res.correct ? '<span class="gap-msg ' + (res.almost ? 'warn' : 'err') + '">' + esc(res.message) +
               (showWhereBtn && spec.sourceSentence ? ' <button type="button" class="btn btn-sm btn-soft" style="min-height:28px;padding:2px 8px;" data-where-is="' + esc(spec.sourceSentence) + '">Where is it?</button>' : '') +
             '</span>' : '') +
@@ -1908,7 +2030,7 @@
       }
 
       /* ====================================================================
-       * 11. STAGE 6 PROJECT RENDERERS (6.1, 6.2, 6.3, 6.4)
+       * 11. STAGE 6 PROJECT RENDERERS (WITH A4 REPRESENTATIVE NOTE)
        * ==================================================================== */
       function isSubmissionRequired() {
         const s = state.content.meta && state.content.meta.settings;
@@ -2004,7 +2126,6 @@
         ctx.font = 'bold 16px system-ui, sans-serif';
         ctx.fillText('Class Survey Results', 20, 28);
 
-        // Legend
         const colors = { a: '#15803d', s: '#d97706', n: '#dc2626' };
         const labels = { a: 'Always', s: 'Sometimes', n: 'Never' };
         let lx = 500;
@@ -2071,6 +2192,7 @@
         const deadline = (state.content.meta.deadlines && state.content.meta.deadlines.project) || '30/12/2026';
         const checklist = getGroupFieldVal('poster_checklist', []);
         const grp = state.groupState && state.groupState.group;
+        const repNote = '<div class="group-rep-note">Only ONE representative of each group submits. / Chỉ ĐẠI DIỆN MỘT THÀNH VIÊN của nhóm nộp bài.</div>';
 
         let h = '<div class="pic-grid">' +
           '<div class="card" style="padding:14px;background:var(--surface-alt);"><strong>Your poster must have:</strong><ul>' +
@@ -2100,10 +2222,12 @@
           h += '<div class="card" style="padding:14px;border-color:var(--primary);">' +
             '<strong>Submit your group poster or leaflet</strong> · Deadline: <span class="chip">' + esc(deadline) + '</span>' +
             (grp && grp.status === 'submitted' ? '<div class="status-msg ok">Submitted ✓ <a href="' + esc(grp.submissionUrl) + '" target="_blank" rel="noopener">View submission</a></div>' : '') +
+            repNote +
             '<div class="form-group" style="margin-top:10px;">' +
               '<label for="inpPosterLink">Paste Canva / Google Drive link</label>' +
               '<input id="inpPosterLink" class="form-control" type="url" value="' + esc(grp ? grp.submissionUrl : '') + '" placeholder="https://...">' +
             '</div>' +
+            repNote +
             '<div class="form-group">' +
               '<label for="inpPosterFile">Or upload image/PDF (max ' + esc(cfg.maxFileMB || 10) + ' MB)</label>' +
               '<input id="inpPosterFile" class="form-control" type="file" accept=".png,.jpg,.jpeg,.webp,.pdf">' +
@@ -2176,17 +2300,16 @@
       function submitTask(taskId) {
         const found = findTaskById(taskId);
         if (!found) return;
-        const { task, stage, stageIndex } = found;
+        const { task, stage } = found;
         const reg = S.TASK_REGISTRY[task.type];
         const ans = state.draftAnswers[taskId] || {};
         const prevProg = state.progress[taskId] || { attemptsCount: 0, bestScore: 0 };
-        const wasStageDone = isStageAllDone(stage);
+        const wasStageDone = S.getMissingStageTasks(stage, state.progress).length === 0;
 
-        // Special pre-checks
         if (task.type === 'warmup_tick') {
           const res = reg.grade(task, ans);
           if (!res.completed) {
-            alert('Please tick at least ' + (task.config.minTicks || 3) + ' words and choose Picture 1, Picture 2, or Both for each.');
+            alert('Please tick at least ' + (task.config.minTicks || 3) + ' words.');
             return;
           }
           ans.checkedOnce = true;
@@ -2194,21 +2317,30 @@
         } else if (task.type === 'writing_audio') {
           const res = reg.grade(task, ans);
           if (!res.completed) {
-            alert('Please write at least ' + (task.config.minWords || 4) + ' words (or record your voice) for each question.');
+            alert('Please write an answer (or record your voice) for each question.');
             return;
           }
-        } else if (task.type === 'select_and_explain') {
+        } else if (task.type === 'classify_and_explain') {
           const res = reg.grade(task, ans);
-          if (!res.completed) {
-            alert('Please choose TWO different actions and write at least ' + (task.config.minWords || 6) + ' words for each.');
+          if (!res.allClassified) {
+            alert('Please choose G or B for all 8 actions first.');
             return;
           }
+          if (!res.textsOk) {
+            alert('Please write two sentences explaining your two chosen actions.');
+            return;
+          }
+          ans.checkedSec1 = true;
+          state.draftAnswers[taskId] = ans;
         } else if (task.type === 'reading_study') {
           ans.finishedReading = true;
           if (!ans.checkpointOpened) {
             alert('Please open the "Understanding checkpoint" model answer at the end of Part B first.');
             return;
           }
+          state.draftAnswers[taskId] = ans;
+        } else if (task.type === 'live_speaking') {
+          ans.submitted = true;
           state.draftAnswers[taskId] = ans;
         }
 
@@ -2217,7 +2349,7 @@
 
         const nextAttempt = (Number(prevProg.attemptsCount) || 0) + 1;
         const maxScore = task.points > 0 ? task.points : (gradeRes.maxScore || 0);
-        const score = task.gradingMode === 'AUTO' ? (gradeRes.score || 0) : 0;
+        const score = (task.gradingMode === 'AUTO' || task.type === 'classify_and_explain') ? (gradeRes.score || 0) : 0;
 
         let newStatus = 'done';
         if (task.gradingMode === 'REVIEW') {
@@ -2262,16 +2394,9 @@
         });
 
         reRenderTaskById(taskId);
-        if (!wasStageDone && isStageAllDone(stage)) {
+        if (!wasStageDone && S.getMissingStageTasks(stage, state.progress).length === 0) {
           showCelebration('Stage ' + stage.order + ' · ' + stage.title);
         }
-      }
-
-      function isStageAllDone(stage) {
-        const req = (stage.tasks || []).filter(function (t) { return t.required !== false; });
-        return req.length > 0 && req.every(function (t) {
-          return S.isTaskCompleted(t, state.progress[t.id], stage.unlockThreshold || 0);
-        });
       }
 
       /* ====================================================================
@@ -2313,14 +2438,58 @@
        * 14. GLOBAL EVENT DELEGATION
        * ==================================================================== */
       document.addEventListener('click', async function (ev) {
-        const el = ev.target.closest('[data-stage-idx],[data-submit-task],[data-finish-auto],[data-play-audio],[data-stop-audio],[data-speak-word],[data-glossary-id],[data-lightbox-pic],[data-where-is],[data-toggle-vocab-vi],[data-mark-watched],[data-open-flashcards],[data-match-word],[data-match-meaning],[data-match-clear],[data-gb-pick],[data-mcq-pick],[data-wb-chip],[data-rec-toggle],[data-join-pair],[data-join-group],[data-insert-suggested],[data-sv-delta],[data-save-survey],[data-download-chart],[data-add-idea],[data-del-idea],[data-submit-poster],[data-load-class-groups],[data-send-peer],[data-fc-rate],#btnToggleSplitReading');
+        const el = ev.target.closest('[data-stage-idx],[data-next-task],[data-goto-next-stage],[data-goto-prev-stage],[data-submit-task],[data-finish-auto],[data-play-audio],[data-stop-audio],[data-speak-word],[data-glossary-id],[data-lightbox-pic],[data-where-is],[data-open-flashcards],[data-match-word],[data-match-meaning],[data-match-clear],[data-ce-pick],[data-ce-check-sec1],[data-mcq-pick],[data-wb-chip],[data-rec-toggle],[data-join-group],[data-insert-suggested],[data-sv-delta],[data-save-survey],[data-download-chart],[data-add-idea],[data-del-idea],[data-submit-poster],[data-load-class-groups],[data-send-peer],[data-fc-rate],#btnToggleSplitReading,#btnToggleRemember');
         if (!el) return;
 
-        // Stage navigation
+        // Stage tab navigation (with friendly missing-task message if locked)
         if (el.hasAttribute('data-stage-idx')) {
           const idx = Number(el.getAttribute('data-stage-idx'));
           if (IS_PREVIEW || S.isStageUnlocked(state.content, idx, state.progress, state.stageOverrides)) {
             state.activeStageIndex = idx;
+            saveLocalState();
+            renderStageNav();
+            renderActiveStage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            const prevSt = state.content.stages[idx - 1];
+            const missing = S.getMissingStageTasks(prevSt, state.progress);
+            showStageLockMessage(missing, prevSt.order);
+          }
+          return;
+        }
+
+        // Next Task smooth scroll (A1)
+        if (el.hasAttribute('data-next-task')) {
+          const targetId = el.getAttribute('data-next-task');
+          const card = document.getElementById('task-card-' + targetId);
+          if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+
+        // Bottom "Next stage →" button (A1 & A2)
+        if (el.hasAttribute('data-goto-next-stage')) {
+          const curStage = state.content.stages[state.activeStageIndex];
+          const nextIdx = state.activeStageIndex + 1;
+          if (nextIdx >= state.content.stages.length) return;
+          if (IS_PREVIEW || S.isStageUnlocked(state.content, nextIdx, state.progress, state.stageOverrides)) {
+            state.activeStageIndex = nextIdx;
+            saveLocalState();
+            renderStageNav();
+            renderActiveStage();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } else {
+            const missing = S.getMissingStageTasks(curStage, state.progress);
+            const names = missing.map(function (t) { return (t.displayNumber || t.id) + ' ' + t.title; }).join(', ');
+            const msgEl = document.getElementById('stageFooterMsg');
+            if (msgEl) msgEl.textContent = 'Finish required task(s) first: ' + names;
+            showStageLockMessage(missing, curStage.order);
+          }
+          return;
+        }
+
+        if (el.hasAttribute('data-goto-prev-stage')) {
+          if (state.activeStageIndex > 0) {
+            state.activeStageIndex--;
             saveLocalState();
             renderStageNav();
             renderActiveStage();
@@ -2331,37 +2500,56 @@
 
         if (el.id === 'btnToggleSplitReading') {
           const p = document.getElementById('splitReadingPane');
-          if (p) p.classList.toggle('hidden');
+          if (p) p.classList.toggle('mobile-collapsed');
           return;
         }
 
-        // Audio playback (Rule 4.6)
+        if (el.id === 'btnToggleRemember') {
+          state.rememberVisible = !state.rememberVisible;
+          const panel = document.getElementById('rememberBoxPanel');
+          if (panel) panel.classList.toggle('hidden', !state.rememberVisible);
+          el.textContent = state.rememberVisible ? '📌 Hide Remember' : '📌 Show Remember';
+          return;
+        }
+
+        // Audio playback (manual tap or autoplay-blocked banner tap)
         if (el.hasAttribute('data-play-audio')) {
           const audId = el.getAttribute('data-play-audio');
           const limitKey = el.getAttribute('data-limit-key') || audId;
           const playLimit = Number(el.getAttribute('data-play-limit')) || 0;
+          const noTts = el.getAttribute('data-no-tts') === '1';
+          const preload = el.getAttribute('data-preload') || 'none';
           const cur = state.audioPlays[limitKey] || 0;
           if (playLimit > 0 && cur >= playLimit) return;
 
           const aud = (state.content.media && state.content.media.audio && state.content.media.audio[audId]) || {};
-          const wrap = el.closest('[data-audio-wrap]');
-          const rateSel = wrap ? wrap.querySelector('[data-audio-rate]') : null;
-          const statusEl = wrap ? wrap.querySelector('.audio-status') : null;
+          const rateSel = document.querySelector('[data-audio-rate="' + audId + '"]');
+          const statusEl = document.getElementById('audio-status-' + limitKey);
           const rate = rateSel ? Number(rateSel.value) : 1.0;
-
-          state.audioPlays[limitKey] = cur + 1;
-          saveLocalState();
-          if (statusEl) statusEl.textContent = 'Playing…';
+          let counted = false;
 
           await S.AudioManager.play({
             url: aud.url || '',
             text: aud.ttsText || aud.transcript || '',
             rate: rate,
             lang: aud.lang || 'en-GB',
+            preload: preload,
+            noTtsFallback: noTts,
+            onStart: function () {
+              if (!counted) {
+                counted = true;
+                state.audioPlays[limitKey] = (state.audioPlays[limitKey] || 0) + 1;
+                saveLocalState();
+                updatePlayCounterUI(limitKey, playLimit);
+              }
+              state.autoplayBlocked[limitKey] = false;
+              const banner = document.getElementById('autoplay-banner-' + limitKey);
+              if (banner) banner.classList.add('hidden');
+              if (statusEl) statusEl.textContent = 'Playing…';
+            },
             onEnd: function () { if (statusEl) statusEl.textContent = ''; },
             onError: function (msg) { if (statusEl) statusEl.textContent = msg; }
           });
-          if (playLimit > 0) reRenderTaskById(limitKey);
           return;
         }
 
@@ -2378,7 +2566,6 @@
           return;
         }
 
-        // Highlighted reading word peek
         if (el.hasAttribute('data-glossary-id')) {
           const gid = el.getAttribute('data-glossary-id');
           const g = (state.content.glossary || []).find(function (x) { return x.id === gid; });
@@ -2395,26 +2582,24 @@
           return;
         }
 
-        // Lightbox
         if (el.hasAttribute('data-lightbox-pic')) {
           const pid = el.getAttribute('data-lightbox-pic');
           const pic = state.content.media && state.content.media.images && state.content.media.images[pid];
-          if (pic && pic.url) {
+          if (pic && pic.url && pic.url !== 'PUT PICTURE URL HERE') {
             document.getElementById('lbCaption').textContent = pic.label + ': ' + (pic.caption || pic.alt);
             document.getElementById('lbImg').src = pic.url;
             document.getElementById('lbImg').alt = pic.alt;
-            document.getElementById('lbCredit').textContent = pic.credit || '';
+            document.getElementById('lbCredit').textContent = pic.credit ? ('Source: ' + pic.credit) : '';
             document.getElementById('lightboxModal').classList.remove('hidden');
           }
           return;
         }
 
-        // "Where is it?" sentence locator in split-screen reading
         if (el.hasAttribute('data-where-is')) {
           const needle = el.getAttribute('data-where-is').toLowerCase();
           const pane = document.getElementById('splitReadingPane');
           if (pane) {
-            pane.classList.remove('hidden');
+            pane.classList.remove('mobile-collapsed');
             const paras = pane.querySelectorAll('.reading-para');
             paras.forEach(function (p) {
               p.classList.remove('hl-sentence-flash');
@@ -2427,40 +2612,19 @@
           return;
         }
 
-        // Flashcard rating
         if (el.hasAttribute('data-fc-rate')) {
-          const id = el.getAttribute('data-fc-id');
-          const rate = el.getAttribute('data-fc-rate');
-          state.flashcards[id] = rate;
+          state.flashcards[el.getAttribute('data-fc-id')] = el.getAttribute('data-fc-rate');
           syncFlashcardsState();
           renderFlashcard();
           return;
         }
 
-        // Task 0.1 toggle Vietnamese meanings
-        if (el.hasAttribute('data-toggle-vocab-vi')) {
-          const tid = el.getAttribute('data-toggle-vocab-vi');
-          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = {};
-          state.draftAnswers[tid].showViVocab = !state.draftAnswers[tid].showViVocab;
-          reRenderTaskById(tid);
-          return;
-        }
-
-        // Task 1.1 video watched / flashcards
-        if (el.hasAttribute('data-mark-watched')) {
-          const tid = el.getAttribute('data-mark-watched');
-          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = {};
-          state.draftAnswers[tid].watchedVideo = true;
-          state.draftAnswers[tid].flippedCount = Object.keys(state.flashcards).length;
-          submitTask(tid);
-          return;
-        }
         if (el.hasAttribute('data-open-flashcards')) {
           openGlossary('cards');
           return;
         }
 
-        // Task 1.2 Matching
+        // Matching
         if (el.hasAttribute('data-match-clear')) {
           const tid = el.getAttribute('data-task-id');
           const wid = el.getAttribute('data-match-clear');
@@ -2484,7 +2648,6 @@
           const code = el.getAttribute('data-match-meaning');
           if (!state.draftAnswers[tid]) state.draftAnswers[tid] = { pairs: {} };
           if (!state.draftAnswers[tid].pairs) state.draftAnswers[tid].pairs = {};
-          // Ensure each meaning used once
           Object.keys(state.draftAnswers[tid].pairs).forEach(function (k) {
             if (state.draftAnswers[tid].pairs[k] === code) delete state.draftAnswers[tid].pairs[k];
           });
@@ -2495,19 +2658,43 @@
           return;
         }
 
-        // Task 3C_1 G/B toggle
-        if (el.hasAttribute('data-gb-pick')) {
+        // Merged 3C G/B pick & Section 1 check
+        if (el.hasAttribute('data-ce-pick')) {
           const tid = el.getAttribute('data-task-id');
-          const iid = el.getAttribute('data-gb-pick');
-          const val = el.getAttribute('data-gb-val');
-          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = {};
-          state.draftAnswers[tid][iid] = val;
+          const iid = el.getAttribute('data-ce-pick');
+          const val = el.getAttribute('data-ce-val');
+          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = { choices: {}, explanations: ['', ''] };
+          if (!state.draftAnswers[tid].choices) state.draftAnswers[tid].choices = {};
+          state.draftAnswers[tid].choices[iid] = val;
+          saveLocalState();
+          reRenderTaskById(tid);
+          return;
+        }
+        if (el.hasAttribute('data-ce-check-sec1')) {
+          const tid = el.getAttribute('data-ce-check-sec1');
+          const found = findTaskById(tid);
+          if (!found) return;
+          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = { choices: {}, explanations: ['', ''] };
+          state.draftAnswers[tid].checkedSec1 = true;
+          const prev = state.progress[tid] || { attemptsCount: 0, bestScore: 0 };
+          const g = S.TASK_REGISTRY.classify_and_explain.grade(found.task, state.draftAnswers[tid]);
+          state.lastGradeDetails[tid] = g;
+          if (!state.progress[tid]) {
+            state.progress[tid] = {
+              stageId: found.stage.id, taskId: tid, status: 'in_progress',
+              bestScore: g.section1Score, maxScore: found.task.points || 10,
+              attemptsCount: 1, lastAnswer: S.deepClone(state.draftAnswers[tid]), updatedAt: new Date().toISOString()
+            };
+          } else {
+            state.progress[tid].attemptsCount = (Number(prev.attemptsCount) || 0) + 1;
+            state.progress[tid].bestScore = Math.max(Number(prev.bestScore) || 0, g.section1Score);
+          }
           saveLocalState();
           reRenderTaskById(tid);
           return;
         }
 
-        // Task 4.2 Instant-check MCQ (Rule 4.4)
+        // Task 4.2 Instant-check MCQ
         if (el.hasAttribute('data-mcq-pick')) {
           const tid = el.getAttribute('data-task-id');
           const qid = el.getAttribute('data-mcq-pick');
@@ -2519,6 +2706,7 @@
           a.finalChoices[qid] = opt;
 
           const found = findTaskById(tid);
+          const wasStageDone = S.getMissingStageTasks(found.stage, state.progress).length === 0;
           const grade = S.TASK_REGISTRY.mcq_instant.grade(found.task, a);
           const status = grade.completed ? 'done' : 'in_progress';
           state.progress[tid] = {
@@ -2535,6 +2723,9 @@
             meta: { firstTryCount: grade.firstTryCount, changes: a.changes, details: grade }
           });
           reRenderTaskById(tid);
+          if (!wasStageDone && S.getMissingStageTasks(found.stage, state.progress).length === 0) {
+            showCelebration('Stage ' + found.stage.order + ' · ' + found.stage.title);
+          }
           return;
         }
 
@@ -2547,24 +2738,8 @@
           return;
         }
 
-        // Voice recorder
         if (el.hasAttribute('data-rec-toggle')) {
           toggleRecording(el, el.getAttribute('data-task-id'), el.getAttribute('data-slot-id'));
-          return;
-        }
-
-        // Task 5B Join Pair
-        if (el.hasAttribute('data-join-pair')) {
-          const code = S.normalizeUnicode(document.getElementById('inpPairCode').value).toUpperCase();
-          if (!code) { alert('Enter a pair code (e.g. P01).'); return; }
-          state.pairCode = code;
-          saveLocalState();
-          if (!IS_PREVIEW && state.student) {
-            try {
-              await S.API.post('managePair', { op: 'join', pairCode: code, className: state.student.className }, { studentKey: state.student.studentKey });
-              alert('Joined Pair ' + code + ' ✓');
-            } catch (e) { alert(e.message); }
-          }
           return;
         }
 
@@ -2732,7 +2907,6 @@
           return;
         }
 
-        // Submit / Finish buttons
         if (el.hasAttribute('data-submit-task')) {
           submitTask(el.getAttribute('data-submit-task'));
           return;
@@ -2772,22 +2946,16 @@
           if (!state.draftAnswers[tid].texts) state.draftAnswers[tid].texts = {};
           state.draftAnswers[tid].texts[t.getAttribute('data-wa-text')] = t.value;
           saveLocalState();
-        } else if (t.hasAttribute('data-se-txt')) {
-          const idx = Number(t.getAttribute('data-se-txt'));
-          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = { entries: [{ optionId: '', text: '' }, { optionId: '', text: '' }] };
-          state.draftAnswers[tid].entries[idx].text = t.value;
+        } else if (t.hasAttribute('data-ce-exp')) {
+          const idx = Number(t.getAttribute('data-ce-exp'));
+          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = { choices: {}, explanations: ['', ''] };
+          if (!Array.isArray(state.draftAnswers[tid].explanations)) state.draftAnswers[tid].explanations = ['', ''];
+          state.draftAnswers[tid].explanations[idx] = t.value;
           saveLocalState();
         } else if (t.hasAttribute('data-ls-prep')) {
           if (!state.draftAnswers[tid]) state.draftAnswers[tid] = { prep: {} };
           if (!state.draftAnswers[tid].prep) state.draftAnswers[tid].prep = {};
           state.draftAnswers[tid].prep[t.getAttribute('data-ls-prep')] = t.value;
-          saveLocalState();
-        } else if (t.hasAttribute('data-ls-conf')) {
-          const cTid = t.getAttribute('data-ls-conf');
-          if (!state.draftAnswers[cTid]) state.draftAnswers[cTid] = {};
-          state.draftAnswers[cTid].confidence = Number(t.value);
-          const sp = document.getElementById('confVal');
-          if (sp) sp.textContent = t.value;
           saveLocalState();
         } else if (t.hasAttribute('data-sv-q')) {
           const idx = Number(t.getAttribute('data-sv-q'));
@@ -2797,10 +2965,10 @@
         }
       });
 
-      // Tap a gap input while a word-bank chip is selected (Task 5A)
+      // Tap a WORD gap while a word-bank chip is selected (Task 5A — never fills verb gaps)
       document.addEventListener('focusin', function (ev) {
         const t = ev.target;
-        if (t.hasAttribute('data-gap-id')) {
+        if (t.hasAttribute('data-gap-id') && t.getAttribute('data-gap-kind') !== 'verb') {
           const tid = t.getAttribute('data-task-id');
           if (state.selectedChip[tid]) {
             const gid = t.getAttribute('data-gap-id');
@@ -2820,25 +2988,9 @@
           const w = t.getAttribute('data-wt-check');
           if (!state.draftAnswers[tid]) state.draftAnswers[tid] = { ticks: {} };
           if (!state.draftAnswers[tid].ticks) state.draftAnswers[tid].ticks = {};
-          state.draftAnswers[tid].ticks[w] = { checked: t.checked, where: (state.draftAnswers[tid].ticks[w] && state.draftAnswers[tid].ticks[w].where) || '' };
+          state.draftAnswers[tid].ticks[w] = t.checked;
           saveLocalState();
           reRenderTaskById(tid);
-        } else if (t.hasAttribute('data-wt-where')) {
-          const w = t.getAttribute('data-wt-where');
-          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = { ticks: {} };
-          state.draftAnswers[tid].ticks[w] = { checked: true, where: t.value };
-          saveLocalState();
-        } else if (t.hasAttribute('data-se-opt')) {
-          const idx = Number(t.getAttribute('data-se-opt'));
-          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = { entries: [{ optionId: '', text: '' }, { optionId: '', text: '' }] };
-          state.draftAnswers[tid].entries[idx].optionId = t.value;
-          saveLocalState();
-        } else if (t.hasAttribute('data-ls-sc')) {
-          const k = t.getAttribute('data-ls-sc');
-          if (!state.draftAnswers[tid]) state.draftAnswers[tid] = { selfCheck: {} };
-          if (!state.draftAnswers[tid].selfCheck) state.draftAnswers[tid].selfCheck = {};
-          state.draftAnswers[tid].selfCheck[k] = t.checked;
-          saveLocalState();
         } else if (t.hasAttribute('data-p63-chk')) {
           const idx = Number(t.getAttribute('data-p63-chk'));
           const cur = S.deepClone(getGroupFieldVal('poster_checklist', []));
@@ -2873,7 +3025,6 @@
         }
       });
 
-      // Reading checkpoint toggle listener
       document.addEventListener('toggle', function (ev) {
         const d = ev.target;
         if (d.hasAttribute && d.hasAttribute('data-checkpoint-toggle') && d.open) {
@@ -2938,7 +3089,7 @@
       document.getElementById('btnContinueStopped').addEventListener('click', function () {
         const stages = state.content.stages || [];
         for (let i = 0; i < stages.length; i++) {
-          if (!isStageAllDone(stages[i]) && S.isStageUnlocked(state.content, i, state.progress, state.stageOverrides)) {
+          if (S.getMissingStageTasks(stages[i], state.progress).length > 0 && S.isStageUnlocked(state.content, i, state.progress, state.stageOverrides)) {
             state.activeStageIndex = i;
             renderStageNav();
             renderActiveStage();
@@ -2947,7 +3098,6 @@
         }
       });
 
-      // Global error boundary (Rule 1.5)
       window.addEventListener('error', function (ev) {
         S.API.logError('index.html', ev.message, ev.error && ev.error.stack, state.student && state.student.studentKey);
       });
@@ -2955,7 +3105,6 @@
         S.API.logError('index.html', String(ev.reason), '', state.student && state.student.studentKey);
       });
 
-      // Preview postMessage receiver (Rule 1.2)
       window.addEventListener('message', function (ev) {
         if (IS_PREVIEW && ev.data && ev.data.type === 'PREVIEW_CONTENT' && ev.data.content) {
           state.content = ev.data.content;
@@ -2964,7 +3113,6 @@
         }
       });
 
-      // Boot
       (async function boot() {
         if (IS_SELFTEST) {
           runSelfTest();
@@ -2997,7 +3145,6 @@
           state.student = savedStudent;
           hydrateSession(null);
           enterWorkspace();
-          // Background refresh from server
           S.API.post('studentInit', {
             name: savedStudent.name, className: savedStudent.className,
             studentNumber: savedStudent.studentNumber, email: savedStudent.email
