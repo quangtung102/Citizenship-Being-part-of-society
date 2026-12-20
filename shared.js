@@ -1,7 +1,7 @@
 /**
- * Citizenship: Being part of society — shared.js
- * Single source of truth for config, API client, audio/TTS, normalisation,
- * grading, content validation, stage unlocking, and task-type registry.
+ * Citizenship: Being part of society — shared.js (v3.0.0)
+ * Single source of truth for config, API client, Media/AudioManager (Blob + IndexedDB + TTS),
+ * normalisation, grading, content validation, stage unlocking, and task-type registry.
  */
 
 (function (global) {
@@ -13,16 +13,75 @@
   const APP_CONFIG = {
     API_URL: 'https://script.google.com/macros/s/AKfycbx5r06m45GcTysBgVIm0IzMPhUe8iscSxqTr503KIDAeGtwrx9eZmOB1XPtjbvBFz7Y5A/exec',
     UNIT_ID: 'citizenship-g9-u1',
-    FETCH_TIMEOUT_MS: 15000,
+    FETCH_TIMEOUT_MS: 20000,
+    MEDIA_TIMEOUT_MS: 30000,
     SYNC_DEBOUNCE_MS: 800,
+    CONTENT_POLL_MS: 180000, // 3 minutes auto version check
     GROUP_POLL_MS: 20000,
     DASHBOARD_POLL_MS: 30000,
     MAX_AUDIO_SEC: 60,
-    MAX_FILE_MB: 10
+    MAX_FILE_MB: 10,
+    CONTENT_CHUNK_SIZE: 40000
   };
 
   /* ========================================================================
-   * 2. GENERAL UTILITIES, ESCAPING, RICH TEXT, AUDIO URL, HASHING & DATES
+   * 2. BILINGUAL ERROR TRANSLATION (EN + VI)
+   * ======================================================================== */
+  const ERROR_MESSAGES = {
+    UNAUTHORIZED: {
+      en: 'Session expired or incorrect passcode. Please log in again.',
+      vi: 'Phiên đăng nhập đã hết hạn hoặc mật khẩu không đúng. Vui lòng đăng nhập lại.'
+    },
+    RATE_LIMITED: {
+      en: 'Too many requests. Please wait a few minutes and try again.',
+      vi: 'Gửi quá nhiều yêu cầu. Vui lòng đợi vài phút rồi thử lại.'
+    },
+    PAYLOAD_TOO_LARGE: {
+      en: 'File or text is too large. Please shorten it or choose a smaller file.',
+      vi: 'Tệp hoặc nội dung quá lớn. Vui lòng rút gọn hoặc chọn tệp nhỏ hơn.'
+    },
+    MEDIA_TOO_LARGE: {
+      en: 'Audio file is larger than 8 MB. Please compress it (MP3 128kbps).',
+      vi: 'Tệp âm thanh vượt quá 8 MB. Vui lòng nén nhỏ lại (MP3 128kbps).'
+    },
+    MEDIA_FORBIDDEN: {
+      en: 'This media file is not registered in the unit.',
+      vi: 'Tệp media này chưa được đăng ký trong bài học.'
+    },
+    UNSUPPORTED_MEDIA: {
+      en: 'Unsupported file format.',
+      vi: 'Định dạng tệp không được hỗ trợ.'
+    },
+    LOCK_TIMEOUT: {
+      en: 'Server is busy. Please try again in a few seconds.',
+      vi: 'Hệ thống đang bận. Vui lòng thử lại sau vài giây.'
+    },
+    NOT_FOUND: {
+      en: 'Requested item was not found.',
+      vi: 'Không tìm thấy dữ liệu yêu cầu.'
+    },
+    CONFLICT: {
+      en: 'This item is already full or has a conflict.',
+      vi: 'Mục này đã đầy hoặc bị trùng lặp.'
+    },
+    NETWORK_TIMEOUT: {
+      en: 'Connection timed out. Please check your internet and try again.',
+      vi: 'Kết nối quá thời gian chờ. Vui lòng kiểm tra mạng và thử lại.'
+    },
+    SERVER_ERROR: {
+      en: 'Something went wrong on the server. Please try again.',
+      vi: 'Có lỗi xảy ra trên máy chủ. Vui lòng thử lại.'
+    }
+  };
+
+  function translateError(code, fallbackMsg, showVi) {
+    const entry = ERROR_MESSAGES[code];
+    if (!entry) return fallbackMsg || ERROR_MESSAGES.SERVER_ERROR.en;
+    return showVi ? (entry.en + ' (' + entry.vi + ')') : entry.en;
+  }
+
+  /* ========================================================================
+   * 3. GENERAL UTILITIES, MEDIA URL NORMALISERS, HASHING & DATES
    * ======================================================================== */
   function escapeHtml(str) {
     return String(str === undefined || str === null ? '' : str)
@@ -33,29 +92,55 @@
       .replace(/'/g, '&#39;');
   }
 
-  /**
-   * Safely renders **bold** markup after HTML-escaping (used in Stage 4 Remember box).
-   */
   function renderRichText(str) {
     return escapeHtml(str).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   }
 
-  /**
-   * Converts any Google Drive share link (/file/d/ID/view or open?id=ID)
-   * into a direct-play URL: https://drive.google.com/uc?export=download&id=ID
-   */
+  function extractDriveFileId(url) {
+    const raw = String(url === undefined || url === null ? '' : url).trim();
+    if (!raw || raw === 'PUT PICTURE URL HERE') return '';
+    if (/^[a-zA-Z0-9_-]{20,60}$/.test(raw)) return raw;
+    let m = raw.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+    if (m && m[1]) return m[1];
+    m = raw.match(/drive\.google\.com\/(?:open|uc|thumbnail)\?[^#]*\bid=([a-zA-Z0-9_-]+)/i);
+    if (m && m[1]) return m[1];
+    m = raw.match(/lh3\.googleusercontent\.com\/d\/([a-zA-Z0-9_-]+)/i);
+    if (m && m[1]) return m[1];
+    return '';
+  }
+
+  function normalizeImageUrl(url) {
+    const raw = String(url === undefined || url === null ? '' : url).trim();
+    if (!raw || raw === 'PUT PICTURE URL HERE') return '';
+    const fid = extractDriveFileId(raw);
+    if (fid) return 'https://lh3.googleusercontent.com/d/' + fid;
+    return raw;
+  }
+
+  function getImageFallbackUrls(url) {
+    const raw = String(url === undefined || url === null ? '' : url).trim();
+    if (!raw || raw === 'PUT PICTURE URL HERE') return [];
+    const fid = extractDriveFileId(raw);
+    if (!fid) return [raw];
+    const list = [
+      'https://lh3.googleusercontent.com/d/' + fid,
+      'https://drive.google.com/thumbnail?id=' + fid + '&sz=w1600',
+      'https://drive.google.com/uc?export=view&id=' + fid
+    ];
+    if (list.indexOf(raw) === -1) list.push(raw);
+    return list;
+  }
+
   function normalizeAudioUrl(url) {
     const raw = String(url === undefined || url === null ? '' : url).trim();
     if (!raw) return '';
-    let match = raw.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
-    if (match && match[1]) {
-      return 'https://drive.google.com/uc?export=download&id=' + match[1];
-    }
-    match = raw.match(/drive\.google\.com\/(?:open|uc)\?[^#]*\bid=([a-zA-Z0-9_-]+)/i);
-    if (match && match[1]) {
-      return 'https://drive.google.com/uc?export=download&id=' + match[1];
-    }
+    const fid = extractDriveFileId(raw);
+    if (fid) return 'https://drive.google.com/uc?export=download&id=' + fid;
     return raw;
+  }
+
+  function getDrivePreviewUrl(fileId) {
+    return fileId ? ('https://drive.google.com/file/d/' + fileId + '/preview') : '';
   }
 
   function normalizeUnicode(str) {
@@ -123,6 +208,13 @@
     return m + 'm ' + String(r).padStart(2, '0') + 's';
   }
 
+  function formatClock(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return m + ':' + String(r).padStart(2, '0');
+  }
+
   function countWords(str) {
     const clean = normalizeUnicode(str);
     if (!clean) return 0;
@@ -134,7 +226,7 @@
   }
 
   /* ========================================================================
-   * 3. API CLIENT (15s TIMEOUT, TEXT/PLAIN NO-PREFLIGHT)
+   * 4. API CLIENT (TEXT/PLAIN NO-PREFLIGHT + BILINGUAL ERROR CODES)
    * ======================================================================== */
   async function fetchWithTimeout(url, options, timeoutMs) {
     const ctrl = new AbortController();
@@ -144,12 +236,16 @@
       const text = await res.text();
       let json;
       try { json = JSON.parse(text); } catch (e) {
-        throw new Error('Server returned an unexpected response.');
+        const err = new Error('Server returned an unexpected response.');
+        err.code = 'SERVER_ERROR';
+        throw err;
       }
       return json;
     } catch (err) {
       if (err && err.name === 'AbortError') {
-        throw new Error('Connection timed out. Please check your internet and try again.');
+        const e = new Error(ERROR_MESSAGES.NETWORK_TIMEOUT.en);
+        e.code = 'NETWORK_TIMEOUT';
+        throw e;
       }
       throw err;
     } finally {
@@ -158,9 +254,14 @@
   }
 
   const API = {
-    async get(action, params) {
+    async get(action, params, opts) {
+      const o = opts || {};
       const qs = new URLSearchParams(Object.assign({ action: action, unitId: APP_CONFIG.UNIT_ID }, params || {}));
-      const json = await fetchWithTimeout(APP_CONFIG.API_URL + '?' + qs.toString(), { method: 'GET' });
+      const json = await fetchWithTimeout(
+        APP_CONFIG.API_URL + '?' + qs.toString(),
+        { method: 'GET' },
+        o.timeoutMs || APP_CONFIG.FETCH_TIMEOUT_MS
+      );
       if (!json.ok) {
         const e = new Error((json.error && json.error.message) || 'Request failed.');
         e.code = (json.error && json.error.code) || 'SERVER_ERROR';
@@ -192,9 +293,10 @@
       return json.data;
     },
 
-    logError(page, message, stack, studentKey) {
+    logError(page, message, stack, studentKey, level) {
       try {
         this.post('logClientError', {
+          level: level || 'ERROR',
           page: page,
           message: String(message || '').slice(0, 400),
           stack: String(stack || '').slice(0, 1200),
@@ -206,8 +308,102 @@
   };
 
   /* ========================================================================
-   * 4. AUDIO & SPEECH SYNTHESIS MANAGER (E3: normalizeAudioUrl, autoplay, noTtsFallback)
+   * 5. INDEXEDDB AUDIO BLOB CACHE + AUDIO & TTS MANAGER
    * ======================================================================== */
+  const AudioBlobCache = (function () {
+    const DB_NAME = 'cit_media_cache_v1';
+    const STORE_NAME = 'blobs';
+    const memObjectUrls = {}; // fileId -> objectURL
+    const inFlight = {};      // fileId -> Promise<objectURL>
+    let dbPromise = null;
+
+    function openDb() {
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise(function (resolve) {
+        if (!('indexedDB' in global)) { resolve(null); return; }
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = function (e) {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+              db.createObjectStore(STORE_NAME);
+            }
+          };
+          req.onsuccess = function () { resolve(req.result); };
+          req.onerror = function () { resolve(null); };
+        } catch (e) { resolve(null); }
+      });
+      return dbPromise;
+    }
+
+    async function getFromIdb(key) {
+      const db = await openDb();
+      if (!db) return null;
+      return new Promise(function (resolve) {
+        try {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get(key);
+          req.onsuccess = function () { resolve(req.result || null); };
+          req.onerror = function () { resolve(null); };
+        } catch (e) { resolve(null); }
+      });
+    }
+
+    async function putToIdb(key, blob) {
+      const db = await openDb();
+      if (!db) return;
+      return new Promise(function (resolve) {
+        try {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(blob, key);
+          tx.oncomplete = function () { resolve(); };
+          tx.onerror = function () { resolve(); };
+        } catch (e) { resolve(); }
+      });
+    }
+
+    function base64ToBlob(b64, mimeType) {
+      const bin = atob(b64);
+      const len = bin.length;
+      const bytes = new Uint8Array(len);
+      for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+      return new Blob([bytes], { type: mimeType || 'audio/mpeg' });
+    }
+
+    async function getDriveAudioObjectUrl(fileId) {
+      if (!fileId) return null;
+      if (memObjectUrls[fileId]) return memObjectUrls[fileId];
+      if (inFlight[fileId]) return inFlight[fileId];
+
+      inFlight[fileId] = (async function () {
+        try {
+          const cachedBlob = await getFromIdb(fileId);
+          if (cachedBlob instanceof Blob && cachedBlob.size > 0) {
+            const objUrl = URL.createObjectURL(cachedBlob);
+            memObjectUrls[fileId] = objUrl;
+            return objUrl;
+          }
+          const data = await API.get('getMedia', { fileId: fileId }, { timeoutMs: APP_CONFIG.MEDIA_TIMEOUT_MS });
+          if (data && data.base64) {
+            const blob = base64ToBlob(data.base64, data.mimeType);
+            await putToIdb(fileId, blob);
+            const objUrl = URL.createObjectURL(blob);
+            memObjectUrls[fileId] = objUrl;
+            return objUrl;
+          }
+          return null;
+        } catch (e) {
+          return null;
+        } finally {
+          delete inFlight[fileId];
+        }
+      })();
+      return inFlight[fileId];
+    }
+
+    return { getDriveAudioObjectUrl: getDriveAudioObjectUrl };
+  })();
+
   const AudioManager = (function () {
     let currentAudioEl = null;
     let voicesLoaded = false;
@@ -244,7 +440,7 @@
         const start = Date.now();
         const poll = setInterval(function () {
           const v = synth.getVoices();
-          if ((v && v.length > 0) || (Date.now() - start >= (maxWaitMs || 3000))) {
+          if ((v && v.length > 0) || (Date.now() - start >= (maxWaitMs || 2500))) {
             clearInterval(poll);
             finish();
           }
@@ -256,7 +452,7 @@
       if (!voices || !voices.length) return null;
       const langPref = (preferredLang || 'en-GB').toLowerCase();
       const enVoices = voices.filter(function (v) {
-        return v.lang && (v.lang.toLowerCase().indexOf('en-gb') === 0 || v.lang.toLowerCase().indexOf('en-us') === 0 || v.lang.toLowerCase().indexOf('en') === 0);
+        return v.lang && v.lang.toLowerCase().indexOf('en') === 0;
       });
       if (!enVoices.length) return null;
 
@@ -298,86 +494,117 @@
       }
     }
 
+    function setRate(rate) {
+      if (currentAudioEl) {
+        try { currentAudioEl.playbackRate = Number(rate) || 1.0; } catch (e) {}
+      }
+    }
+
+    function preload(url) {
+      const fid = extractDriveFileId(url);
+      if (fid) {
+        AudioBlobCache.getDriveAudioObjectUrl(fid).catch(function () {});
+      }
+    }
+
+    function playAudioElement(src, opts, playId) {
+      return new Promise(function (resolve) {
+        let settled = false;
+        const finish = function (res) {
+          if (settled) return;
+          settled = true;
+          resolve(res);
+        };
+
+        const audio = new Audio();
+        audio.preload = 'auto';
+        audio.playbackRate = Number(opts.rate) || 1.0;
+        audio.src = src;
+        currentAudioEl = audio;
+
+        audio.onplay = function () {
+          if (activeSpeakingId !== playId) return;
+          if (opts.onStart) opts.onStart();
+        };
+        audio.ontimeupdate = function () {
+          if (activeSpeakingId !== playId) return;
+          if (opts.onTimeUpdate) opts.onTimeUpdate(audio.currentTime || 0, audio.duration || 0);
+        };
+        audio.onended = function () {
+          if (activeSpeakingId === playId) activeSpeakingId = null;
+          if (opts.onEnd) opts.onEnd();
+          finish({ ok: true, mode: 'file' });
+        };
+        audio.onerror = function () {
+          if (activeSpeakingId !== playId) { finish({ ok: false, mode: 'cancelled' }); return; }
+          finish({ ok: false, mode: 'load_error' });
+        };
+
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(function (err) {
+            if (activeSpeakingId !== playId) { finish({ ok: false, mode: 'cancelled' }); return; }
+            const isBlocked = err && (err.name === 'NotAllowedError' || String(err).indexOf('NotAllowedError') !== -1);
+            if (isBlocked) {
+              activeSpeakingId = null;
+              if (opts.onBlocked) opts.onBlocked();
+              finish({ ok: false, mode: 'blocked' });
+              return;
+            }
+            finish({ ok: false, mode: 'play_error' });
+          });
+        }
+      });
+    }
+
+    /**
+     * Fallback chain:
+     * 1. Drive Blob via getMedia (cached in RAM + IndexedDB)
+     * 2. Direct URL playback
+     * 3. Drive /preview iframe fallback (if opts.onIframeFallback provided)
+     * 4. Browser TTS (en-GB) with visible "Using computer voice" notice
+     */
     async function play(opts) {
-      // opts: { url, text, rate, lang, preload, noTtsFallback, onStart, onEnd, onError, onBlocked }
       stop();
-      const rate = Number(opts.rate) || 1.0;
       const playId = 'play_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
       activeSpeakingId = playId;
-      const resolvedUrl = normalizeAudioUrl(opts.url || '');
+      const rawUrl = String(opts.url || '').trim();
+      const fileId = extractDriveFileId(rawUrl);
 
-      if (resolvedUrl) {
-        return new Promise(function (resolve) {
-          let settled = false;
-          const finish = function (res) {
-            if (settled) return;
-            settled = true;
-            resolve(res);
-          };
-
-          const audio = new Audio();
-          audio.preload = opts.preload || 'none';
-          audio.playbackRate = rate;
-          audio.src = resolvedUrl;
-          currentAudioEl = audio;
-
-          audio.onplay = function () {
-            if (activeSpeakingId !== playId) return;
-            if (opts.onStart) opts.onStart();
-          };
-          audio.onended = function () {
-            if (activeSpeakingId === playId) activeSpeakingId = null;
-            if (opts.onEnd) opts.onEnd();
-            finish({ ok: true, mode: 'file' });
-          };
-          audio.onerror = function () {
-            if (activeSpeakingId !== playId) { finish({ ok: false, mode: 'cancelled' }); return; }
-            activeSpeakingId = null;
-            if (!opts.noTtsFallback && opts.text) {
-              activeSpeakingId = playId;
-              speakTTS(opts, playId).then(finish);
-            } else {
-              const msg = opts.noTtsFallback
-                ? 'Audio could not be loaded. Please check your connection or tell your teacher.'
-                : 'Audio is not available on this device.';
-              if (opts.onError) opts.onError(msg);
-              finish({ ok: false, mode: 'load_error' });
-            }
-          };
-
-          const playPromise = audio.play();
-          if (playPromise && typeof playPromise.catch === 'function') {
-            playPromise.catch(function (err) {
-              if (activeSpeakingId !== playId) { finish({ ok: false, mode: 'cancelled' }); return; }
-              const isBlocked = err && (err.name === 'NotAllowedError' || String(err).indexOf('NotAllowedError') !== -1);
-              if (isBlocked) {
-                activeSpeakingId = null;
-                if (opts.onBlocked) opts.onBlocked();
-                finish({ ok: false, mode: 'blocked' });
-                return;
-              }
-              activeSpeakingId = null;
-              if (!opts.noTtsFallback && opts.text) {
-                activeSpeakingId = playId;
-                speakTTS(opts, playId).then(finish);
-              } else {
-                const msg = opts.noTtsFallback
-                  ? 'Audio could not be loaded. Please check your connection or tell your teacher.'
-                  : 'Audio is not available on this device.';
-                if (opts.onError) opts.onError(msg);
-                finish({ ok: false, mode: 'error' });
-              }
-            });
-          }
-        });
+      // Step 1: Drive Blob playback
+      if (fileId) {
+        if (opts.onLoading) opts.onLoading();
+        const blobUrl = await AudioBlobCache.getDriveAudioObjectUrl(fileId);
+        if (activeSpeakingId !== playId) return { ok: false, mode: 'cancelled' };
+        if (blobUrl) {
+          const r1 = await playAudioElement(blobUrl, opts, playId);
+          if (r1.ok || r1.mode === 'blocked' || r1.mode === 'cancelled') return r1;
+        }
       }
 
-      if (opts.noTtsFallback) {
-        if (opts.onError) opts.onError('Audio could not be loaded. Please check your connection or tell your teacher.');
-        return { ok: false, mode: 'none' };
+      // Step 2: Direct URL playback
+      const directUrl = normalizeAudioUrl(rawUrl);
+      if (directUrl) {
+        const r2 = await playAudioElement(directUrl, opts, playId);
+        if (r2.ok || r2.mode === 'blocked' || r2.mode === 'cancelled') return r2;
       }
 
-      return speakTTS(opts, playId);
+      // Step 3: Drive /preview iframe fallback
+      if (fileId && typeof opts.onIframeFallback === 'function') {
+        activeSpeakingId = null;
+        opts.onIframeFallback(getDrivePreviewUrl(fileId));
+        return { ok: true, mode: 'iframe' };
+      }
+
+      // Step 4: Browser TTS fallback with visible notice
+      if (opts.text) {
+        if (opts.onTtsFallback) opts.onTtsFallback();
+        return speakTTS(opts, playId);
+      }
+
+      activeSpeakingId = null;
+      if (opts.onError) opts.onError('Audio could not be loaded. Please check your connection or tell your teacher.');
+      return { ok: false, mode: 'none' };
     }
 
     async function speakTTS(opts, playId) {
@@ -388,7 +615,7 @@
       const synth = global.speechSynthesis;
       try { synth.cancel(); } catch (e) {}
 
-      const voices = voicesLoaded ? cachedVoices : await loadVoicesAsync(3000);
+      const voices = voicesLoaded ? cachedVoices : await loadVoicesAsync(2500);
       if (activeSpeakingId !== playId) return { ok: false, mode: 'cancelled' };
 
       const voice = pickBestVoice(voices, opts.lang || 'en-GB');
@@ -441,14 +668,16 @@
 
     return {
       loadVoicesAsync: loadVoicesAsync,
+      preload: preload,
       play: play,
       stop: stop,
+      setRate: setRate,
       isAvailable: isAvailable
     };
   })();
 
   /* ========================================================================
-   * 5. NORMALISATION, SPELLING CHECK & GRADING ENGINE
+   * 6. NORMALISATION, SPELLING CHECK & GRADING ENGINE (WITH GRAMMAR MINI-HINTS)
    * ======================================================================== */
   function normalizeAnswer(str, opts) {
     const o = opts || {};
@@ -465,6 +694,7 @@
 
     s = s.replace(/\bwell[\s-]+being\b/g, 'wellbeing');
     s = s.replace(/\bmulti[\s-]+cultural\b/g, 'multicultural');
+    s = s.replace(/\bshouldn't\b/g, 'should not');
 
     if (!o.keepArticles) {
       s = s.replace(/^(a|an|the)\s+/i, '').trim();
@@ -496,7 +726,7 @@
   function isNearSpelling(givenNorm, targetNorm) {
     if (!givenNorm || !targetNorm) return false;
     if (givenNorm.indexOf(' ') !== -1 || targetNorm.indexOf(' ') !== -1) return false;
-    if (targetNorm.length < 6) return false;
+    if (targetNorm.length < 5) return false;
     return levenshtein(givenNorm, targetNorm) === 1;
   }
 
@@ -509,14 +739,26 @@
     return false;
   }
 
+  function detectShouldGrammarHint(givenNorm) {
+    if (/\bshould\s+(?:not\s+)?to\s+\w+/i.test(givenNorm)) {
+      return 'Grammar tip: Do NOT use "to" after should / should not (e.g. should respect).';
+    }
+    if (/\bshould\s+(?:not\s+)?\w+s\b/i.test(givenNorm) && !/\bshould\s+(?:not\s+)?(pass|dress|express|discuss|class|miss|cross)\b/i.test(givenNorm)) {
+      return 'Grammar tip: Use the base verb after should — no -s (e.g. should obey, should respect).';
+    }
+    if (/\bnot\s+should\b/i.test(givenNorm)) {
+      return 'Grammar tip: Put "not" AFTER should → should not.';
+    }
+    return '';
+  }
+
   function gradeGapSpec(spec, rawInput, usedSetValues) {
     const givenRaw = String(rawInput === undefined || rawInput === null ? '' : rawInput).trim();
     const wc = countWords(givenRaw);
 
     if (!givenRaw) {
-      return { correct: false, almost: false, given: '', message: 'No answer entered.', grammarTag: '' };
+      return { correct: false, almost: false, given: '', message: 'Enter an answer first.', grammarTag: '' };
     }
-    // Keep per-gap maxWords rule ONLY for short 1–2 word gaps (listening/vocab/verb gaps)
     if (spec.maxWords && spec.maxWords > 0 && spec.maxWords <= 2 && wc > spec.maxWords) {
       return {
         correct: false,
@@ -535,19 +777,15 @@
       for (let i = 0; i < groups.length; i++) {
         const synonyms = groups[i] || [];
         const hit = synonyms.some(function (kw) {
-          const kNorm = normalizeAnswer(kw);
-          return givenNorm.indexOf(kNorm) !== -1;
+          return givenNorm.indexOf(normalizeAnswer(kw)) !== -1;
         });
-        if (!hit) {
-          allMatched = false;
-          break;
-        }
+        if (!hit) { allMatched = false; break; }
       }
       return {
         correct: allMatched,
         almost: false,
         given: givenRaw,
-        message: allMatched ? 'Correct!' : (spec.hint || 'Check the reading text and include the key ideas.'),
+        message: allMatched ? 'Great!' : (spec.hint || 'Check the reading text and include the key ideas.'),
         grammarTag: ''
       };
     }
@@ -569,16 +807,19 @@
           };
         }
         matchedTarget = target;
-        if (spec.specType === 'set' && usedSetValues) {
-          usedSetValues[target] = true;
-        }
+        if (spec.specType === 'set' && usedSetValues) usedSetValues[target] = true;
         break;
       }
     }
 
     if (matchedTarget !== null) {
       const gTag = (spec.grammarTagMap && spec.grammarTagMap[matchedTarget]) ? spec.grammarTagMap[matchedTarget] : '';
-      return { correct: true, almost: false, given: givenRaw, message: 'Correct!', grammarTag: gTag };
+      return { correct: true, almost: false, given: givenRaw, message: 'Spot on!', grammarTag: gTag };
+    }
+
+    const shouldHint = detectShouldGrammarHint(givenNorm);
+    if (shouldHint) {
+      return { correct: false, almost: true, given: givenRaw, message: shouldHint, grammarTag: '' };
     }
 
     for (let i = 0; i < acceptedList.length; i++) {
@@ -597,7 +838,7 @@
       correct: false,
       almost: false,
       given: givenRaw,
-      message: spec.hint || 'Not quite. Try again.',
+      message: spec.hint || 'Not quite — try again!',
       grammarTag: ''
     };
   }
@@ -625,13 +866,13 @@
   }
 
   /* ========================================================================
-   * 6. READING FIRST-OCCURRENCE HIGHLIGHTER
+   * 7. READING FIRST-OCCURRENCE HIGHLIGHTER
    * ======================================================================== */
   function highlightFirstOccurrences(paragraphs, glossary, enabled) {
     if (!enabled || !Array.isArray(glossary)) {
       return paragraphs.map(function (p) { return escapeHtml(p); });
     }
-    const keyEntries = glossary.filter(function (g) { return g.isKeyWord; });
+    const keyEntries = glossary.filter(function (g) { return g.isKeyWord || g.targetWord; });
     const seenIds = {};
 
     const matchers = keyEntries.map(function (g) {
@@ -647,19 +888,13 @@
     return paragraphs.map(function (para) {
       const tokens = [];
       const working = String(para || '');
-
       const hits = [];
       matchers.forEach(function (m) {
         if (seenIds[m.id]) return;
         m.regex.lastIndex = 0;
         const match = m.regex.exec(working);
         if (match) {
-          hits.push({
-            id: m.id,
-            start: match.index,
-            end: match.index + match[0].length,
-            text: match[0]
-          });
+          hits.push({ id: m.id, start: match.index, end: match.index + match[0].length, text: match[0] });
         }
       });
 
@@ -686,9 +921,70 @@
   }
 
   /* ========================================================================
-   * 7. TASK-TYPE REGISTRY (SINGLE SOURCE OF TRUTH)
+   * 8. TASK-TYPE REGISTRY (INCLUDES NEW vocab_teach)
    * ======================================================================== */
   const TASK_REGISTRY = {
+    vocab_teach: {
+      type: 'vocab_teach',
+      label: 'Vocabulary Lesson (4-Step)',
+      allowedModes: ['UNGRADED', 'AUTO'],
+      defaultConfig: {
+        warmupQuestions: [],
+        wordIds: [],
+        allowSayItAudio: true,
+        quickCheck: []
+      },
+      schema: [
+        { key: 'warmupQuestions', label: 'Step 1 Warm-up questions (JSON array)', kind: 'json' },
+        { key: 'wordIds', label: 'Target glossary IDs (JSON array)', kind: 'json' },
+        { key: 'allowSayItAudio', label: 'Allow "Say it" voice recording', kind: 'boolean' },
+        { key: 'quickCheck', label: 'Step 3 Quick check items (JSON array)', kind: 'json' }
+      ],
+      validate: function (task) {
+        const cfg = task.config || {};
+        if (!Array.isArray(cfg.wordIds) || !cfg.wordIds.length) return ['Vocabulary lesson needs at least 1 target word ID.'];
+        return [];
+      },
+      grade: function (task, ans) {
+        const cfg = task.config || {};
+        const a = ans || {};
+        const viewed = a.viewedWords || {};
+        const wordIds = cfg.wordIds || [];
+        const allViewed = wordIds.length > 0 && wordIds.every(function (id) { return Boolean(viewed[id]); });
+
+        const qcItems = cfg.quickCheck || [];
+        const qcAns = a.quickCheck || {};
+        let qcScore = 0;
+        let qcAnswered = 0;
+        const items = {};
+        qcItems.forEach(function (q) {
+          const given = String(qcAns[q.id] || '').trim();
+          if (given) qcAnswered++;
+          const ok = given && normalizeAnswer(given) === normalizeAnswer(q.key);
+          if (ok) qcScore++;
+          items[q.id] = { correct: ok, given: given, expected: q.key };
+        });
+
+        const qcDone = qcItems.length === 0 || qcAnswered >= qcItems.length;
+        const maxScore = Number(task.points) || 0;
+        const scaledScore = (maxScore > 0 && qcItems.length > 0)
+          ? Math.round((qcScore / qcItems.length) * maxScore * 10) / 10
+          : 0;
+
+        return {
+          score: scaledScore,
+          maxScore: maxScore,
+          qcScore: qcScore,
+          qcTotal: qcItems.length,
+          viewedCount: wordIds.filter(function (id) { return Boolean(viewed[id]); }).length,
+          totalWords: wordIds.length,
+          items: items,
+          completed: allViewed && qcDone
+        };
+      },
+      formatShortKey: function () { return ''; }
+    },
+
     info_page: {
       type: 'info_page',
       label: 'Info / Steps Page',
@@ -709,23 +1005,17 @@
       type: 'warmup_tick',
       label: 'Warm-up: Look & Tick',
       allowedModes: ['UNGRADED'],
-      defaultConfig: {
-        pictureIds: ['pic1', 'pic2'],
-        minTicks: 3,
-        words: [],
-        suggestions: { pic1: [], pic2: [], both: [] }
-      },
+      defaultConfig: { pictureIds: ['pic1', 'pic2'], minTicks: 3, words: [], suggestions: { pic1: [], pic2: [], both: [] } },
       schema: [
         { key: 'pictureIds', label: 'Picture IDs (JSON)', kind: 'json' },
         { key: 'minTicks', label: 'Minimum ticked words', kind: 'number' },
-        { key: 'words', label: 'Tick-list words (JSON array of strings)', kind: 'json' },
-        { key: 'suggestions', label: 'Teacher suggestions {pic1, pic2, both} (JSON)', kind: 'json' }
+        { key: 'words', label: 'Tick-list words (JSON array)', kind: 'json' },
+        { key: 'suggestions', label: 'Suggestions {pic1, pic2, both} (JSON)', kind: 'json' }
       ],
       validate: function (task) {
         const cfg = task.config || {};
         const list = Array.isArray(cfg.words) && cfg.words.length ? cfg.words : (cfg.vocab || []);
-        if (!list.length) return ['Warm-up task needs at least 1 word.'];
-        return [];
+        return list.length ? [] : ['Warm-up task needs at least 1 word.'];
       },
       grade: function (task, ans) {
         const ticks = (ans && ans.ticks) ? ans.ticks : {};
@@ -770,13 +1060,13 @@
 
     video_flashcards: {
       type: 'video_flashcards',
-      label: 'Video + Glossary Flashcards (Legacy)',
+      label: 'Video + Flashcards (Legacy)',
       allowedModes: ['UNGRADED'],
       defaultConfig: { videoUrl: '', placeholderNote: '', minFlashcards: 5 },
       schema: [
-        { key: 'videoUrl', label: 'Video URL (YouTube or Drive)', kind: 'text' },
-        { key: 'placeholderNote', label: 'Placeholder note if empty', kind: 'text' },
-        { key: 'minFlashcards', label: 'Minimum flashcards to flip', kind: 'number' }
+        { key: 'videoUrl', label: 'Video URL', kind: 'text' },
+        { key: 'placeholderNote', label: 'Placeholder note', kind: 'text' },
+        { key: 'minFlashcards', label: 'Min flashcards', kind: 'number' }
       ],
       validate: function () { return []; },
       grade: function (task, ans) {
@@ -794,7 +1084,7 @@
       allowedModes: ['AUTO'],
       defaultConfig: { showFlashcardButton: true, words: [], meanings: [], key: {} },
       schema: [
-        { key: 'showFlashcardButton', label: 'Show optional "Practise with flashcards" button', kind: 'boolean' },
+        { key: 'showFlashcardButton', label: 'Show "Practise with flashcards" button', kind: 'boolean' },
         { key: 'words', label: 'Words list (JSON)', kind: 'json' },
         { key: 'meanings', label: 'Meanings list (JSON)', kind: 'json' },
         { key: 'key', label: 'Answer key map {id: code} (JSON)', kind: 'json' }
@@ -851,8 +1141,7 @@
         const parts = (task.config && task.config.parts) || [];
         const opened = a.openedParts || {};
         const allOpened = parts.every(function (p) { return Boolean(opened[p.id]); });
-        const completed = allOpened && Boolean(a.finishedReading) && Boolean(a.checkpointOpened);
-        return { score: 0, maxScore: 0, items: {}, completed: completed };
+        return { score: 0, maxScore: 0, items: {}, completed: allOpened && Boolean(a.finishedReading) && Boolean(a.checkpointOpened) };
       },
       formatShortKey: function () { return ''; }
     },
@@ -873,9 +1162,7 @@
         }
         return [];
       },
-      grade: function (task, ans) {
-        return gradeGapList((task.config && task.config.gaps) || [], ans);
-      },
+      grade: function (task, ans) { return gradeGapList((task.config && task.config.gaps) || [], ans); },
       formatShortKey: function (task) {
         return ((task.config && task.config.gaps) || []).map(function (g, i) {
           return (i + 1) + '. ' + (g.modelAnswer || (g.accepted || []).join(' / '));
@@ -898,9 +1185,7 @@
         }
         return [];
       },
-      grade: function (task, ans) {
-        return gradeGapList((task.config && task.config.gaps) || [], ans);
-      },
+      grade: function (task, ans) { return gradeGapList((task.config && task.config.gaps) || [], ans); },
       formatShortKey: function (task) {
         return ((task.config && task.config.gaps) || []).map(function (g, i) {
           return (i + 1) + '. ' + (g.modelAnswer || (g.accepted || []).join(' / '));
@@ -910,19 +1195,13 @@
 
     classify_and_explain: {
       type: 'classify_and_explain',
-      label: 'Classify (G / B) + Free-Text Explain (Merged 3C)',
+      label: 'Classify (G / B) + Explain',
       allowedModes: ['REVIEW', 'AUTO'],
       defaultConfig: {
-        introEn: '',
-        introVi: '',
-        labels: { A: 'G', B: 'B' },
-        items: [],
+        introEn: '', introVi: '', labels: { A: 'G', B: 'B' }, items: [],
         explainPromptEn: 'Choose TWO actions and write one sentence for each to explain your choice.',
         explainPromptVi: 'Chọn HAI hành động và viết một câu cho mỗi hành động để giải thích lựa chọn của em.',
-        count: 2,
-        exampleSentence: '',
-        starter: '',
-        sampleAnswers: []
+        count: 2, exampleSentence: '', starter: 'I think a good citizen … because …', sampleAnswers: []
       },
       schema: [
         { key: 'introEn', label: 'Intro line (EN)', kind: 'text' },
@@ -933,7 +1212,7 @@
         { key: 'explainPromptVi', label: 'Explanation prompt (VI)', kind: 'text' },
         { key: 'count', label: 'Number of explanation boxes', kind: 'number' },
         { key: 'exampleSentence', label: 'Example sentence', kind: 'text' },
-        { key: 'starter', label: 'Sentence starter (shown above box)', kind: 'text' },
+        { key: 'starter', label: 'Sentence starter', kind: 'text' },
         { key: 'sampleAnswers', label: 'Sample answers (JSON array)', kind: 'json' }
       ],
       validate: function (task) {
@@ -984,21 +1263,11 @@
 
     binary_classify: {
       type: 'binary_classify',
-      label: 'Classify (G / B Toggles — Legacy)',
+      label: 'Classify (G / B — Legacy)',
       allowedModes: ['AUTO'],
       defaultConfig: { introEn: '', introVi: '', labels: { A: 'G', B: 'B' }, items: [] },
-      schema: [
-        { key: 'introEn', label: 'Intro line (EN)', kind: 'text' },
-        { key: 'introVi', label: 'Intro line (VI)', kind: 'text' },
-        { key: 'labels', label: 'Button labels {A, B} (JSON)', kind: 'json' },
-        { key: 'items', label: 'Action items with keys (JSON)', kind: 'json' }
-      ],
-      validate: function (task) {
-        const its = (task.config && task.config.items) || [];
-        if (!its.length) return ['Classify task needs items.'];
-        if (its.some(function (it) { return !it.key; })) return ['Every classify item must have a key.'];
-        return [];
-      },
+      schema: [{ key: 'items', label: 'Items (JSON)', kind: 'json' }],
+      validate: function () { return []; },
       grade: function (task, ans) {
         const its = (task.config && task.config.items) || [];
         const a = ans || {};
@@ -1013,24 +1282,16 @@
         return { score: score, maxScore: its.length, items: items };
       },
       formatShortKey: function (task) {
-        return ((task.config && task.config.items) || []).map(function (it, i) {
-          return (i + 1) + ' ' + it.key;
-        }).join(' · ');
+        return ((task.config && task.config.items) || []).map(function (it, i) { return (i + 1) + ' ' + it.key; }).join(' · ');
       }
     },
 
     select_and_explain: {
       type: 'select_and_explain',
-      label: 'Select Options & Explain (Legacy)',
+      label: 'Select & Explain (Legacy)',
       allowedModes: ['REVIEW'],
       defaultConfig: { count: 2, options: [], exampleSentence: '', starter: '', sampleAnswers: [] },
-      schema: [
-        { key: 'count', label: 'Number of choices', kind: 'number' },
-        { key: 'exampleSentence', label: 'Example sentence', kind: 'text' },
-        { key: 'starter', label: 'Sentence starter', kind: 'text' },
-        { key: 'options', label: 'Selectable actions (JSON)', kind: 'json' },
-        { key: 'sampleAnswers', label: 'Sample answers (JSON)', kind: 'json' }
-      ],
+      schema: [{ key: 'options', label: 'Options (JSON)', kind: 'json' }],
       validate: function () { return []; },
       grade: function (task, ans) {
         const entries = (ans && Array.isArray(ans.entries)) ? ans.entries : [];
@@ -1045,12 +1306,10 @@
       type: 'listening_gaps',
       label: 'Listening Gap-fill',
       allowedModes: ['AUTO'],
-      defaultConfig: { audioId: '', playLimit: 3, autoPlay: false, noTtsFallback: false, summaryTemplate: '', gaps: [] },
+      defaultConfig: { audioId: '', playLimit: 3, summaryTemplate: '', gaps: [] },
       schema: [
         { key: 'audioId', label: 'Audio ID', kind: 'text' },
         { key: 'playLimit', label: 'Play limit (0 = Unlimited)', kind: 'number' },
-        { key: 'autoPlay', label: 'Autoplay audio when task opens', kind: 'boolean' },
-        { key: 'noTtsFallback', label: 'Disable robot TTS fallback (official recording only)', kind: 'boolean' },
         { key: 'summaryTemplate', label: 'Summary template (use {{l1}}...)', kind: 'textarea' },
         { key: 'gaps', label: 'Gap answer specs (JSON)', kind: 'json' }
       ],
@@ -1060,9 +1319,7 @@
         }
         return [];
       },
-      grade: function (task, ans) {
-        return gradeGapList((task.config && task.config.gaps) || [], ans);
-      },
+      grade: function (task, ans) { return gradeGapList((task.config && task.config.gaps) || [], ans); },
       formatShortKey: function (task) {
         return ((task.config && task.config.gaps) || []).map(function (g, i) {
           return '(' + (i + 1) + ') ' + (g.accepted || []).join(' / ');
@@ -1076,7 +1333,7 @@
       allowedModes: ['AUTO'],
       defaultConfig: { shuffleOptions: false, questions: [] },
       schema: [
-        { key: 'shuffleOptions', label: 'Shuffle options (keep OFF for Task 4.2)', kind: 'boolean' },
+        { key: 'shuffleOptions', label: 'Shuffle options', kind: 'boolean' },
         { key: 'questions', label: 'Questions (JSON)', kind: 'json' }
       ],
       validate: function (task) {
@@ -1142,13 +1399,7 @@
         const targetMax = Number(task.points) || raw.maxScore;
         if (raw.maxScore > 0 && targetMax !== raw.maxScore) {
           const scaled = Math.round((raw.score / raw.maxScore) * targetMax * 10) / 10;
-          return {
-            score: scaled,
-            maxScore: targetMax,
-            rawCorrect: raw.score,
-            rawTotal: raw.maxScore,
-            items: raw.items
-          };
+          return { score: scaled, maxScore: targetMax, rawCorrect: raw.score, rawTotal: raw.maxScore, items: raw.items };
         }
         return raw;
       },
@@ -1162,7 +1413,7 @@
     live_speaking: {
       type: 'live_speaking',
       label: 'Speaking Interview + Rubric',
-      allowedModes: ['REVIEW'],
+      allowedModes: ['REVIEW', 'LIVE'],
       defaultConfig: { questions: [], allowPracticeAudio: true, rubric: [] },
       schema: [
         { key: 'allowPracticeAudio', label: 'Allow voice recording', kind: 'boolean' },
@@ -1184,11 +1435,11 @@
     project_survey: {
       type: 'project_survey',
       label: 'Project 6.1: Survey & Chart',
-      allowedModes: ['UNGRADED'],
+      allowedModes: ['UNGRADED', 'GROUP'],
       defaultConfig: { exampleQuestion: '', suggestedQuestions: [], rowCount: 4, minRespondents: 15 },
       schema: [
         { key: 'exampleQuestion', label: 'Example question', kind: 'text' },
-        { key: 'rowCount', label: 'Number of editable rows', kind: 'number' },
+        { key: 'rowCount', label: 'Number of rows', kind: 'number' },
         { key: 'minRespondents', label: 'Minimum students asked', kind: 'number' },
         { key: 'suggestedQuestions', label: 'Suggested questions (JSON)', kind: 'json' }
       ],
@@ -1200,7 +1451,7 @@
     project_sort: {
       type: 'project_sort',
       label: 'Project 6.2: Sort Ideas',
-      allowedModes: ['UNGRADED'],
+      allowedModes: ['UNGRADED', 'GROUP'],
       defaultConfig: { columns: [] },
       schema: [{ key: 'columns', label: 'Columns (JSON)', kind: 'json' }],
       validate: function () { return []; },
@@ -1211,7 +1462,7 @@
     project_poster: {
       type: 'project_poster',
       label: 'Project 6.3: Poster/Leaflet & Submission',
-      allowedModes: ['REVIEW'],
+      allowedModes: ['REVIEW', 'GROUP'],
       defaultConfig: { requirements: [], usefulLanguage: [], checklist: [], rubric: [], maxFileMB: 10 },
       schema: [
         { key: 'requirements', label: 'Poster requirements (JSON)', kind: 'json' },
@@ -1228,7 +1479,7 @@
     project_peer: {
       type: 'project_peer',
       label: 'Project 6.4: Meet-up & Peer Feedback',
-      allowedModes: ['UNGRADED'],
+      allowedModes: ['UNGRADED', 'GROUP'],
       defaultConfig: { rubric: [], anonymousToStudents: true },
       schema: [
         { key: 'anonymousToStudents', label: 'Anonymous to students', kind: 'boolean' },
@@ -1241,27 +1492,32 @@
   };
 
   /* ========================================================================
-   * 8. CONTENT VALIDATOR & STAGE UNLOCKING LOGIC (A2 BUG FIXED)
+   * 9. CONTENT VALIDATOR & STAGE UNLOCKING LOGIC
    * ======================================================================== */
   function validateContent(content) {
     const errors = [];
     const warnings = [];
     if (!content || typeof content !== 'object') {
-      return { valid: false, errors: ['Content is empty or invalid JSON.'], warnings: [] };
+      return { valid: false, errors: ['Content is empty or invalid JSON.'], warnings: [], stats: {} };
     }
     if (!content.unitId) errors.push('Missing unitId.');
     if (!content.meta || !content.meta.title) errors.push('Missing meta.title.');
     if (!Array.isArray(content.stages) || !content.stages.length) errors.push('No stages defined.');
     if (!Array.isArray(content.glossary) || !content.glossary.length) warnings.push('Glossary is empty.');
 
-    const bannedRegex = /\b(exam[\s-]?style|reference)\b/i;
+    const seenTaskIds = new Set();
+    let totalPoints = 0;
+    let totalTasks = 0;
 
     (content.stages || []).forEach(function (stage) {
-      const stagePicIds = new Set();
-      if (stage.readingRef && Array.isArray(stage.readingRef.includePictures)) {
-        stage.readingRef.includePictures.forEach(function (id) { stagePicIds.add(id); });
-      }
       (stage.tasks || []).forEach(function (task) {
+        totalTasks++;
+        totalPoints += Number(task.points) || 0;
+        if (seenTaskIds.has(task.id)) {
+          errors.push('Duplicate task ID: ' + task.id);
+        }
+        seenTaskIds.add(task.id);
+
         const reg = TASK_REGISTRY[task.type];
         if (!reg) {
           errors.push('Task ' + task.id + ' uses unknown type: ' + task.type);
@@ -1270,52 +1526,46 @@
         if (!task.instructionsEn || !task.instructionsEn.trim()) {
           errors.push('Task ' + task.id + ' has empty English instructions.');
         }
-        if (bannedRegex.test((task.title || '') + ' ' + (task.purpose || '') + ' ' + (task.instructionsEn || ''))) {
-          errors.push('Task ' + task.id + ' contains disallowed wording ("exam style" or "reference").');
-        }
-        if (task.purpose && task.instructionsEn && normalizeUnicode(task.purpose) === normalizeUnicode(task.instructionsEn)) {
-          errors.push('Task ' + task.id + ' repeats the same sentence in purpose and instructions.');
-        }
         if (reg.allowedModes.indexOf(task.gradingMode) === -1) {
           errors.push('Task ' + task.id + ' has invalid gradingMode ' + task.gradingMode + ' for type ' + task.type);
         }
         const tErrs = reg.validate(task);
         tErrs.forEach(function (e) { errors.push('Task ' + task.id + ': ' + e); });
-
-        if (stage.splitReading) {
-          const picMention = (task.instructionsEn || '').match(/Picture\s+(\d+)/gi) || [];
-          picMention.forEach(function (m) {
-            const num = m.replace(/\D/g, '');
-            if (!stagePicIds.has('pic' + num)) {
-              warnings.push('Task ' + task.id + ' mentions ' + m + ' which is not included in stage splitReading.');
-            }
-          });
-        }
       });
     });
 
-    return { valid: errors.length === 0, errors: errors, warnings: warnings };
+    // Check empty media URLs (warnings only so publishing is never blocked by optional images)
+    const imgs = (content.media && content.media.images) || {};
+    Object.keys(imgs).forEach(function (k) {
+      const u = String((imgs[k] && imgs[k].url) || '').trim();
+      if (!u || u === 'PUT PICTURE URL HERE') warnings.push('Image "' + k + '" has no URL yet (will show "Picture coming soon").');
+    });
+
+    const jsonBytes = JSON.stringify(content).length;
+    const chunksNeeded = Math.ceil(jsonBytes / APP_CONFIG.CONTENT_CHUNK_SIZE);
+    if (jsonBytes > 1500000) {
+      errors.push('Content JSON exceeds 1.5 MB limit (' + jsonBytes + ' bytes).');
+    }
+
+    return {
+      valid: errors.length === 0,
+      errors: errors,
+      warnings: warnings,
+      stats: { totalTasks: totalTasks, totalPoints: totalPoints, bytes: jsonBytes, chunks: chunksNeeded }
+    };
   }
 
-  /**
-   * Stage completion check (A2):
-   * - mcq_instant is ONLY complete when status === 'done' (all questions answered).
-   * - AUTO tasks with unlockThreshold === 0 do NOT auto-complete while 'in_progress'.
-   */
   function isTaskCompleted(task, progRec, stageThreshold) {
     if (!progRec) return false;
     const st = progRec.status;
-    if (task.type === 'mcq_instant') {
-      return st === 'done';
-    }
+    if (task.type === 'mcq_instant') return st === 'done';
     if (st === 'done' || st === 'waiting_review' || st === 'feedback_ready') return true;
     if (task.gradingMode === 'AUTO') {
       const limit = Number(task.attemptLimit) || 0;
       if (limit > 0 && (Number(progRec.attemptsCount) || 0) >= limit) return true;
       const thresh = Number(stageThreshold) || 0;
       if (thresh > 0 && (Number(progRec.attemptsCount) || 0) > 0 && progRec.maxScore > 0) {
-        const pct = (Number(progRec.bestScore) / Number(progRec.maxScore)) * 100;
-        if (pct >= thresh) return true;
+        if ((Number(progRec.bestScore) / Number(progRec.maxScore)) * 100 >= thresh) return true;
       }
     }
     return false;
@@ -1323,7 +1573,7 @@
 
   function getMissingStageTasks(stage, progressMap) {
     if (!stage) return [];
-    const reqTasks = (stage.tasks || []).filter(function (t) { return t.required !== false; });
+    const reqTasks = (stage.tasks || []).filter(function (t) { return t.required !== false && !t.hidden; });
     return reqTasks.filter(function (t) {
       return !isTaskCompleted(t, progressMap[t.id], stage.unlockThreshold || 0);
     });
@@ -1338,6 +1588,7 @@
     const override = stageOverrides && stageOverrides[targetStage.id];
     if (override === 'unlocked') return true;
     if (override === 'locked') return false;
+    if (targetStage.lockedByDefault) return false;
 
     const prevStage = stages[stageIndex - 1];
     if (!prevStage) return true;
@@ -1345,13 +1596,18 @@
   }
 
   /* ========================================================================
-   * 9. EXPOSE SHARED NAMESPACE
+   * 10. EXPOSE SHARED NAMESPACE
    * ======================================================================== */
   global.SharedApp = {
     APP_CONFIG: APP_CONFIG,
+    translateError: translateError,
     escapeHtml: escapeHtml,
     renderRichText: renderRichText,
+    extractDriveFileId: extractDriveFileId,
+    normalizeImageUrl: normalizeImageUrl,
+    getImageFallbackUrls: getImageFallbackUrls,
     normalizeAudioUrl: normalizeAudioUrl,
+    getDrivePreviewUrl: getDrivePreviewUrl,
     normalizeUnicode: normalizeUnicode,
     titleCaseName: titleCaseName,
     computeStudentKey: computeStudentKey,
@@ -1359,6 +1615,7 @@
     makeIdempotencyKey: makeIdempotencyKey,
     formatDateDDMMYYYY: formatDateDDMMYYYY,
     formatDuration: formatDuration,
+    formatClock: formatClock,
     countWords: countWords,
     deepClone: deepClone,
     API: API,
